@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -184,6 +184,12 @@ export function PdfOfficeWorkbench({
     setPdfToOfficeResult(null);
     setEditedTables([]);
   };
+
+  useEffect(() => {
+    setActivePair(initialPair);
+    setDirection(initialDirection);
+    resetResults();
+  }, [initialPair, initialDirection]);
 
   const processOfficeToPdf = async (
     pair: OfficePairId,

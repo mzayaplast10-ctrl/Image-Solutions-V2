@@ -6,7 +6,7 @@ import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
 import { applyPageSeo, buildHomeStructuredData } from '../lib/seo.ts';
 import { SECTIONS, TOOLS } from '../registry/tools.ts';
-import type { Language } from '../types/tools.ts';
+import type { Language, SectionId } from '../types/tools.ts';
 
 const SECTION_ICONS = {
   image: Image,
@@ -15,13 +15,32 @@ const SECTION_ICONS = {
   text: Type,
 };
 
+const INITIAL_VISIBLE_COUNT = 12;
+
+const FEATURED_TOOL_ORDER = [
+  'resize-image',
+  'compress-image',
+  'convert-image',
+  'ai-image-generator',
+  'crop-image',
+  'remove-solid-background',
+  'merge-pdf',
+  'compress-pdf',
+  'pdf-editor',
+  'word-pdf-converter',
+  'csv-json-converter',
+  'archive-zip-manager',
+];
+
 interface HomePageProps {
   forcedLang?: Language;
 }
 
 export function HomePage({ forcedLang }: HomePageProps = {}) {
   const { lang, setLang, t } = useApp();
+  const [activeDivision, setActiveDivision] = useState<'all' | SectionId>('all');
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   useEffect(() => {
@@ -50,20 +69,54 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
     });
   }, [forcedLang, lang, t]);
 
-  const imageTools = useMemo(() => TOOLS.filter((tool) => tool.section === 'image' && tool.status === 'available'), []);
+  const activeTools = useMemo(() => {
+    const seen = new Set<string>();
+    return TOOLS.filter((tool) => {
+      if (tool.status !== 'available' || seen.has(tool.id)) return false;
+      seen.add(tool.id);
+      return true;
+    });
+  }, []);
+  const imageCount = useMemo(() => activeTools.filter((t) => t.section === 'image').length, [activeTools]);
+  const pdfCount = useMemo(() => activeTools.filter((t) => t.section === 'pdf').length, [activeTools]);
+  const fileCount = useMemo(() => activeTools.filter((t) => t.section === 'file').length, [activeTools]);
+
+  const divisionTools = useMemo(() => {
+    if (activeDivision === 'all') {
+      const rankMap = new Map(FEATURED_TOOL_ORDER.map((id, idx) => [id, idx]));
+      return [...activeTools].sort((a, b) => {
+        const ra = rankMap.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+        const rb = rankMap.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+        return ra - rb;
+      });
+    }
+    return activeTools.filter((tool) => tool.section === activeDivision);
+  }, [activeTools, activeDivision]);
 
   const categories = useMemo(() => {
     const map = new Map<string, { ar: string; en: string }>();
-    for (const tool of imageTools) {
+    for (const tool of divisionTools) {
       map.set(tool.categoryEn, { ar: tool.categoryAr, en: tool.categoryEn });
     }
     return Array.from(map.values());
-  }, [imageTools]);
+  }, [divisionTools]);
 
   const filteredTools = useMemo(() => {
-    if (activeCategory === 'all') return imageTools;
-    return imageTools.filter((tool) => tool.categoryEn === activeCategory);
-  }, [imageTools, activeCategory]);
+    if (activeCategory === 'all') return divisionTools;
+    return divisionTools.filter((tool) => tool.categoryEn === activeCategory);
+  }, [divisionTools, activeCategory]);
+
+  const visibleTools = useMemo(
+    () => filteredTools.slice(0, visibleCount),
+    [filteredTools, visibleCount]
+  );
+
+  const remainingCount = Math.max(0, filteredTools.length - visibleTools.length);
+
+  const prefixHref = (path: string) => {
+    if (!forcedLang) return path;
+    return path === '/' ? `/${forcedLang}` : `/${forcedLang}${path}`;
+  };
 
   const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
 
@@ -156,13 +209,13 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           {SECTIONS.map((sec, index) => {
             const Icon = SECTION_ICONS[sec.id];
-            const isPrimaryActive = sec.id === 'image';
+            const isActiveDivision = sec.id !== 'text';
             return (
               <Link
                 key={sec.id}
-                to={`/sections/${sec.id}`}
+                to={prefixHref(`/sections/${sec.id}`)}
                 className={`group flex flex-col justify-between rounded-xl border p-6 transition-colors ${
-                  isPrimaryActive
+                  isActiveDivision
                     ? 'border-[var(--btn-primary)] bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-text)] hover:bg-[var(--bg-elevated)]'
                 }`}
@@ -199,39 +252,83 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         </div>
       </section>
 
-      {/* Active Image Solutions Catalog */}
-      <section className="mx-auto max-w-[1280px] px-4 pt-16 md:px-8">
+      {/* Active Platform Solutions Catalog (Featured 12 + Filter & Show More) */}
+      <section id="tools-catalog" className="mx-auto max-w-[1280px] px-4 pt-16 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-              {t('أدوات حلول الصور المتاحة الآن', 'Active Image Solutions')}
+              {activeDivision === 'all' && activeCategory === 'all' && visibleCount === INITIAL_VISIBLE_COUNT
+                ? t(
+                    `أبرز الأدوات في المنصة (${activeTools.length} أداة نشطة)`,
+                    `Featured Platform Tools (${activeTools.length} Active)`
+                  )
+                : t(
+                    `الأدوات المطابقة (${filteredTools.length} أداة)`,
+                    `Matching Tools (${filteredTools.length})`
+                  )}
             </h2>
             <p className="mt-2 text-base text-[var(--text-secondary)]">
               {t(
-                'جميع هذه الأدوات تعمل فعليًا الآن وتفتح في مساحة عمل تفاعلية فورية.',
-                'All listed tools are active and ready inside the interactive workbench.'
+                'جميع هذه الأدوات تعمل فعليًا الآن وتفتح في مساحة عمل تفاعلية فورية مع رابط سيو مخصص.',
+                'Every tool listed below runs live inside an interactive workbench with its own dedicated SEO route.'
               )}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                { id: 'all', ar: `الكل (${activeTools.length})`, en: `All (${activeTools.length})` },
+                { id: 'image', ar: `الصور (${imageCount})`, en: `Images (${imageCount})` },
+                { id: 'pdf', ar: `PDF (${pdfCount})`, en: `PDF (${pdfCount})` },
+                { id: 'file', ar: `الملفات (${fileCount})`, en: `Files (${fileCount})` },
+              ] as const
+            ).map((div) => (
+              <button
+                key={div.id}
+                type="button"
+                onClick={() => {
+                  setActiveDivision(div.id);
+                  setActiveCategory('all');
+                  setVisibleCount(INITIAL_VISIBLE_COUNT);
+                }}
+                className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                  activeDivision === div.id
+                    ? 'brand-gradient text-white'
+                    : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+                }`}
+              >
+                {t(div.ar, div.en)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {categories.length > 1 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setActiveCategory('all')}
-              className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              onClick={() => {
+                setActiveCategory('all');
+                setVisibleCount(INITIAL_VISIBLE_COUNT);
+              }}
+              className={`min-h-[34px] rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                 activeCategory === 'all'
                   ? 'bg-[var(--btn-primary)] text-white'
                   : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
               }`}
             >
-              {t('الكل', 'All')}
+              {t('كل التصنيفات', 'All Categories')}
             </button>
             {categories.map((cat) => (
               <button
                 key={cat.en}
                 type="button"
-                onClick={() => setActiveCategory(cat.en)}
-                className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                onClick={() => {
+                  setActiveCategory(cat.en);
+                  setVisibleCount(INITIAL_VISIBLE_COUNT);
+                }}
+                className={`min-h-[34px] rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                   activeCategory === cat.en
                     ? 'bg-[var(--btn-primary)] text-white'
                     : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
@@ -241,13 +338,52 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
               </button>
             ))}
           </div>
-        </div>
+        )}
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
+          {visibleTools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} langPrefix={forcedLang} />
           ))}
         </div>
+
+        {/* Pagination / Show More Controls */}
+        {filteredTools.length > INITIAL_VISIBLE_COUNT && (
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <p className="font-mono-tabular text-xs text-[var(--text-secondary)]">
+              {t(
+                `عرض ${visibleTools.length} من أصل ${filteredTools.length} أداة`,
+                `Showing ${visibleTools.length} of ${filteredTools.length} tools`
+              )}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {remainingCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisibleCount((prev) =>
+                      Math.min(filteredTools.length, prev + INITIAL_VISIBLE_COUNT)
+                    )
+                  }
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-lg brand-gradient px-6 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90"
+                >
+                  {t(
+                    `عرض المزيد (${Math.min(remainingCount, INITIAL_VISIBLE_COUNT)} إضافية)`,
+                    `Show More (+${Math.min(remainingCount, INITIAL_VISIBLE_COUNT)})`
+                  )}
+                </button>
+              )}
+              {visibleCount > INITIAL_VISIBLE_COUNT && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                >
+                  {t('عرض أقل', 'Show Less')}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );

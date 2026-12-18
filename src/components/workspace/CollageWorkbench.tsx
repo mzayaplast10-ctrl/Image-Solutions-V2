@@ -495,7 +495,7 @@ export function CollageWorkbench() {
     });
     const dataUrl = outCanvas.toDataURL('image/png');
     window.sessionStorage.setItem('image_solutions_handoff_image', dataUrl);
-    navigate('/tools/image/design-studio');
+    navigate('/design-studio');
   };
 
   return (

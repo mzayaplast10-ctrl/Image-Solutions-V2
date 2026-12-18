@@ -1,11 +1,24 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Globe, Moon, Sun } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
+import type { Language } from '../../types/tools.ts';
 
 export function Header() {
   const { lang, toggleLang, theme, toggleTheme, t } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const activeLangPrefix: Language | undefined =
+    location.pathname === '/ar' || location.pathname.startsWith('/ar/')
+      ? 'ar'
+      : location.pathname === '/en' || location.pathname.startsWith('/en/')
+      ? 'en'
+      : undefined;
+
+  const prefixHref = (path: string) => {
+    if (!activeLangPrefix) return path;
+    return path === '/' ? `/${activeLangPrefix}` : `/${activeLangPrefix}${path}`;
+  };
 
   const handleLanguageToggle = () => {
     const nextLang = lang === 'ar' ? 'en' : 'ar';
@@ -14,6 +27,8 @@ export function Header() {
       navigate(`/${nextLang}`);
     } else if (location.pathname.startsWith('/ar/') || location.pathname.startsWith('/en/')) {
       navigate(`/${nextLang}${location.pathname.slice(3)}${location.search}`);
+    } else if (!location.pathname.startsWith('/tools/')) {
+      navigate(`/${nextLang}${location.pathname === '/' ? '' : location.pathname}${location.search}`);
     }
   };
 
@@ -30,7 +45,7 @@ export function Header() {
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="mx-auto flex max-w-[1280px] items-center justify-between gap-8 px-4 py-4 md:px-8">
         <Link
-          to="/"
+          to={prefixHref('/')}
           className="text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
         >
           {t('Image Solutions – حلول الصور', 'Image Solutions')}
@@ -41,6 +56,7 @@ export function Header() {
           className="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--text-secondary)]"
         >
           {navItems.map((item) => {
+            const targetHref = prefixHref(item.to);
             const active =
               item.to === '/'
                 ? location.pathname === '/' || location.pathname === '/ar' || location.pathname === '/en'
@@ -48,7 +64,7 @@ export function Header() {
             return (
               <Link
                 key={item.to}
-                to={item.to}
+                to={targetHref}
                 className={`whitespace-nowrap shrink-0 transition-colors hover:text-[var(--text-primary)] hover:underline underline-offset-4 ${
                   active ? 'text-[var(--accent-text)] font-semibold' : ''
                 }`}
@@ -61,7 +77,7 @@ export function Header() {
 
         <div className="flex items-center shrink-0">
           <Link
-            to="/resize-image"
+            to={prefixHref('/resize-image')}
             className="inline-flex min-h-[40px] items-center justify-center rounded-lg brand-gradient px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
           >
             {t('ابدأ التحرير', 'Open Editor')}
@@ -76,7 +92,7 @@ export function Header() {
             {navItems.map((item) => (
               <Link
                 key={item.to}
-                to={item.to}
+                to={prefixHref(item.to)}
                 className="whitespace-nowrap shrink-0 hover:text-[var(--text-primary)]"
               >
                 {t(item.labelAr, item.labelEn)}

@@ -1,10 +1,10 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Search, X, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import { getToolSeoHref } from '../../config/seo-tools-config.ts';
 import { searchTools, suggestNearbyTools } from '../../lib/search.ts';
-import type { SectionId, ToolDefinition } from '../../types/tools.ts';
+import type { Language, SectionId, ToolDefinition } from '../../types/tools.ts';
 
 interface SearchBoxProps {
   initialQuery?: string;
@@ -25,6 +25,13 @@ export function SearchBox({
 }: SearchBoxProps) {
   const { lang, t } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
+  const activeLangPrefix: Language | undefined =
+    location.pathname === '/ar' || location.pathname.startsWith('/ar/')
+      ? 'ar'
+      : location.pathname === '/en' || location.pathname.startsWith('/en/')
+      ? 'en'
+      : undefined;
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -74,8 +81,10 @@ export function SearchBox({
 
   const navigateToTool = (tool: Pick<ToolDefinition, 'id' | 'section' | 'slug'>) => {
     setIsOpen(false);
-    navigate(getToolSeoHref(tool));
+    navigate(getToolSeoHref(tool, activeLangPrefix));
   };
+
+  const searchBaseHref = activeLangPrefix ? `/${activeLangPrefix}/search` : '/search';
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') {
@@ -85,7 +94,7 @@ export function SearchBox({
     if (!showSuggestionsDropdown || !query.trim()) {
       if (e.key === 'Enter' && query.trim()) {
         e.preventDefault();
-        navigate(`/search?q=${encodeURIComponent(query.trim())}`);
+        navigate(`${searchBaseHref}?q=${encodeURIComponent(query.trim())}`);
       }
       return;
     }
@@ -104,7 +113,7 @@ export function SearchBox({
         navigateToTool(chosen);
       } else {
         setIsOpen(false);
-        navigate(`/search?q=${encodeURIComponent(query.trim())}`);
+        navigate(`${searchBaseHref}?q=${encodeURIComponent(query.trim())}`);
       }
     }
   };

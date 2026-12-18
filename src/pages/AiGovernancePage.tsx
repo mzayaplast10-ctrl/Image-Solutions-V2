@@ -12,8 +12,10 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
+import { getToolSeoHref } from '../config/seo-tools-config.ts';
 import { applyPageSeo } from '../lib/seo.ts';
 import { AI_DECISION_GROUPS, ALL_PROPOSED_AI_TOOLS } from '../registry/aiDecisions.ts';
+import { TOOLS } from '../registry/tools.ts';
 import type { Language } from '../types/tools.ts';
 
 interface AiGovernancePageProps {
@@ -48,15 +50,18 @@ export function AiGovernancePage({ forcedLang }: AiGovernancePageProps = {}) {
     });
   }, [forcedLang, lang, t]);
 
+  const homeHref = forcedLang ? `/${forcedLang}` : '/';
+  const imageSectionHref = forcedLang ? `/${forcedLang}/sections/image` : '/sections/image';
+
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 md:px-8">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
-        <Link to="/" className="hover:text-[var(--text-primary)] hover:underline">
+        <Link to={homeHref} className="hover:text-[var(--text-primary)] hover:underline">
           {t('الرئيسية', 'Home')}
         </Link>
         <span>/</span>
-        <Link to="/sections/image" className="hover:text-[var(--text-primary)] hover:underline">
+        <Link to={imageSectionHref} className="hover:text-[var(--text-primary)] hover:underline">
           {t('حلول الصور', 'Image Solutions')}
         </Link>
         <span>/</span>
@@ -177,11 +182,20 @@ export function AiGovernancePage({ forcedLang }: AiGovernancePageProps = {}) {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {group.toolsCovered.map((item) =>
-                  item.linkedSlug ? (
+                {group.toolsCovered.map((item) => {
+                  const matchedTool = item.linkedSlug
+                    ? TOOLS.find((candidate) => candidate.slug === item.linkedSlug && candidate.section === 'image')
+                    : undefined;
+                  const targetHref = matchedTool
+                    ? getToolSeoHref(matchedTool, forcedLang)
+                    : item.linkedSlug
+                    ? `/tools/image/${item.linkedSlug}`
+                    : null;
+
+                  return targetHref ? (
                     <Link
                       key={item.id}
-                      to={`/tools/image/${item.linkedSlug}`}
+                      to={targetHref}
                       className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
                         item.activeNow
                           ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20'
@@ -198,8 +212,8 @@ export function AiGovernancePage({ forcedLang }: AiGovernancePageProps = {}) {
                     >
                       {t(item.nameAr, item.nameEn)}
                     </span>
-                  )
-                )}
+                  );
+                })}
               </div>
             </div>
 

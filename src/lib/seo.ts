@@ -1,4 +1,8 @@
-import type { SeoToolConfigEntry } from '../config/seo-tools-config.ts';
+import {
+  SEO_TOOLS_LIST,
+  getSeoToolByToolId,
+  type SeoToolConfigEntry,
+} from '../config/seo-tools-config.ts';
 import { SECTIONS, TOOLS } from '../registry/tools.ts';
 import type { Language, SectionDefinition, ToolDefinition } from '../types/tools.ts';
 
@@ -50,8 +54,8 @@ export function buildHomeStructuredData(lang: Language, origin: string): Record<
         inLanguage: lang === 'ar' ? 'ar' : 'en',
         description:
           lang === 'ar'
-            ? `منصة حلول الصور والملفات والنصوص — ${activeToolsCount} أداة صور نشطة تعمل محليًا في متصفحك بسرعة وخصوصية.`
-            : `Image, PDF, file, and text utilities suite featuring ${activeToolsCount} active fast client-side image tools.`,
+            ? `منصة حلول الصور والملفات والنصوص — ${activeToolsCount} أداة نشطة لمعالجة الصور ومستندات PDF والملفات محليًا في متصفحك بسرعة وخصوصية.`
+            : `Image, PDF, file, and text utilities suite featuring ${activeToolsCount} active fast client-side Image, PDF, and File tools.`,
         potentialAction: {
           '@type': 'SearchAction',
           target: `${baseUrl}/search?q={search_term_string}`,
@@ -79,10 +83,13 @@ export function buildSectionStructuredData(
   section: SectionDefinition,
   sectionTools: ToolDefinition[],
   lang: Language,
-  origin: string
+  origin: string,
+  langPrefix?: Language
 ): Record<string, unknown> {
   const baseUrl = normalizeOrigin(origin);
-  const sectionUrl = buildAbsoluteUrl(baseUrl, `/sections/${section.id}`);
+  const prefix = langPrefix ? `/${langPrefix}` : '';
+  const sectionUrl = buildAbsoluteUrl(baseUrl, `${prefix}/sections/${section.id}`);
+  const homeUrl = buildAbsoluteUrl(baseUrl, langPrefix ? `/${langPrefix}` : '/');
   const homeLabel = lang === 'ar' ? 'الرئيسية' : 'Home';
   const sectionName = lang === 'ar' ? section.nameAr : section.nameEn;
 
@@ -99,12 +106,18 @@ export function buildSectionStructuredData(
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: sectionTools.length,
-          itemListElement: sectionTools.map((tool, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name: lang === 'ar' ? tool.nameAr : tool.nameEn,
-            url: buildAbsoluteUrl(baseUrl, `/tools/${tool.section}/${tool.slug}`),
-          })),
+          itemListElement: sectionTools.map((tool, index) => {
+            const seo = getSeoToolByToolId(tool.id);
+            return {
+              '@type': 'ListItem',
+              position: index + 1,
+              name: lang === 'ar' ? tool.nameAr : tool.nameEn,
+              url: buildAbsoluteUrl(
+                baseUrl,
+                seo ? `${prefix}/${seo.slug}` : `/tools/${tool.section}/${tool.slug}`
+              ),
+            };
+          }),
         },
       },
       {
@@ -114,7 +127,7 @@ export function buildSectionStructuredData(
             '@type': 'ListItem',
             position: 1,
             name: homeLabel,
-            item: buildAbsoluteUrl(baseUrl, '/'),
+            item: homeUrl,
           },
           {
             '@type': 'ListItem',
@@ -133,12 +146,15 @@ export function buildToolStructuredData(
   section: SectionDefinition,
   lang: Language,
   origin: string,
-  seoConfig?: SeoToolConfigEntry
+  seoConfig?: SeoToolConfigEntry,
+  langPrefix?: Language
 ): Record<string, unknown> {
   const baseUrl = normalizeOrigin(origin);
-  const canonicalSlugPath = seoConfig ? `/${seoConfig.slug}` : `/tools/${tool.section}/${tool.slug}`;
+  const prefix = langPrefix ? `/${langPrefix}` : '';
+  const canonicalSlugPath = seoConfig ? `${prefix}/${seoConfig.slug}` : `/tools/${tool.section}/${tool.slug}`;
   const toolUrl = buildAbsoluteUrl(baseUrl, canonicalSlugPath);
-  const sectionUrl = buildAbsoluteUrl(baseUrl, `/sections/${section.id}`);
+  const sectionUrl = buildAbsoluteUrl(baseUrl, `${prefix}/sections/${section.id}`);
+  const homeUrl = buildAbsoluteUrl(baseUrl, langPrefix ? `/${langPrefix}` : '/');
   const homeLabel = lang === 'ar' ? 'الرئيسية' : 'Home';
   const sectionLabel = lang === 'ar' ? section.nameAr : section.nameEn;
   const seoLocale = seoConfig ? (lang === 'ar' ? seoConfig.ar : seoConfig.en) : null;
@@ -200,7 +216,7 @@ export function buildToolStructuredData(
           '@type': 'ListItem',
           position: 1,
           name: homeLabel,
-          item: buildAbsoluteUrl(baseUrl, '/'),
+          item: homeUrl,
         },
         {
           '@type': 'ListItem',
@@ -227,6 +243,25 @@ export function buildToolStructuredData(
     });
   }
 
+  // Emit HowTo schema matching the visible 3 numbered steps on SEO tool pages.
+  if (seoLocale && seoLocale.steps.length > 0) {
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${toolUrl}#howto`,
+      name:
+        lang === 'ar'
+          ? `طريقة استخدام ${seoLocale.name} في ${seoLocale.steps.length} خطوات`
+          : `How to Use ${seoLocale.name} in ${seoLocale.steps.length} Steps`,
+      description: seoLocale.intro,
+      inLanguage: lang === 'ar' ? 'ar' : 'en',
+      step: seoLocale.steps.map((stepText, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        text: stepText,
+      })),
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': graph,
@@ -244,25 +279,48 @@ function escapeXml(str: string): string {
 
 export function buildSitemapXml(origin: string): string {
   const baseUrl = normalizeOrigin(origin);
-  const urls: Array<{ loc: string; lastmod: string; priority: string }> = [
-    { loc: `${baseUrl}/`, lastmod: '2026-12-16', priority: '1.0' },
-    { loc: `${baseUrl}/ai-governance`, lastmod: '2026-12-16', priority: '0.7' },
-  ];
+  const seen = new Set<string>();
+  const urls: Array<{ loc: string; lastmod: string; priority: string }> = [];
+
+  const pushUrl = (routePath: string, lastmod: string, priority: string) => {
+    const loc = buildAbsoluteUrl(baseUrl, routePath);
+    if (seen.has(loc)) return;
+    seen.add(loc);
+    urls.push({ loc, lastmod, priority });
+  };
+
+  pushUrl('/', '2026-12-18', '1.0');
+  pushUrl('/ar', '2026-12-18', '1.0');
+  pushUrl('/en', '2026-12-18', '1.0');
+
+  pushUrl('/ai-governance', '2026-12-18', '0.7');
+  pushUrl('/ar/ai-governance', '2026-12-18', '0.7');
+  pushUrl('/en/ai-governance', '2026-12-18', '0.7');
 
   for (const section of SECTIONS) {
-    urls.push({
-      loc: buildAbsoluteUrl(baseUrl, `/sections/${section.id}`),
-      lastmod: '2026-12-16',
-      priority: section.id === 'image' ? '0.9' : '0.6',
-    });
+    const secPriority = section.id === 'image' ? '0.9' : '0.8';
+    pushUrl(`/sections/${section.id}`, '2026-12-18', secPriority);
+    pushUrl(`/ar/sections/${section.id}`, '2026-12-18', secPriority);
+    pushUrl(`/en/sections/${section.id}`, '2026-12-18', secPriority);
+  }
+
+  for (const seoEntry of SEO_TOOLS_LIST) {
+    const tool = TOOLS.find((t) => t.id === seoEntry.toolId);
+    const lastmod = tool?.lastVerified || '2026-12-18';
+    const priority = seoEntry.isSubRoute ? '0.8' : '0.9';
+    pushUrl(`/${seoEntry.slug}`, lastmod, priority);
+    pushUrl(`/ar/${seoEntry.slug}`, lastmod, priority);
+    pushUrl(`/en/${seoEntry.slug}`, lastmod, priority);
   }
 
   for (const tool of TOOLS) {
-    urls.push({
-      loc: buildAbsoluteUrl(baseUrl, `/tools/${tool.section}/${tool.slug}`),
-      lastmod: tool.lastVerified || '2026-12-16',
-      priority: tool.status === 'available' ? '0.8' : '0.4',
-    });
+    if (!getSeoToolByToolId(tool.id)) {
+      pushUrl(
+        `/tools/${tool.section}/${tool.slug}`,
+        tool.lastVerified || '2026-12-18',
+        tool.status === 'available' ? '0.8' : '0.4'
+      );
+    }
   }
 
   const rows = urls

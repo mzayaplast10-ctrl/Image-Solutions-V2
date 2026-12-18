@@ -1,4 +1,6 @@
 import type { Language, ToolDefinition } from '../types/tools.ts';
+import { SEO_PDF_TOOLS_CONFIG } from './seo-pdf-tools-config.ts';
+import { SEO_FILE_TOOLS_CONFIG } from './seo-file-tools-config.ts';
 
 export type SeoToolCategory = 'images' | 'pdf' | 'files';
 
@@ -40,7 +42,9 @@ export interface SeoToolConfigEntry {
 
 /**
  * Unified SEO Tools Registry (`seo-tools-config.ts`)
- * Batch 1: 16 Image Tools + 5 Image Converter Sub-Routes
+ * Batch 1: 26 Image Tools + 5 Image Converter Sub-Routes
+ * Batch 2: 17 PDF Tools + 3 Bidirectional Office/PDF Sub-Routes
+ * Batch 3: 12 File Tools + Split/Merge Sub-Route
  */
 export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
   'resize-image': {
@@ -1801,6 +1805,839 @@ export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
       ],
     },
   },
+
+  'remove-exif': {
+    slug: 'remove-exif',
+    category: 'images',
+    toolId: 'remove-exif',
+    relatedSlugs: ['compress-image', 'image-converter', 'bulk-image-processor'],
+    ar: {
+      name: 'إزالة بيانات الصورة (EXIF Data Remover)',
+      title: 'إزالة بيانات الصورة EXIF أونلاين مجاناً – معالجة محلية سريعة | حلول الصور',
+      description:
+        'احذف بيانات EXIF وإحداثيات الموقع الجغرافي GPS ومعلومات الكاميرا من صور JPG وPNG وWebP أونلاين مجاناً محلياً بخصوصية تامة دون فقدان الجودة.',
+      keywords: [
+        'إزالة بيانات الصورة EXIF',
+        'حذف الموقع الجغرافي من الصورة',
+        'مسح بيانات الكاميرا من الصور',
+        'تنظيف بيانات الصور أونلاين',
+        'EXIF Data Remover مجاناً',
+      ],
+      h1: 'إزالة بيانات الصورة (EXIF) والموقع الجغرافي دون فقدان الجودة',
+      intro:
+        'افحص واحذف البيانات الوصفية المخفية داخل صورك مثل إحداثيات GPS وطراز الهاتف والرقم التسلسلي وتاريخ الالتقاط عبر حذف ثنائي مباشر داخل متصفحك يحفظ دقة الصورة كاملة.',
+      steps: [
+        'اسحب صورة أو عدة صور من جهازك أو جرّب عينة الفحص الجاهزة داخل مساحة العمل.',
+        'راجع تقرير الخصوصية الفوري الذي يكشف وجود إحداثيات GPS وطراز الكاميرا وبيانات XMP.',
+        'نزّل الصورة المنظّفة مباشرة أو صدّر جميع الصور المعالجة في أرشيف ZIP واحد.',
+      ],
+      faqs: [
+        {
+          question: 'هل يؤثر حذف بيانات EXIF على جودة الصورة أو دقتها؟',
+          answer:
+            'لا نهائياً لصور JPG وPNG وWebP؛ يتم حذف مقاطع البيانات الوصفية الثنائية مباشرة دون إعادة ضغط البكسلات.',
+        },
+        {
+          question: 'هل تحذف الأداة إحداثيات الموقع الجغرافي GPS المخفية في الصورة؟',
+          answer:
+            'نعم، تكشف الأداة إحداثيات GPS وتنبهك إليها قبل الحذف وتزيلها كلياً مع كافة حقول الكاميرا وXMP وIPTC.',
+        },
+        {
+          question: 'هل تغادر صوري جهازي أثناء فحص أو إزالة EXIF؟',
+          answer:
+            'لا إطلاقاً، تتم قراءة البايتات وحذف المقاطع الوصفية محلياً 100% داخل متصفحك دون رفع أي ملف.',
+        },
+      ],
+    },
+    en: {
+      name: 'EXIF Data Remover',
+      title: 'EXIF Data Remover Online Free – Fast Local Processing | Image Solutions',
+      description:
+        'Strip EXIF metadata, GPS location tags, and camera details from JPG, PNG, and WebP photos online for free. Lossless local browser scrubbing with full privacy.',
+      keywords: [
+        'exif data remover',
+        'remove gps from photo',
+        'strip image metadata online',
+        'delete exif without quality loss',
+        'photo privacy cleaner free',
+      ],
+      h1: 'Remove EXIF Metadata & GPS Location from Photos Losslessly',
+      intro:
+        'Audit hidden camera tags, GPS coordinates, timestamps, and XMP/IPTC blocks inside your images—then strip them cleanly at the binary byte level inside your browser.',
+      steps: [
+        'Drop one or more photos into the scrubber or load the sample EXIF+GPS test photo.',
+        'Inspect the privacy report highlighting GPS location, device model, and embedded metadata size.',
+        'Download the cleaned lossless image or export multiple scrubbed photos in one ZIP file.',
+      ],
+      faqs: [
+        {
+          question: 'Does stripping EXIF metadata reduce image quality?',
+          answer:
+            'Not for JPG, PNG, and WebP—our engine removes metadata segments directly at the binary level without re-compressing pixels.',
+        },
+        {
+          question: 'Does it remove hidden GPS coordinates from smartphone photos?',
+          answer:
+            'Yes, it detects and highlights GPS tags before stripping all EXIF, GPS, XMP, IPTC, and comment blocks cleanly.',
+        },
+        {
+          question: 'Are photos with my private location uploaded anywhere?',
+          answer:
+            'Never. Every byte is parsed and cleaned 100% locally in your browser memory with zero server uploads.',
+        },
+      ],
+    },
+  },
+
+  'extract-image-colors': {
+    slug: 'extract-image-colors',
+    category: 'images',
+    toolId: 'extract-image-colors',
+    relatedSlugs: ['design-studio', 'adjust-image-colors', 'image-filters'],
+    ar: {
+      name: 'استخراج الألوان من الصورة',
+      title: 'استخراج الألوان من الصورة أونلاين مجاناً – معالجة محلية سريعة | حلول الصور',
+      description:
+        'استخرج لوحة الألوان السائدة وأكواد HEX وRGB وHSL وCMYK من أي صورة أونلاين مجاناً مع قطارة بكسل وتصدير CSS وTailwind محلياً بخصوصية تامة.',
+      keywords: [
+        'استخراج الألوان من الصورة',
+        'معرفة كود اللون من الصورة',
+        'استخراج ألوان HEX وRGB',
+        'قطارة الألوان أونلاين',
+        'توليد لوحة ألوان من صورة',
+      ],
+      h1: 'استخراج لوحة الألوان من الصور بدقة HEX وRGB وقطارة البكسل',
+      intro:
+        'حلّل أي صورة أو شعار لاستخراج أبرز الألوان السائدة ونسب توزيعها وفحص تباين WCAG، مع قطارة تفاعلية لالتقاط لون أي بكسل وتصدير متغيرات CSS وTailwind وJSON فوراً.',
+      steps: [
+        'ارفع صورتك أو شعارك أو اختر إحدى صور العينات الجاهزة داخل أداة استخراج الألوان.',
+        'حدد عدد الألوان السائدة المطلوب (من 4 إلى 12 لوناً) أو انقر بالقطارة على أي نقطة في الصورة.',
+        'انسخ أكواد HEX وRGB وHSL وCMYK أو نزّل اللوحة كملف CSS أو Tailwind أو JSON أو بطاقة SVG/PNG.',
+      ],
+      faqs: [
+        {
+          question: 'ما صيغ الأكواد اللونية التي تعرضها أداة استخراج الألوان؟',
+          answer:
+            'تعرض الأداة كل لون بصيغ HEX وRGB وHSL وCMYK مع نسبة ظهوره في الصورة ومؤشر تباين WCAG للخط الأبيض والأسود.',
+        },
+        {
+          question: 'هل تتوفر قطارة لالتقاط لون نقطة محددة بدقة داخل الصورة؟',
+          answer:
+            'نعم، مرّر المؤشر فوق الصورة لمعاينة اللون الفوري أسفل المؤشر ثم انقر لتثبيت اللون وإضافته لقائمتك.',
+        },
+        {
+          question: 'هل يمكنني تصدير الألوان المستخرجة إلى مشروع CSS أو Tailwind؟',
+          answer:
+            'نعم، يمكنك نسخ أو تنزيل اللوحة مباشرة كمتغيرات CSS أو إعدادات ألوان Tailwind أو ملف JSON أو بطاقة SVG/PNG.',
+        },
+      ],
+    },
+    en: {
+      name: 'Extract Colors from Image',
+      title: 'Extract Colors from Image Online Free – Fast Local Processing | Image Solutions',
+      description:
+        'Extract dominant color palettes and HEX, RGB, HSL, CMYK codes from any photo online for free. Includes live pixel eyedropper and CSS/Tailwind export.',
+      keywords: [
+        'extract colors from image',
+        'image color palette generator',
+        'get hex code from picture',
+        'online image eyedropper',
+        'photo color picker free',
+      ],
+      h1: 'Extract Color Palettes & Exact HEX Codes from Any Image',
+      intro:
+        'Analyze photos or logos locally in your browser using Median-Cut quantization, live pixel-level eyedropper picking, WCAG contrast checks, and instant CSS, Tailwind, JSON, and SVG/PNG exports.',
+      steps: [
+        'Upload your photo or logo, or click a built-in sample image to inspect immediately.',
+        'Pick your palette size (4 to 12 dominant colors) or click any pixel with the interactive eyedropper.',
+        'Copy HEX, RGB, HSL, and CMYK values or export CSS Variables, Tailwind config, JSON, or an SVG/PNG swatch card.',
+      ],
+      faqs: [
+        {
+          question: 'Which color code formats are generated for each swatch?',
+          answer:
+            'Every extracted and picked swatch provides HEX, RGB, HSL, and CMYK values plus coverage percentage and WCAG contrast scores.',
+        },
+        {
+          question: 'Can I pick the exact color of a tiny pixel inside the image?',
+          answer:
+            'Yes, hover over the interactive image canvas for a live readout and click to pin exact pixel colors to your tray.',
+        },
+        {
+          question: 'How can developers and designers export the color palette?',
+          answer:
+            'Export ready-to-use CSS custom properties, Tailwind theme colors, JSON data, or clean SVG and PNG palette cards.',
+        },
+      ],
+    },
+  },
+
+  'favicon-generator': {
+    slug: 'favicon-generator',
+    category: 'images',
+    toolId: 'favicon-generator',
+    relatedSlugs: ['design-studio', 'image-converter', 'extract-image-colors'],
+    ar: {
+      name: 'صانع الأيقونات والـ Favicon',
+      title: 'صانع الأيقونات والـ Favicon أونلاين مجاناً – ICO وPWA وحزمة ZIP | حلول الصور',
+      description:
+        'حوّل شعارك أو صورتك إلى جميع مقاسات Favicon وApple Touch وPWA (16×16 حتى 512×512) مع ملف favicon.ico وكود HTML الجاهز في ملف ZIP واحد محلياً.',
+      keywords: [
+        'صانع الأيقونات والـ Favicon',
+        'توليد favicon.ico أونلاين',
+        'إنشاء أيقونات تطبيقات الويب PWA',
+        'أيقونة Apple Touch 180x180',
+        'تحويل الشعار إلى أيقونة موقع ZIP',
+      ],
+      h1: 'صانع الأيقونات والـ Favicon وتطبيقات الويب PWA بحزمة ZIP كاملة',
+      intro:
+        'ولّد جميع مقاسات أيقونات المواقع والتطبيقات القياسية (16×16، 32×32، 48×48، 180×180، 192×192، 512×512) مع ملف favicon.ico متعدد الدقات وملف site.webmanifest وكود <link> HTML جاهز للنسخ في متصفحك.',
+      steps: [
+        'ارفع شعار الموقع أو صورتك أو اختر شعار العينة الجاهز للتجربة الفورية.',
+        'خصّص الخلفية (شفافة أو ملونة) والهامش الداخلي وتدوير الزوايا واسم التطبيق ولون السمة.',
+        'انسخ كود <link> HTML الجاهز ثم نزّل ملف favicon.ico أو حمّل حزمة ZIP الكاملة.',
+      ],
+      faqs: [
+        {
+          question: 'ما المقاسات والملفات التي تتضمنها حزمة ZIP الناتجة؟',
+          answer:
+            'تشمل المقاسات الستة القياسية (16 و32 و48 و180 و192 و512 بكسل PNG) بالإضافة إلى ملف favicon.ico متعدد الدقات وsite.webmanifest وملف كود HTML.',
+        },
+        {
+          question: 'هل يعمل صانع الأيقونات محلياً دون رفع الشعارات الخاصة؟',
+          answer:
+            'نعم، يتم تصيير كافة المقاسات وبناء ملفات ICO وZIP كلياً داخل متصفحك بخصوصية تامة 100%.',
+        },
+        {
+          question: 'هل يمكن إضافة خلفية صلبة وتدوير زوايا الشعار تلقائياً؟',
+          answer:
+            'نعم، يتيح المحرك اختيار خلفية شفافة أو لون مخصص والتحكم بالهامش الداخلي وتدوير الزوايا مع معاينة حية لتبويب المتصفح.',
+        },
+      ],
+    },
+    en: {
+      name: 'Favicon & App Icon Generator',
+      title: 'Favicon Generator Online Free – Multi-Res ICO, PWA Icons & ZIP | Image Solutions',
+      description:
+        'Generate 16x16, 32x32, 48x48, 180x180 Apple Touch, and 192x192 / 512x512 PWA favicons plus multi-size favicon.ico and HTML <link> tags in one ZIP locally.',
+      keywords: [
+        'favicon generator online',
+        'make favicon.ico free',
+        'apple touch icon 180x180',
+        'pwa app icon zip generator',
+        'website tab icon html tags',
+      ],
+      h1: 'Generate All Favicon, Apple Touch & PWA App Icons in One ZIP',
+      intro:
+        'Convert any logo or photo locally inside your browser into all standard icon sizes (16×16 through 512×512), a real multi-resolution favicon.ico, site.webmanifest, and ready-to-paste HTML <link> tags.',
+      steps: [
+        'Upload your brand logo or image, or load the built-in vector sample logo.',
+        'Customize transparent or solid background fill, inner padding, corner rounding, app name, and theme color.',
+        'Copy the ready HTML <link> snippet and download favicon.ico or the full favicon-package.zip bundle.',
+      ],
+      faqs: [
+        {
+          question: 'Which icon sizes and files are included in the ZIP download?',
+          answer:
+            'You get 16×16, 32×32, 48×48, 180×180 (Apple Touch), 192×192, and 512×512 PNGs plus a multi-resolution favicon.ico, site.webmanifest, and HTML snippet.',
+        },
+        {
+          question: 'Are brand logos uploaded to external servers when generating icons?',
+          answer:
+            'Never. Canvas resizing, ICO directory packing, and ZIP compression all run 100% locally inside your browser.',
+        },
+        {
+          question: 'Can I customize corner radius, padding, and background fill color?',
+          answer:
+            'Yes—switch between transparent and solid backgrounds, tweak inner padding, round corners up to a circle, and preview the live browser tab.',
+        },
+      ],
+    },
+  },
+
+  'remove-solid-background': {
+    slug: 'remove-solid-background',
+    category: 'images',
+    toolId: 'remove-solid-background',
+    relatedSlugs: ['image-selection-masks', 'extract-image-colors', 'favicon-generator'],
+    ar: {
+      name: 'إزالة الخلفية ذات اللون الواحد',
+      title: 'إزالة الخلفية ذات اللون الواحد أونلاين مجاناً (Magic Wand & Chroma) | حلول الصور',
+      description:
+        'أزل الخلفية البيضاء أو الخضراء الكروما أو أي لون موحد بنقرة واحدة أونلاين مجاناً مع التحكم بالتسامح وتنعيم الحواف ومعاينة شفافة وتصدير PNG محلياً.',
+      keywords: [
+        'إزالة الخلفية ذات اللون الواحد',
+        'حذف الخلفية البيضاء من الصورة',
+        'إزالة الكروما الخضراء أونلاين',
+        'أداة العصا السحرية Magic Wand',
+        'تفريغ خلفية PNG شفافة مجاناً',
+      ],
+      h1: 'إزالة الخلفية ذات اللون الواحد بالعصا السحرية ومفتاح الكروما',
+      intro:
+        'تفريغ سريع وفوري للصور والشعارات ذات الخلفية الموحدة داخل المتصفح دون ذكاء اصطناعي: انقر فوق لون الخلفية لإزالته واضبط درجة التسامح وتنعيم الحواف وتقليل الهالة ثم صدّر صورة PNG شفافة.',
+      steps: [
+        'ارفع الصورة أو الشعار أو استخدم عينة الخلفية البيضاء أو الشاشة الخضراء الجاهزة.',
+        'انقر على لون الخلفية فوق الصورة واختر وضع العصا السحرية المتصلة أو الكروما الشاملة.',
+        'اضبط التسامح وتنعيم الحواف على الخلفية الشفافة ثم نزّل الصورة بصيغة PNG أو WebP شفافة.',
+      ],
+      faqs: [
+        {
+          question: 'ما الفرق بين وضع العصا السحرية (Magic Wand) ووضع الكروما الشامل؟',
+          answer:
+            'العصا السحرية تحذف الخلفية المتصلة فقط دون التأثير على الأجزاء البيضاء داخل العنصر، بينما الكروما الشاملة تزيل كل بكسلات اللون في كامل الصورة.',
+        },
+        {
+          question: 'كيف أتخلص من الحواف الخشنة أو الهالة المحيطة بالعنصر؟',
+          answer:
+            'ارفع منزلق تنعيم الحواف (Feathering) ومنزلق تخفيف هالة الحواف (Edge Defringe) للحصول على حواف ناعمة تبدو طبيعية على أي خلفية.',
+        },
+        {
+          question: 'هل تحافظ الصورة المصدّرة على الخلفية الشفافة والدقة الأصلية؟',
+          answer:
+            'نعم، يتم تصدير الملف بصيغة PNG (أو WebP) بقناة شفافية كاملة مع الحفاظ على أبعاد البكسل الأصلية دون فقدان أو رفع إلى خادم.',
+        },
+      ],
+    },
+    en: {
+      name: 'Remove Solid Background',
+      title: 'Remove Solid Color Background Online Free – Magic Wand & Chroma | Image Solutions',
+      description:
+        'Click any solid white, green-screen, or uniform background color to remove it locally in your browser with Tolerance, Feathering, Defringe, and PNG export.',
+      keywords: [
+        'remove solid background',
+        'magic wand background remover',
+        'remove white background online',
+        'chroma key green screen tool',
+        'transparent png cutout free',
+      ],
+      h1: 'Remove Solid Color Backdrops via Magic Wand & Chroma Key',
+      intro:
+        'Strip uniform white studio backdrops, green screens, or solid color fills in one click—100% locally in your browser with live Tolerance, smooth Edge Feathering, halo Defringe, and transparent PNG export.',
+      steps: [
+        'Upload your photo or logo, or click the built-in White Studio or Chroma Green sample.',
+        'Click any background pixel on the canvas and select Magic Wand (contiguous) or Chroma Key (global).',
+        'Adjust Tolerance, Feathering, and Edge Defringe over the checkerboard preview and export Transparent PNG.',
+      ],
+      faqs: [
+        {
+          question: 'When should I use Magic Wand vs Global Chroma Key?',
+          answer:
+            'Use Magic Wand to protect white or matching highlights inside your foreground subject; use Global Chroma Key for green screens or enclosed gaps inside text.',
+        },
+        {
+          question: 'How do I remove white or green edge halos around my subject?',
+          answer:
+            'Increase Edge Feathering slightly for smoother boundary alpha and raise Edge Halo Defringe to clean residual backdrop tint.',
+        },
+        {
+          question: 'Does background removal run offline/privately inside my browser?',
+          answer:
+            'Yes—every flood-fill and alpha calculation runs 100% client-side with zero external server uploads.',
+        },
+      ],
+    },
+  },
+
+  'image-shadow-mockup': {
+    slug: 'image-shadow-mockup',
+    category: 'images',
+    toolId: 'image-shadow-mockup',
+    relatedSlugs: ['image-frames-borders', 'design-studio', 'crop-image'],
+    ar: {
+      name: 'إطار وظل احترافي للقطات الشاشة',
+      title: 'إطار وظل احترافي للقطات الشاشة أونلاين مجاناً (Mockup Studio) | حلول الصور',
+      description:
+        'حوّل لقطات الشاشة والصور إلى عروض احترافية عبر التحكم بحجم الظل واستدارة الحواف والهوامش وإطار نافذة المتصفح فوق خلفيات متدرجة مجاناً داخل متصفحك.',
+      keywords: [
+        'إطار وظل للقطات الشاشة',
+        'تجميل لقطات الشاشة أونلاين',
+        'إضافة ظل وتدوير حواف الصورة',
+        'إطار نافذة متصفح للصورة',
+        'صانع موك اب لقطات الشاشة مجاناً',
+      ],
+      h1: 'إطار وظل احترافي للقطات الشاشة فوق خلفيات متدرجة وإطار متصفح',
+      intro:
+        'ابرز لقطات شاشة تطبيقك أو موقعك فوراً داخل المتصفح مع منزلقات فورية للتحكم بحجم الظل واستدارة الحواف والهوامش وإطار macOS أو المتصفح وخلفيات متدرجة أو شفافة بتصدير فائق الجودة.',
+      steps: [
+        'ارفع لقطة الشاشة أو الصقها مباشرة من الحافظة أو استخدم عينة واجهة UI الجاهزة.',
+        'اختر نمط النافذة واضبط منزلقات حجم الظل واستدارة الحواف والهوامش ونوع الخلفية المتدرجة أو الشفافة.',
+        'حمّل العرض الاحترافي بجودة عالية (PNG/JPG/WebP) أو انسخه مباشرة إلى الحافظة بضغطة واحدة.',
+      ],
+      faqs: [
+        {
+          question: 'هل تتوفر خلفيات متدرجة وإطارات نافذة متصفح جاهزة؟',
+          answer:
+            'نعم، تشمل الأداة إطارات macOS ومتصفح بشريط عنوان قابل للتعديل مع 10 أنماط خلفيات متدرجة وصلبة وشفافة.',
+        },
+        {
+          question: 'هل يمكنني التحكم في حجم الظل واستدارة الحواف والهوامش بدقة؟',
+          answer:
+            'نعم، تمنحك المنزلقات المباشرة تحكماً كاملاً في حجم وكثافة الظل، ونصف قطر الزوايا، والهوامش المحيطة مع معاينة فورية.',
+        },
+        {
+          question: 'هل يتم رفع لقطات الشاشة الخاصة بي إلى خادم خارجي؟',
+          answer:
+            'لا نهائياً، تتم كامل عمليات تصيير الإطار والظل والخلفيات محلياً 100% داخل متصفحك بخصوصية تامة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Screenshot Frame & Shadow Mockup',
+      title: 'Screenshot Frame & Drop Shadow Mockup Studio Online Free | Image Solutions',
+      description:
+        'Beautify screenshots and UI captures locally in your browser with Drop Shadow, Border Radius, Padding sliders, macOS/Browser window frames, and gradient backdrops.',
+      keywords: [
+        'screenshot frame mockup',
+        'add drop shadow to screenshot',
+        'screenshot beautifier online free',
+        'browser window frame mockup',
+        'rounded corners gradient screenshot',
+      ],
+      h1: 'Screenshot Frame & Drop Shadow Studio with Browser Chrome & Gradients',
+      intro:
+        'Turn plain screenshots into studio-grade visuals inside your browser: dial in Drop Shadow blur, rounded corners, inner padding, optional macOS or Browser chrome, and rich gradient backdrops.',
+      steps: [
+        'Upload a screenshot, paste from your clipboard, or click Sample UI Screenshot to preview instantly.',
+        'Pick a window frame style and fine-tune Drop Shadow, Border Radius, Padding, aspect ratio, and gradient fill.',
+        'Download full-resolution PNG, JPG, or WebP output—or copy straight to your clipboard in one click.',
+      ],
+      faqs: [
+        {
+          question: 'Can I toggle between a clean rounded card, macOS chrome, and a browser frame?',
+          answer:
+            'Yes—switch instantly between Clean Card, macOS Dark/Light traffic lights, or Browser Dark/Light with a customizable URL bar.',
+        },
+        {
+          question: 'Can I export screenshots with a transparent background and drop shadow?',
+          answer:
+            'Yes, choose the Transparent preset and export as PNG or WebP to retain smooth alpha shadows around the frame.',
+        },
+        {
+          question: 'Are sensitive UI screenshots uploaded to external servers?',
+          answer:
+            'Never. All rendering, gradient synthesis, and clipboard exports execute 100% locally in browser memory.',
+        },
+      ],
+    },
+  },
+
+  'instagram-grid-splitter': {
+    slug: 'instagram-grid-splitter',
+    category: 'images',
+    toolId: 'instagram-grid-splitter',
+    relatedSlugs: ['crop-image', 'photo-collage-maker', 'resize-image'],
+    ar: {
+      name: 'مقسّم الصور لشبكة انستجرام',
+      title: 'مقسّم الصور لشبكة انستجرام أونلاين مجاناً (3×3 و3×1 وZIP) | حلول الصور',
+      description:
+        'قسّم أي صورة إلى شبكة انستجرام متساوية (3×1 و3×2 و3×3 أو شبكة مخصصة) مع معاينة حية لخطوط القص وأرقام الترتيب وتنزيل جميع القطع في ملف ZIP واحد.',
+      keywords: [
+        'مقسم الصور لشبكة انستجرام',
+        'تقطيع الصور 3x3 للانستقرام',
+        'تقسيم الصورة الى مربعات',
+        'قص بانر انستجرام 3 قطع',
+        'تنزيل شبكة انستجرام ZIP',
+      ],
+      h1: 'مقسّم الصور لشبكة انستجرام (3×1، 3×2، 3×3) مع خطوط القص وملف ZIP',
+      intro:
+        'حوّل صورك الكبيرة والبانورامية إلى شبكة بروفايل انستجرام متكاملة محلياً داخل المتصفح مع معاينة حية لخطوط القص، ترقيم ذكي بترتيب النشر الصحيح، وتنزيل فردي أو في ملف ZIP واحد.',
+      steps: [
+        'ارفع الصورة عالية الدقة أو البانر المراد تقسيمه إلى شبكة انستجرام.',
+        'اختر التخطيط (3×1، 3×2، 3×3 أو مخصص) ونسبة القص (مربع 1:1 أو طولي 4:5) ونمط ترقيم النشر.',
+        'عاين خطوط القص وأرقام القطع ثم نزّل كل قطعة منفردة أو حمّل جميع القطع مرقمة داخل ZIP.',
+      ],
+      faqs: [
+        {
+          question: 'كيف أضمن رفع القطع بالترتيب الصحيح في شبكة انستجرام؟',
+          answer:
+            'ترقّم الأداة القطع بوضع «ترتيب النشر في انستجرام» بحيث تنشر القطعة #1 (أسفل اليمين) أولاً وصولاً لأعلى اليسار فتكتمل الشبكة بدقة.',
+        },
+        {
+          question: 'هل يدعم المقسم الشبكات الطولية الحديثة 4:5 بجانب المربع 1:1؟',
+          answer:
+            'نعم، يمكنك التبديل بين قص المربعات 1:1 والشبكة الطولية الحديثة 4:5 أو تقسيم كامل أبعاد الصورة دون اقتصاص.',
+        },
+        {
+          question: 'هل يمكنني تنزيل كل قطعة منفردة أم جميعها في ملف ZIP واحد؟',
+          answer:
+            'يتوفر الخياران معاً: أزرار تنزيل فردية لكل قطعة مرقمة، وزر شامل لتنزيل كل القطع مع دليل الترتيب في ملف ZIP واحد.',
+        },
+      ],
+    },
+    en: {
+      name: 'Instagram Grid Photo Splitter',
+      title: 'Instagram Grid Photo Splitter Online Free (3×3, 3×1 & ZIP) | Image Solutions',
+      description:
+        'Split any image into equal Instagram grid tiles (3×1, 3×2, 3×3, or custom) locally in your browser with live cut guides, upload order badges, and single-click ZIP download.',
+      keywords: [
+        'instagram grid splitter',
+        'split photo 3x3 instagram',
+        'instagram puzzle grid cutter',
+        'cut image into grid zip',
+        'split image for instagram carousel',
+      ],
+      h1: 'Split Images into Seamless Instagram Grid Tiles with Cut Preview & ZIP',
+      intro:
+        'Cut high-resolution photos or banners locally in your browser into 3×1, 3×2, 3×3, or custom grids—featuring live dashed cut guides, smart Instagram upload numbering, and one-click ZIP packaging.',
+      steps: [
+        'Upload your high-resolution photo or wide banner into the grid splitter workspace.',
+        'Pick a preset (3×1, 3×2, 3×3, or Custom rows & columns), select 1:1 or 4:5 tile ratio, and choose numbering order.',
+        'Inspect the live numbered cut overlay, then download individual tiles or all numbered slices in one ZIP.',
+      ],
+      faqs: [
+        {
+          question: 'In what order should I post the tiles so they line up on my Instagram grid?',
+          answer:
+            'Keep Instagram Upload Order active—post #1 (bottom-right) first and upload sequentially through the highest tile number (top-left).',
+        },
+        {
+          question: 'Does it support both classic 1:1 square grids and modern 4:5 portrait tiles?',
+          answer:
+            'Yes, choose Square 1:1, Portrait 4:5, or Full Image split modes with instant live overlay recalculation.',
+        },
+        {
+          question: 'Are photos uploaded to any server when slicing and zipping?',
+          answer:
+            'Never. Every crop slice, preview badge, and ZIP archive builds 100% locally inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'image-to-sketch-pixel': {
+    slug: 'image-to-sketch-pixel',
+    category: 'images',
+    toolId: 'image-to-sketch-pixel',
+    relatedSlugs: ['image-filters', 'adjust-image-colors', 'design-studio'],
+    ar: {
+      name: 'محول الصور إلى رسم بالقلم أو بيكسل آرت',
+      title: 'تحويل الصور إلى رسم بالقلم الرصاص أو بيكسل آرت مجاناً | حلول الصور',
+      description:
+        'حوّل صورك إلى رسم خطي بالقلم الرصاص مع ضبط حدة التفاصيل أو إلى فن البيكسل ريترو Pixel Art مع التحكم بحجم البكسل ولوحات الألوان مجاناً داخل المتصفح.',
+      keywords: [
+        'تحويل الصورة إلى رسم بالقلم الرصاص',
+        'تحويل الصور إلى بيكسل آرت',
+        'رسم خطي من الصورة أونلاين',
+        'فلتر قلم رصاص وفحم للصور',
+        'صانع Pixel Art من صورة مجاناً',
+      ],
+      h1: 'محول الصور إلى رسم بالقلم الرصاص أو فن البيكسل (Pixel Art)',
+      intro:
+        'بدّل في مساحة عمل واحدة بين تحويل صورك إلى رسومات خطية بالقلم الرصاص والحبر والألوان الخشبية مع التحكم بتفاصيل الخطوط، أو إلى لوحات Pixel Art ريترو بحجم بكسل ولوحات ألوان مخصصة.',
+      steps: [
+        'ارفع الصورة المراد تحويلها من جهازك أو جرّب إحدى العينات الجاهزة.',
+        'اختر وضع الرسم بالقلم (مع منزلق التفاصيل والتباين) أو وضع فن البيكسل (مع حجم البكسل ولوحة الألوان).',
+        'قارن النتيجة بالأصلية ثم حمّل العمل الفني بالدقة الكاملة بصيغة PNG أو JPG أو WebP.',
+      ],
+      faqs: [
+        {
+          question: 'هل أستطيع التحكم في دقة وتفاصيل خطوط الرسم بالقلم الرصاص؟',
+          answer:
+            'نعم، يتيح لك منزلق حدة التفاصيل ومنزلق عمق التظليل ضبط نعومة أو وضوح الخطوط عبر 4 أساليب: جرافيت وفحم وحبر وألوان خشبية.',
+        },
+        {
+          question: 'ما لوحات الألوان المتوفرة في وضع فن البيكسل Pixel Art؟',
+          answer:
+            'تتضمن الأداة لوحات ريترو شهيرة مثل PICO-8 (16 لوناً)، وGame Boy (4 درجات)، وNES 8-Bit، وباستيل دافئ، بالإضافة للألوان الطبيعية.',
+        },
+        {
+          question: 'هل تُرفع صوري إلى خادم خارجي لتطبيق هذه التأثيرات؟',
+          answer:
+            'لا إطلاقاً، تتم معالجة كافة البكسلات والمرشحات محلياً 100% داخل متصفحك بخصوصية تامة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Photo to Pencil Sketch & Pixel Art',
+      title: 'Photo to Pencil Sketch & Pixel Art Converter Online Free | Image Solutions',
+      description:
+        'Transform any photo into a crisp Pencil Sketch drawing with line detail control or retro 8-bit Pixel Art with block size and curated palettes—100% local in browser.',
+      keywords: [
+        'photo to pencil sketch online',
+        'image to pixel art converter',
+        'convert photo to line drawing free',
+        '8-bit retro pixel art generator',
+        'graphite charcoal sketch filter',
+      ],
+      h1: 'Convert Photos to Pencil Sketch Drawings & Retro Pixel Art Locally',
+      intro:
+        'Switch seamlessly inside one browser workspace between realistic Pencil Sketch line art (Graphite, Charcoal, Ink, Colored Pencil) and authentic Pixel Art powered by block quantization and classic palettes.',
+      steps: [
+        'Upload your photo from any device or pick a built-in Architecture or Studio sample.',
+        'Switch between Pencil Sketch (Detail & Contrast sliders) or Pixel Art (Block Size & Retro Palette selectors).',
+        'Toggle Result vs Original to verify crispness, then download full-resolution PNG, JPG, or WebP.',
+      ],
+      faqs: [
+        {
+          question: 'Can I control line sharpness and stroke darkness in Pencil Sketch mode?',
+          answer:
+            'Yes—adjust Detail Sensitivity and Contrast sliders across Graphite, Charcoal, Ink Outline, and Colored Pencil styles.',
+        },
+        {
+          question: 'Which retro palettes are included in Pixel Art mode?',
+          answer:
+            'Includes Natural Quantized, Retro PICO-8 (16), Classic Game Boy (4-shade), 8-Bit Arcade (20), Warm Pastel (12), and Monochrome.',
+        },
+        {
+          question: 'Do my private photos stay on my device?',
+          answer:
+            'Yes—every Color-Dodge edge contour and Pixel Art palette lookup runs 100% locally inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'qr-code-image-generator': {
+    slug: 'qr-code-image-generator',
+    category: 'images',
+    toolId: 'qr-code-image-generator',
+    relatedSlugs: ['favicon-generator', 'design-studio', 'watermark-image'],
+    ar: {
+      name: 'مولد QR Code بشعار مخصص',
+      title: 'مولد QR Code بشعار مخصص أونلاين مجاناً – تصدير PNG وSVG | حلول الصور',
+      description:
+        'أنشئ رمز QR Code احترافياً لأي رابط أو نص أو شبكة Wi-Fi مع تخصيص الألوان ونمط النقاط ووضع شعارك بالمنتصف تلقائياً وتنزيله بصيغة PNG عالية الدقة أو SVG متجه.',
+      keywords: [
+        'مولد QR Code بشعار مخصص',
+        'إنشاء رمز QR لرابط مجاناً',
+        'صانع باركود QR ألوان وSVG',
+        'توليد رمز QR للواي فاي Wi-Fi',
+        'تنزيل QR Code بصيغة SVG وPNG',
+      ],
+      h1: 'مولد QR Code احترافي بشعار في المنتصف وتصدير PNG وSVG متجه',
+      intro:
+        'صمّم رمز استجابة سريع (QR Code) مخصصاً لعلامتك التجارية محلياً داخل المتصفح: أدخل رابطاً أو نصاً أو شبكة Wi-Fi، واختر الألوان وشكل النقاط والزوايا، وأضف شعارك بالمنتصف مع تصدير PNG فائق الدقة أو SVG متجه.',
+      steps: [
+        'أدخل الرابط الإلكتروني أو النص أو اختر تبويب شبكة Wi-Fi لإدخال بيانات الاتصال.',
+        'خصّص لون الرمز والخلفية ونمط النقاط والزوايا، ثم ارفع شعارك الاختياري واضبط حجمه وهامشه.',
+        'حمّل رمز QR فوراً بصيغة PNG (حتى 2048px) أو بصيغة SVG المتجهة الجاهزة للطباعة.',
+      ],
+      faqs: [
+        {
+          question: 'هل يظل رمز QR Code سريع القراءة عند وضع شعار في المنتصف؟',
+          answer:
+            'نعم، يضبط المولد مستوى تصحيح الأخطاء على H (استعادة 30%) ويفرّغ مساحة دقيقة أسفل الشعار ليُمسح الرمز فوراً بأي هاتف.',
+        },
+        {
+          question: 'هل يدعم التصدير صيغة SVG المتجهة للمطابع بجانب PNG؟',
+          answer:
+            'نعم، يمكنك تنزيل الرمز كصورة PNG بدقة تصل إلى 2048 بكسل أو كملف SVG متجه بالكامل يتضمن الأشكال والشعار المدمج.',
+        },
+        {
+          question: 'هل تنتهي صلاحية الرمز أو تُرسل الروابط والشعارات لأي خادم؟',
+          answer:
+            'لا نهائياً؛ الرموز ثابتة ولا تنتهي صلاحيتها وتُنشأ كلياً داخل متصفحك دون رفع أي رابط أو شعار.',
+        },
+      ],
+    },
+    en: {
+      name: 'QR Code Generator with Custom Logo',
+      title: 'QR Code Generator with Logo Online Free – PNG & Vector SVG | Image Solutions',
+      description:
+        'Generate custom branded QR codes for URLs, text, or Wi-Fi with colors, dot shapes, center logo overlay, and high-DPI PNG or scalable SVG export locally in browser.',
+      keywords: [
+        'qr code generator with logo',
+        'custom qr code svg png free',
+        'branded qr maker online',
+        'wifi qr code creator',
+        'rounded dots qr generator',
+      ],
+      h1: 'Custom Branded QR Code Generator with Center Logo, PNG & Vector SVG',
+      intro:
+        'Design scannable QR codes locally inside your browser: encode URLs, UTF-8 text, or Wi-Fi logins with custom colors, rounded/dot modules, optional center logo cutout, ECC-H protection, and HD PNG or SVG export.',
+      steps: [
+        'Enter your destination URL or text—or switch to the Wi-Fi tab to encode network credentials.',
+        'Style foreground/background colors, dot shapes, corner eyes, and upload an optional center logo.',
+        'Download crisp PNG up to 2048px or infinitely scalable Vector SVG (including embedded logo).',
+      ],
+      faqs: [
+        {
+          question: 'Does adding a center logo keep the QR code scannable on phones?',
+          answer:
+            'Yes—adding a logo auto-activates ECC Level H (30% redundancy) and cuts clean center cushion spacing while keeping corner eyes untouched.',
+        },
+        {
+          question: 'Can I export true vector SVG files with my custom colors and logo?',
+          answer:
+            'Yes, download pure vector SVG with geometric dot paths and embedded logo data, or export PNG up to 2048×2048 px.',
+        },
+        {
+          question: 'Do generated QR codes expire or send data to external servers?',
+          answer:
+            'Never. QR codes are direct, permanent, and encoded 100% locally in browser memory with zero tracking redirects.',
+        },
+      ],
+    },
+  },
+
+  'image-compare-slider': {
+    slug: 'image-compare-slider',
+    category: 'images',
+    toolId: 'image-compare-slider',
+    relatedSlugs: ['compress-image', 'image-converter', 'adjust-image-colors'],
+    ar: {
+      name: 'مقارنة صورتين بسلايدر تفاعلي',
+      title: 'مقارنة صورتين بسلايدر قبل وبعد أونلاين مجاناً | حلول الصور',
+      description:
+        'ارفع صورتين للمقارنة بينهما عبر سلايدر سحب أفقي أو عمودي وتكبير حتى 400%، مع جدول مقارنة تقني يعرض الأبعاد والصيغة وحجم الملف ونسبة الفرق محلياً.',
+      keywords: [
+        'مقارنة صورتين بسلايدر',
+        'مقارنة الصور قبل وبعد',
+        'كشف فرق حجم وجودة الصور',
+        'مقارنة صورتين أفقياً وعمودياً',
+        'تحليل فرق الأبعاد والصيغ',
+      ],
+      h1: 'مقارنة صورتين بسلايدر تفاعلي وجدول تقني للأبعاد والحجم',
+      intro:
+        'قارن بدقة بين صورتين (مثل الصورة الأصلية مقابل النسخة المضغوطة أو المعدّلة) عبر فاصل سحب تفاعلي وتكبير 400% مع جدول فوري يوضح فروقات الحجم والأبعاد والصيغة.',
+      steps: [
+        'ارفع الصورة الأولى (قبل) والصورة الثانية (بعد) أو حمّل عينة المقارنة الجاهزة.',
+        'اختر الانقسام الأفقي أو العمودي واسحب الفاصل التفاعلي مع التكبير حتى 400% لفحص التفاصيل.',
+        'تصفح جدول المقارنة التقنية لمراجعة الأبعاد والصيغ ونسبة التوفير في الحجم والتطابق البصري.',
+      ],
+      faqs: [
+        {
+          question: 'هل يدعم السلايدر المقارنة الأفقية والعمودية والتكبير؟',
+          answer:
+            'نعم، يمكنك التبديل بين الانقسام الأفقي والعمودي والتكبير حتى 400% مع وضع تحريك العدسة لفحص أدق التفاصيل.',
+        },
+        {
+          question: 'ماذا يعرض جدول المقارنة التقني أسفل الصورتين؟',
+          answer:
+            'يعرض الجدول الأبعاد بالبكسل، النسبة، الصيغة، حجم الملف الفعلي، نسبة التوفير بالبايت والمئوية، ونسبة التطابق البصري.',
+        },
+        {
+          question: 'هل تُرفع صوري إلى خادم خارجي أثناء المقارنة؟',
+          answer:
+            'لا إطلاقاً، تتم المقارنة وحساب الفروق اللونية والتقنية بالكامل محلياً داخل متصفحك بخصوصية تامة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Interactive Image Compare Slider',
+      title: 'Compare Two Images Before & After Slider Free – 400% Zoom | Image Solutions',
+      description:
+        'Upload two images to compare side by side with a horizontal or vertical split slider, 400% zoom, and a technical comparison table for dimensions, format, and size delta.',
+      keywords: [
+        'image compare slider online',
+        'before and after photo compare',
+        'compare two images size format',
+        'visual image diff tool free',
+        'zoom image comparison slider',
+      ],
+      h1: 'Interactive Before & After Image Compare Slider with Technical Diff Table',
+      intro:
+        'Inspect compression efficiency, retouching edits, or format conversions locally by dragging a horizontal/vertical split slider with 400% zoom and live byte/dimension comparison metrics.',
+      steps: [
+        'Upload Image A (Before) and Image B (After) or click Load Sample Comparison.',
+        'Switch Horizontal/Vertical split orientation, drag the slider, and zoom up to 400% to inspect details.',
+        'Check the technical comparison table below for exact dimensions, format changes, byte savings, and similarity %.',
+      ],
+      faqs: [
+        {
+          question: 'Can I zoom in and switch between horizontal and vertical compare sliders?',
+          answer:
+            'Yes—toggle Horizontal or Vertical split anytime and zoom up to 400% with pan controls to inspect crisp pixel details.',
+        },
+        {
+          question: 'What information is shown in the technical comparison table?',
+          answer:
+            'It lists pixel dimensions, aspect ratios, image formats, file sizes, byte & percentage size deltas, and local RGBA visual similarity.',
+        },
+        {
+          question: 'Do my compared images stay private on my device?',
+          answer:
+            'Yes, both visual rendering and technical diff analysis execute 100% locally inside your browser with zero uploads.',
+        },
+      ],
+    },
+  },
+
+  'image-to-base64': {
+    slug: 'image-to-base64',
+    category: 'images',
+    toolId: 'image-to-base64',
+    relatedSlugs: ['image-converter', 'compress-image', 'favicon-generator'],
+    ar: {
+      name: 'محول الصور إلى Base64 والعكس',
+      title: 'تحويل الصور إلى Base64 والعكس (CSS وHTML وData URI) مجاناً | حلول الصور',
+      description:
+        'حوّل أي صورة إلى نص Base64 أو Data URI أو كود CSS background-image وHTML <img> فوراً، أو الصق كود Base64 لفك ترميزه وعرضه وتنزيله كصورة محلياً.',
+      keywords: [
+        'تحويل الصورة إلى Base64',
+        'تحويل Base64 إلى صورة',
+        'مولد Data URI للصور',
+        'كود CSS background-image Base64',
+        'استخراج وسم HTML img Base64',
+      ],
+      h1: 'محول الصور إلى Base64 والعكس (Data URI وCSS وHTML) داخل المتصفح',
+      intro:
+        'أداة شاملة للمطورين والمصممين تعمل محلياً 100%: حوّل أي صورة إلى كود Base64 وCSS وHTML بضغطة زر، أو الصق سلسلة Base64 لتتحول تلقائياً إلى صورة قابلة للتنزيل.',
+      steps: [
+        'اختر وضع «صورة ← Base64» أو وضع «Base64 ← صورة» حسب حاجتك.',
+        'ارفع الصورة للحصول على Data URI أو Base64 أو كود CSS وHTML جاهز للنسخ السريع.',
+        'أو الصق كود Base64 في وضع فك الترميز لمعاينة الصورة وتنزيلها بصيغتها الأصلية أو PNG/JPG/WebP.',
+      ],
+      faqs: [
+        {
+          question: 'ما صيغ الأكواد الجاهزة التي توفرها الأداة عند تحويل الصورة؟',
+          answer:
+            'توفر Full Data URI، وBase64 الخام، وكود CSS background-image، ووسم HTML <img> بالأبعاد، ورابط Markdown مع زر نسخ فوري.',
+        },
+        {
+          question: 'هل يكتشف وضع Base64 ← صورة نوع الصورة حتى بدون بادئة Data URI؟',
+          answer:
+            'نعم، يفحص المحرك التوقيع الرقمي للبايتات الأولى للتعرف على PNG وJPG وWebP وSVG وGIF وICO وAVIF تلقائياً.',
+        },
+        {
+          question: 'هل يتم إرسال الصور أو الأكواد لأي خادم خارجي؟',
+          answer:
+            'لا نهائياً، جميع عمليات الترميز وفك الترميز والتنزيل تجري محلياً 100% في ذاكرة متصفحك.',
+        },
+      ],
+    },
+    en: {
+      name: 'Image to Base64 & Decoder',
+      title: 'Image to Base64 & Base64 to Image Converter Free – CSS & HTML | Image Solutions',
+      description:
+        'Convert any image into raw Base64, Data URI, CSS background-image, or HTML <img> code—or paste Base64 strings to decode, preview, and download as an image locally.',
+      keywords: [
+        'image to base64 converter',
+        'base64 to image decoder',
+        'data uri generator css html',
+        'convert png svg to base64',
+        'decode base64 image download',
+      ],
+      h1: 'Convert Images to Base64 (Data URI, CSS & HTML) & Decode Base64 to Image',
+      intro:
+        'Dual-mode local developer studio: turn any image into copy-ready Base64, Data URI, CSS background-image, or HTML <img> snippets—or paste Base64 text to inspect and download your image.',
+      steps: [
+        'Choose Image → Base64 to encode an image file, or Base64 → Image to decode a string.',
+        'Upload your photo to generate Data URI, Raw Base64, CSS, HTML <img>, and Markdown snippets with one-click copy.',
+        'Or paste Base64/Data URI code in Decode mode to preview the image and download in original format or PNG/JPG/WebP.',
+      ],
+      faqs: [
+        {
+          question: 'Which developer code snippets can I generate from an image?',
+          answer:
+            'Generate full Data URIs, Raw Base64 strings, CSS background-image classes, sized HTML <img> tags, and Markdown syntax.',
+        },
+        {
+          question: 'Can Decode mode detect the image format without a data:image header?',
+          answer:
+            'Yes—magic-byte sniffing automatically detects PNG, JPG, WebP, SVG, GIF, ICO, and AVIF from raw Base64 payloads.',
+        },
+        {
+          question: 'Is my image or Base64 payload uploaded anywhere?',
+          answer:
+            'Never. Both encoding and decoding happen 100% locally inside browser memory with zero server requests.',
+        },
+      ],
+    },
+  },
+
+  ...SEO_PDF_TOOLS_CONFIG,
+  ...SEO_FILE_TOOLS_CONFIG,
 };
 
 export const SEO_TOOLS_LIST: SeoToolConfigEntry[] = Object.values(SEO_TOOLS_CONFIG);

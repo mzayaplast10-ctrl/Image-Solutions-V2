@@ -1,16 +1,39 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useApp } from '../../context/AppContext.tsx';
 import { SECTIONS } from '../../registry/tools.ts';
+import type { Language } from '../../types/tools.ts';
+
+// Fixed list of 6 core quick links only — do NOT append future new tools here automatically.
+const FOOTER_QUICK_TOOLS = [
+  { path: '/resize-image', labelAr: 'تغيير حجم الصورة', labelEn: 'Resize Image' },
+  { path: '/compress-image', labelAr: 'ضغط الصور', labelEn: 'Compress Image' },
+  { path: '/image-converter', labelAr: 'محول الصور الشامل', labelEn: 'Image Converter' },
+  { path: '/ai-image-generator', labelAr: 'توليد الصور بالذكاء الاصطناعي', labelEn: 'AI Image Generator' },
+  { path: '/merge-pdf', labelAr: 'دمج PDF', labelEn: 'Merge PDF' },
+  { path: '/compress-pdf', labelAr: 'ضغط PDF', labelEn: 'Compress PDF' },
+] as const;
 
 export function Footer() {
   const { t } = useApp();
+  const location = useLocation();
+  const activeLangPrefix: Language | undefined =
+    location.pathname === '/ar' || location.pathname.startsWith('/ar/')
+      ? 'ar'
+      : location.pathname === '/en' || location.pathname.startsWith('/en/')
+      ? 'en'
+      : undefined;
+
+  const prefixHref = (path: string) => {
+    if (!activeLangPrefix) return path;
+    return path === '/' ? `/${activeLangPrefix}` : `/${activeLangPrefix}${path}`;
+  };
 
   return (
     <footer className="mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="mx-auto max-w-[1280px] px-4 py-12 md:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link to="/" className="text-lg font-bold text-[var(--text-primary)]">
+            <Link to={prefixHref('/')} className="text-lg font-bold text-[var(--text-primary)]">
               {t('Image Solutions – حلول الصور', 'Image Solutions')}
             </Link>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -28,7 +51,7 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
               {SECTIONS.map((sec) => (
                 <li key={sec.id}>
-                  <Link to={`/sections/${sec.id}`} className="hover:text-[var(--text-primary)] hover:underline">
+                  <Link to={prefixHref(`/sections/${sec.id}`)} className="hover:text-[var(--text-primary)] hover:underline">
                     {t(sec.nameAr, sec.nameEn)}
                   </Link>
                 </li>
@@ -38,92 +61,22 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-bold text-[var(--text-primary)]">
-              {t('أدوات سريعة', 'Quick Links')}
+              {t('أدوات سريعة', 'Quick Tools')}
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
-              <li>
-                <Link to="/resize-image" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('تغيير حجم الصورة', 'Resize Image')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/compress-image" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('ضغط الصور', 'Compress Image')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/image-converter" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('محول الصور الشامل', 'Image Converter')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/bulk-image-processor" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('المعالجة الجماعية للصور', 'Bulk Image Processor')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/ai-image-generator" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('توليد الصور بالذكاء الاصطناعي', 'AI Image Generator')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/pdf/merge-pdf" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('دمج وتنظيم صفحات PDF', 'Merge & Organize PDF Pages')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/pdf/images-to-pdf" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('تحويل الصور وPDF', 'Images & PDF Converter')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/pdf/compress-pdf" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('ضغط وتنظيف PDF', 'Compress & Clean PDF')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/pdf/pdf-editor" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('محرر وتوقيع PDF', 'PDF Editor & Sign')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/pdf/pdf-search-extract" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('بحث واستخراج PDF', 'Search & Extract PDF')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/pdf/protect-unlock-pdf" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('حماية وطمس ومقارنة PDF', 'Protect, Redact & Compare PDF')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/pdf/word-pdf-converter" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('تحويل Word وExcel وPPTX وPDF', 'Office (DOCX/XLSX/PPTX) ↔ PDF')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/file/csv-json-converter" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('تحويل CSV ↔ JSON وMarkdown وفحص الملفات', 'CSV ↔ JSON, Markdown & Metadata')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/file/office-to-pdf" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('تحويل Office وOpenDocument وCSV ↔ Excel', 'Office, ODF & CSV ↔ XLSX')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/file/archive-zip-manager" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('إدارة الأرشيف ZIP/TAR/GZ وEPUB وXML/YAML', 'Archives (ZIP/TAR/GZ), EPUB & XML/YAML')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/file/sql-sqlite-converter" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('محول SQL والترجمات وفحص البصمة والتقسيم', 'SQL, Subtitles, Hash & File Split')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/ai-governance" className="hover:text-[var(--text-primary)] hover:underline">
-                  {t('حوكمة الذكاء الاصطناعي والتراخيص', 'AI Governance & Licensing')}
+              {FOOTER_QUICK_TOOLS.map((item) => (
+                <li key={item.path}>
+                  <Link to={prefixHref(item.path)} className="hover:text-[var(--text-primary)] hover:underline">
+                    {t(item.labelAr, item.labelEn)}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-1">
+                <Link
+                  to={prefixHref('/')}
+                  className="font-semibold text-[var(--accent-text)] hover:underline"
+                >
+                  {t('عرض جميع الأدوات', 'View All Tools')}
                 </Link>
               </li>
             </ul>

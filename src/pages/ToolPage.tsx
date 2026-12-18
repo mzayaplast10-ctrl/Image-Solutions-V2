@@ -3,10 +3,20 @@ import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, Clock, FileCheck2, HardDrive, Info, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { AiImageGenerator } from '../components/workspace/AiImageGenerator.tsx';
+import { Base64ImageWorkbench } from '../components/workspace/Base64ImageWorkbench.tsx';
 import { BatchWorkbench } from '../components/workspace/BatchWorkbench.tsx';
 import { CollageWorkbench } from '../components/workspace/CollageWorkbench.tsx';
+import { ColorExtractorWorkbench } from '../components/workspace/ColorExtractorWorkbench.tsx';
 import { ConvertWorkbench } from '../components/workspace/ConvertWorkbench.tsx';
+import { ExifRemoverWorkbench } from '../components/workspace/ExifRemoverWorkbench.tsx';
+import { FaviconGeneratorWorkbench } from '../components/workspace/FaviconGeneratorWorkbench.tsx';
+import { GridSplitterWorkbench } from '../components/workspace/GridSplitterWorkbench.tsx';
+import { ImageCompareWorkbench } from '../components/workspace/ImageCompareWorkbench.tsx';
 import { ImageWorkbench, type WorkbenchTab } from '../components/workspace/ImageWorkbench.tsx';
+import { QrCodeLogoWorkbench } from '../components/workspace/QrCodeLogoWorkbench.tsx';
+import { ShadowMockupWorkbench } from '../components/workspace/ShadowMockupWorkbench.tsx';
+import { SketchAndPixelWorkbench } from '../components/workspace/SketchAndPixelWorkbench.tsx';
+import { SolidBgRemoverWorkbench } from '../components/workspace/SolidBgRemoverWorkbench.tsx';
 import { PdfPagesWorkbench } from '../components/workspace/PdfPagesWorkbench.tsx';
 import { PdfImagesWorkbench } from '../components/workspace/PdfImagesWorkbench.tsx';
 import { PdfOptimizeWorkbench } from '../components/workspace/PdfOptimizeWorkbench.tsx';
@@ -25,6 +35,7 @@ import { ToolSeoSection } from '../components/tools/ToolSeoSection.tsx';
 import {
   getSeoToolBySlug,
   getSeoToolByToolId,
+  getToolSeoHref,
 } from '../config/seo-tools-config.ts';
 import { applyPageSeo, buildToolStructuredData } from '../lib/seo.ts';
 import { SECTIONS, TOOLS, getToolBySlug } from '../registry/tools.ts';
@@ -88,7 +99,8 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
           section,
           effectiveLang,
           window.location.origin,
-          seoConfig
+          seoConfig,
+          forcedLang
         ),
       });
     } else if (typeof window !== 'undefined') {
@@ -156,17 +168,21 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
                 {t('عرض مصفوفة قرارات الذكاء الاصطناعي والتراخيص', 'View AI Governance & Licensing Matrix')}
               </Link>
             )}
-            {relatedTools.some((r) => r.status === 'available') && (
-              <Link
-                to={`/tools/${relatedTools.find((r) => r.status === 'available')!.section}/${relatedTools.find((r) => r.status === 'available')!.slug}`}
-                className="inline-flex min-h-[42px] items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-5 py-2 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-              >
-                {t(
-                  `جرّب البديل المتاح: ${relatedTools.find((r) => r.status === 'available')!.nameAr}`,
-                  `Try Active Tool: ${relatedTools.find((r) => r.status === 'available')!.nameEn}`
-                )}
-              </Link>
-            )}
+            {(() => {
+              const firstActiveRelated = relatedTools.find((r) => r.status === 'available');
+              if (!firstActiveRelated) return null;
+              return (
+                <Link
+                  to={getToolSeoHref(firstActiveRelated, forcedLang)}
+                  className="inline-flex min-h-[42px] items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-5 py-2 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                >
+                  {t(
+                    `جرّب البديل المتاح: ${firstActiveRelated.nameAr}`,
+                    `Try Active Tool: ${firstActiveRelated.nameEn}`
+                  )}
+                </Link>
+              );
+            })()}
           </div>
         </div>
       );
@@ -191,6 +207,46 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
 
     if (tool.workbenchMode === 'ai-generate') {
       return <AiImageGenerator />;
+    }
+
+    if (tool.workbenchMode === 'exif-remove') {
+      return <ExifRemoverWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'color-extract') {
+      return <ColorExtractorWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'favicon-gen') {
+      return <FaviconGeneratorWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'solid-bg-remove') {
+      return <SolidBgRemoverWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'shadow-mockup') {
+      return <ShadowMockupWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'grid-splitter') {
+      return <GridSplitterWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'sketch-pixel') {
+      return <SketchAndPixelWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'qr-logo') {
+      return <QrCodeLogoWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-compare') {
+      return <ImageCompareWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-base64') {
+      return <Base64ImageWorkbench />;
     }
 
     if (tool.workbenchMode === 'pdf-merge') {
@@ -250,15 +306,30 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
     }
 
     if (tool.workbenchMode === 'pdf-office-word') {
-      return <PdfOfficeWorkbench initialPair="word" initialDirection="office-to-pdf" />;
+      return (
+        <PdfOfficeWorkbench
+          initialPair={seoConfig?.workbenchPreset?.pdfOfficePair ?? 'word'}
+          initialDirection={seoConfig?.workbenchPreset?.pdfOfficeDirection ?? 'office-to-pdf'}
+        />
+      );
     }
 
     if (tool.workbenchMode === 'pdf-office-excel') {
-      return <PdfOfficeWorkbench initialPair="excel" initialDirection="office-to-pdf" />;
+      return (
+        <PdfOfficeWorkbench
+          initialPair={seoConfig?.workbenchPreset?.pdfOfficePair ?? 'excel'}
+          initialDirection={seoConfig?.workbenchPreset?.pdfOfficeDirection ?? 'office-to-pdf'}
+        />
+      );
     }
 
     if (tool.workbenchMode === 'pdf-office-ppt-html') {
-      return <PdfOfficeWorkbench initialPair="powerpoint" initialDirection="office-to-pdf" />;
+      return (
+        <PdfOfficeWorkbench
+          initialPair={seoConfig?.workbenchPreset?.pdfOfficePair ?? 'powerpoint'}
+          initialDirection={seoConfig?.workbenchPreset?.pdfOfficeDirection ?? 'office-to-pdf'}
+        />
+      );
     }
 
     if (tool.workbenchMode === 'file-csv-json') {
@@ -306,7 +377,12 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
     }
 
     if (tool.workbenchMode === 'file-hash-compare') {
-      return <FileStage4Workbench initialMode="hash-compare" />;
+      return (
+        <FileStage4Workbench
+          initialMode="hash-compare"
+          initialHashSubMode={seoConfig?.workbenchPreset?.fileStage4SubMode ?? 'checksum'}
+        />
+      );
     }
 
     return <ImageWorkbench initialTab={(tool.workbenchMode as WorkbenchTab) ?? 'resize'} />;

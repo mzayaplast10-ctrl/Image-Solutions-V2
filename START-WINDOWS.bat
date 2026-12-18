@@ -30,6 +30,7 @@ if errorlevel 1 (
 
 if not exist "node_modules\.bin\tsx.cmd" goto do_install
 if not exist "node_modules\vite\package.json" goto do_install
+if not exist "node_modules\qrcode\package.json" goto do_install
 goto after_install
 
 :do_install

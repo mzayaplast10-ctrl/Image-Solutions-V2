@@ -1,15 +1,18 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   AlignRight,
+  AppWindow,
   ArrowLeftRight,
   ArrowUpLeft,
   ArrowUpRight,
   BookOpen,
   Braces,
   Captions,
+  Code2,
   Crop,
   Database,
   Eraser,
+  EyeOff,
   FileArchive,
   FileCode2,
   FileImage,
@@ -20,6 +23,7 @@ import {
   FileSpreadsheet,
   Frame,
   GitCompare,
+  Grid3x3,
   ImagePlus,
   Lasso,
   Layers,
@@ -28,9 +32,13 @@ import {
   Lock,
   Maximize2,
   Minimize2,
+  Monitor,
   Paintbrush,
+  Palette,
+  Pencil,
   PenTool,
   Presentation,
+  QrCode,
   RotateCw,
   ScanText,
   Scissors,
@@ -46,7 +54,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import { getToolSeoHref } from '../../config/seo-tools-config.ts';
-import type { ToolDefinition } from '../../types/tools.ts';
+import type { Language, ToolDefinition } from '../../types/tools.ts';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Maximize2,
@@ -90,17 +98,33 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   FileArchive,
   BookOpen,
   Braces,
+  EyeOff,
+  Palette,
+  AppWindow,
+  Monitor,
+  Grid3x3,
+  Pencil,
+  QrCode,
+  Code2,
 };
 
-export function ToolCard({ tool }: { tool: ToolDefinition }) {
+export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefix?: Language }) {
   const { lang, t } = useApp();
+  const location = useLocation();
+  const detectedPrefix: Language | undefined =
+    langPrefix ??
+    (location.pathname === '/ar' || location.pathname.startsWith('/ar/')
+      ? 'ar'
+      : location.pathname === '/en' || location.pathname.startsWith('/en/')
+      ? 'en'
+      : undefined);
   const Icon = ICON_MAP[tool.iconName] ?? Sparkles;
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
   const isAvailable = tool.status === 'available';
 
   return (
     <Link
-      to={getToolSeoHref(tool)}
+      to={getToolSeoHref(tool, detectedPrefix)}
       className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--btn-primary)] hover:bg-[var(--bg-elevated)]"
     >
       <div>

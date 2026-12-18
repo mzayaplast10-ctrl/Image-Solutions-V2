@@ -79,7 +79,7 @@ export function AiImageGenerator() {
   const sendToEditor = () => {
     if (!generatedUrl) return;
     window.sessionStorage.setItem('image_solutions_handoff_image', generatedUrl);
-    navigate('/tools/image/resize-image');
+    navigate('/resize-image');
   };
 
   const buildAiProject = useCallback(

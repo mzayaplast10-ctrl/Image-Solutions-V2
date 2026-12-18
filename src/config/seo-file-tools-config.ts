@@ -1,0 +1,1089 @@
+import type { SeoToolConfigEntry } from './seo-tools-config.ts';
+
+/**
+ * Batch 3: 12 File Tools + Split/Merge Sub-Route
+ */
+export const SEO_FILE_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
+  'csv-to-json': {
+    slug: 'csv-to-json',
+    category: 'files',
+    toolId: 'csv-json-converter',
+    relatedSlugs: ['csv-to-excel', 'yaml-xml-converter', 'sql-converter'],
+    ar: {
+      name: 'تحويل CSV إلى JSON والعكس',
+      title: 'تحويل CSV إلى JSON والعكس أونلاين مجاناً – معالجة محلية سريعة | حلول الصور',
+      description:
+        'حوّل ملفات CSV وTSV إلى JSON منسّق والعكس مع دعم الترميز العربي Windows-1256 وUTF-8 أونلاين مجاناً داخل متصفحك بخصوصية تامة دون رفع البيانات.',
+      keywords: [
+        'تحويل CSV إلى JSON',
+        'تحويل JSON إلى CSV',
+        'تحويل ملفات إكسل إلى JSON عربي',
+        'CSV to JSON أونلاين مجاناً',
+        'معالجة ملفات CSV محلياً',
+      ],
+      h1: 'تحويل ملفات CSV وTSV إلى JSON والعكس مع دعم العربية',
+      intro:
+        'حوّل الجداول النصية CSV/TSV إلى كائنات JSON مهيكلة أو حوّل مصفوفات JSON إلى ملف CSV متوافق مع Excel بضغطة واحدة مع كشف تلقائي للفاصل والترميز العربي.',
+      steps: [
+        'اختر ملف CSV/JSON أو الصق النص مباشرة في مساحة المحول.',
+        'حدد نوع التحويل (CSV → JSON أو JSON → CSV)، والفاصل، وخيار ترميز UTF-8 BOM.',
+        'انسخ النتيجة المنسقة أو نزّل الملف النهائي فوراً على جهازك.',
+      ],
+      faqs: [
+        {
+          question: 'هل يعالج المحول ملفات CSV العربية التي تظهر برموز غريبة (Windows-1256)؟',
+          answer:
+            'نعم، يكتشف المحرك ترميز Windows-1256 وUTF-16 ويصلح النصوص العربية تلقائياً مع إضافة UTF-8 BOM عند تصدير CSV.',
+        },
+        {
+          question: 'هل يدعم التحويل من JSON المتداخل إلى جدول CSV مسطح؟',
+          answer:
+            'نعم، يقوم المحرك بتسطيح الحقول المتداخلة تلقائياً (Dot Notation) لتمثيلها بسلاسة في أعمدة CSV.',
+        },
+        {
+          question: 'هل تُرفع بيانات العملاء أو ملفات CSV إلى أي خادم؟',
+          answer:
+            'لا إطلاقاً، تتم كافة عمليات التحويل والتنسيق داخل ذاكرة متصفحك فقط.',
+        },
+      ],
+    },
+    en: {
+      name: 'CSV ↔ JSON Converter',
+      title: 'CSV to JSON & JSON to CSV Converter Online Free | Image Solutions',
+      description:
+        'Convert CSV/TSV spreadsheets into clean JSON arrays and back online for free. Auto-detects delimiters and Arabic Windows-1256 encoding locally in browser.',
+      keywords: [
+        'csv to json online',
+        'json to csv converter',
+        'tsv to json free',
+        'flatten nested json to csv',
+        'arabic csv utf8 bom',
+      ],
+      h1: 'Bidirectional CSV / TSV ↔ JSON Converter in Browser',
+      intro:
+        'Convert delimited CSV or TSV sheets into formatted JSON—or flatten nested JSON objects into Excel-ready CSV with automatic delimiter detection and legacy encoding recovery.',
+      steps: [
+        'Drop your .csv, .tsv, or .json file, or paste raw text directly.',
+        'Pick conversion direction, delimiter style, and UTF-8 BOM toggle.',
+        'Copy structured output or download the converted file instantly.',
+      ],
+      faqs: [
+        {
+          question: 'Does it automatically detect comma vs semicolon delimiters?',
+          answer:
+            'Yes, comma, semicolon, tab, and pipe delimiters are auto-detected cleanly.',
+        },
+        {
+          question: 'Can it recover Arabic characters from Windows-1256 CSV exports?',
+          answer:
+            'Yes, built-in encoding repair decodes legacy Arabic CSVs cleanly without mojibake.',
+        },
+        {
+          question: 'Is my tabular data kept completely private?',
+          answer:
+            'Always—parsing and serialization run 100% locally in your browser.',
+        },
+      ],
+    },
+  },
+
+  'markdown-converter': {
+    slug: 'markdown-converter',
+    category: 'files',
+    toolId: 'txt-markdown-converter',
+    relatedSlugs: ['epub-converter', 'pdf-to-word', 'yaml-xml-converter'],
+    ar: {
+      name: 'تحويل Markdown إلى HTML وPDF والعكس',
+      title: 'تحويل Markdown إلى HTML وPDF والعكس أونلاين مجاناً | حلول الصور',
+      description:
+        'اكتب وحوّل ملفات Markdown وTXT إلى صفحات HTML5 أو مستندات PDF والعكس مع معاينة حية ودعم RTL أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'تحويل Markdown إلى HTML',
+        'تحويل Markdown إلى PDF',
+        'تحويل HTML إلى Markdown',
+        'محرر Markdown عربي أونلاين',
+        'markdown converter free',
+      ],
+      h1: 'تحويل Markdown وTXT إلى HTML وPDF مع معاينة فورية',
+      intro:
+        'حرّر نصوص Markdown مع معاينة حية فورية، وحوّل مستنداتك إلى HTML نظيف أو PDF أنيق جاهز للنشر، أو اعكس HTML إلى Markdown منظّم محلياً داخل متصفحك.',
+      steps: [
+        'الصق نص Markdown أو HTML أو ارفع ملف .md أو .txt أو .html.',
+        'عاين التنسيق النهائي بالعربية RTL أو الإنجليزية مع عدّ الكلمات.',
+        'نزّل الملف بالصيغة المطلوبة (HTML أو PDF أو Markdown أو TXT) فوراً.',
+      ],
+      faqs: [
+        {
+          question: 'هل يدعم المحول الجداول وقوالب الأكواد في Markdown (GFM)؟',
+          answer:
+            'نعم، يدعم العناوين، الجداول، القوائم، الاقتباسات، وكتل الأكواد البرمجية بالكامل.',
+        },
+        {
+          question: 'هل يتم تعقيم HTML الناتج قبل المعاينة أو التحويل؟',
+          answer:
+            'نعم، يُعقم كود HTML تلقائياً من أي نصوص برمجية خبيثة XSS لحماية المستخدم.',
+        },
+        {
+          question: 'هل يمكنني التحويل من HTML إلى Markdown؟',
+          answer:
+            'نعم، يتوفر وضع مخصص لتحويل صفحات HTML النظيفة إلى ملفات Markdown مرتبة.',
+        },
+      ],
+    },
+    en: {
+      name: 'TXT & Markdown ↔ HTML / PDF',
+      title: 'Markdown to HTML, PDF & HTML to Markdown Online Free | Image Solutions',
+      description:
+        'Convert Markdown and plain text to sanitized HTML5 or clean PDF and back online for free. Live RTL/LTR preview inside your browser with zero uploads.',
+      keywords: [
+        'markdown to html online',
+        'markdown to pdf free',
+        'html to markdown converter',
+        'gfm markdown preview',
+        'txt to pdf browser',
+      ],
+      h1: 'Convert Markdown & TXT to HTML / PDF and Back Locally',
+      intro:
+        'Write or import GitHub-flavored Markdown and export sanitized HTML5 or paginated PDFs—or turn existing HTML pages back into tidy Markdown inside your browser.',
+      steps: [
+        'Paste Markdown/HTML content or upload a .md, .txt, or .html file.',
+        'Inspect the live RTL/LTR preview and switch output format.',
+        'Copy clean markup or download HTML, PDF, or Markdown immediately.',
+      ],
+      faqs: [
+        {
+          question: 'Are tables, blockquotes, and fenced code blocks supported?',
+          answer:
+            'Yes, full GFM Markdown syntax including tables, links, lists, and code blocks is parsed cleanly.',
+        },
+        {
+          question: 'Is HTML sanitized against scripts during conversion?',
+          answer:
+            'Yes, strict sanitization removes unsafe script tags and inline event handlers.',
+        },
+        {
+          question: 'Does conversion work offline once loaded?',
+          answer:
+            'Yes, all parsing and PDF rendering execute strictly client-side.',
+        },
+      ],
+    },
+  },
+
+  'file-metadata-inspector': {
+    slug: 'file-metadata-inspector',
+    category: 'files',
+    toolId: 'file-metadata-inspector',
+    relatedSlugs: ['file-hash-compare', 'remove-exif', 'redact-pdf'],
+    ar: {
+      name: 'فحص البصمة الوصفية والبيانات المخفية للملفات',
+      title: 'فحص البيانات الوصفية والبصمة الثنائية للملفات أونلاين مجاناً | حلول الصور',
+      description:
+        'اكشف النوع الحقيقي للملفات عبر Magic Bytes، وافحص بيانات EXIF وPDF وDOCX المخفية، واحسب بصمات SHA-256 محلياً داخل متصفحك مجاناً بخصوصية تامة.',
+      keywords: [
+        'فحص البيانات الوصفية للملفات',
+        'معرفة نوع الملف الحقيقي Magic Bytes',
+        'فحص Metadata ملف PDF وصور',
+        'كشف البيانات المخفية في الملفات',
+        'file metadata inspector',
+      ],
+      h1: 'فحص البيانات الوصفية والمؤشر الثنائي (Magic Bytes) للملفات',
+      intro:
+        'افحص أي ملف لاكتشاف صيغته الحقيقية من ترويسته الثنائية بعيداً عن تغيير الامتداد، واقرأ بيانات EXIF أو خصائص PDF/Office المخفية وبصمة SHA-256 محلياً بأمان.',
+      steps: [
+        'اسحب أي ملف (صورة، PDF، مستند، أرشيف، أو ملف ثنائي) إلى منطقة الفحص.',
+        'راجع ترويسة البايتات الأولى Magic Bytes ونوع MIME الحقيقي وحقول البيانات الوصفية.',
+        'صدّر تقرير الفحص بصيغة JSON أو TXT أو تحقق من البصمة الأمنية.',
+      ],
+      faqs: [
+        {
+          question: 'لماذا يفيد فحص Magic Bytes عند الشك في ملف؟',
+          answer:
+            'لأنه يكشف الهوية الثنائية الحقيقية للملف حتى لو غيّر المرسل امتداد الملف أو اسمه يدوياً.',
+        },
+        {
+          question: 'هل يقرأ الفاحص بيانات المؤلف داخل مستندات PDF وDOCX؟',
+          answer:
+            'نعم، يعرض الفاحص العنوان والمؤلف وتاريخ الإنشاء والبرنامج المستخدم من داخل المستند.',
+        },
+        {
+          question: 'هل يُرفع الملف المشتبه فيه أو الحساس إلى خادم للفحص؟',
+          answer:
+            'لا نهائياً، يُقرأ أول 64 كيلوبايت والبنية الداخلية محلياً فقط دون مغادرة جهازك.',
+        },
+      ],
+    },
+    en: {
+      name: 'File Metadata & Magic-Bytes Inspector',
+      title: 'File Metadata & Magic-Bytes Inspector Online Free | Image Solutions',
+      description:
+        'Inspect true file types via Magic Bytes headers, audit embedded PDF/DOCX/EXIF metadata, and compute SHA-256 digests 100% locally in your browser for free.',
+      keywords: [
+        'file metadata inspector',
+        'magic bytes file checker',
+        'detect true file type',
+        'inspect pdf docx properties',
+        'browser file auditor',
+      ],
+      h1: 'Inspect True File Signatures (Magic Bytes) & Hidden Metadata',
+      intro:
+        'Verify whether a file matches its extension by reading raw Magic Bytes headers, extracting hidden PDF/Office/image properties, and generating SHA-256 checksums privately in browser.',
+      steps: [
+        'Drop any image, PDF, Office doc, archive, or binary file into the inspector.',
+        'Review true detected MIME type, hex header signature, and embedded metadata keys.',
+        'Export a clean JSON audit report or copy verified file hashes.',
+      ],
+      faqs: [
+        {
+          question: 'How does Magic Bytes inspection catch renamed files?',
+          answer:
+            'It reads binary file header signatures directly rather than trusting the filename extension.',
+        },
+        {
+          question: 'What hidden metadata can it uncover?',
+          answer:
+            'It inspects camera EXIF details, PDF author/producer properties, DOCX core.xml tags, and archive contents.',
+        },
+        {
+          question: 'Are inspected files ever sent over the network?',
+          answer:
+            'Never. Header analysis and hashing execute 100% locally inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'office-document-converter': {
+    slug: 'office-document-converter',
+    category: 'files',
+    toolId: 'office-to-pdf',
+    relatedSlugs: ['opendocument-converter', 'word-to-pdf', 'csv-to-excel'],
+    ar: {
+      name: 'تحويل مستندات Office وOpenDocument إلى PDF وصور',
+      title: 'تحويل مستندات Office وODF إلى PDF وصور أونلاين مجاناً | حلول الصور',
+      description:
+        'حوّل مستندات Word DOCX وExcel XLSX وPowerPoint PPTX وملفات OpenDocument إلى PDF أو صور PNG عالية الدقة أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'تحويل مستندات Office إلى PDF',
+        'تحويل ملفات Word وExcel إلى PDF',
+        'تحويل مستندات العمل إلى صور',
+        'office to pdf online free',
+        'convert docx xlsx pptx browser',
+      ],
+      h1: 'تحويل مستندات Office (DOCX / XLSX / PPTX) وODF إلى PDF وصور',
+      intro:
+        'محول مكتبي شامل يعمل بالكامل داخل متصفحك لتحويل مستندات Word وجداول Excel وعروض PowerPoint وملفات OpenDocument إلى PDF أو صفحات صور منفصلة جاهزة للمشاركة.',
+      steps: [
+        'ارفع مستند DOCX أو XLSX أو PPTX أو ODT/ODS/ODP من جهازك.',
+        'اختر صيغة التصدير (PDF أو صور PNG/JPG) وضبط اتجاه الصفحة.',
+        'نفّذ التحويل المحلي ونزّل النتيجة منفردة أو في ملف ZIP.',
+      ],
+      faqs: [
+        {
+          question: 'هل أحتاج لتثبيت حزمة Microsoft Office لاستخدام المحول؟',
+          answer:
+            'لا نهائياً، يحلّل المحرك حزم XML داخل المستندات المكتبية مباشرة في المتصفح.',
+        },
+        {
+          question: 'هل يمكن تصدير كل صفحة من المستند المكتبي كصورة مستقلة؟',
+          answer:
+            'نعم، يمكنك اختيار التصدير كملف PDF موحد أو كصور PNG/JPG عالية الدقة.',
+        },
+        {
+          question: 'هل تدعم الأداة ملفات اللغة العربية RTL؟',
+          answer:
+            'نعم، تحترم المحركات النصوص العربية وتضمينها السليم أثناء التصيير.',
+        },
+      ],
+    },
+    en: {
+      name: 'Office & ODF to PDF and Images Converter',
+      title: 'Convert Office (DOCX, XLSX, PPTX) & ODF to PDF/Images Free | Image Solutions',
+      description:
+        'Convert Word, Excel, PowerPoint, and OpenDocument files to PDF or high-DPI images online for free inside your browser with complete local privacy.',
+      keywords: [
+        'office to pdf online',
+        'convert docx xlsx to images',
+        'opendocument to pdf free',
+        'office converter no upload',
+        'document to png converter',
+      ],
+      h1: 'Convert Office & OpenDocument Files to PDF and Images Locally',
+      intro:
+        'Turn Microsoft Office (.docx, .xlsx, .pptx) and OpenDocument (.odt, .ods, .odp) files into clean PDFs or crisp PNG/JPG pages inside your browser with zero software installs.',
+      steps: [
+        'Drop your Office or OpenDocument file into the browser converter.',
+        'Choose PDF or Image export and review parsed content preview.',
+        'Download the finished PDF document or ZIP bundle of page images.',
+      ],
+      faqs: [
+        {
+          question: 'Does this require Microsoft Office or cloud servers?',
+          answer:
+            'No, XML-based Office and ODF containers are parsed natively inside your browser.',
+        },
+        {
+          question: 'Can I convert spreadsheets or presentations into PNG images?',
+          answer:
+            'Yes, you can export either multi-page PDFs or individual PNG/JPG images.',
+        },
+        {
+          question: 'Are internal business files uploaded anywhere?',
+          answer:
+            'Never. All parsing and rendering stay strictly on your machine.',
+        },
+      ],
+    },
+  },
+
+  'opendocument-converter': {
+    slug: 'opendocument-converter',
+    category: 'files',
+    toolId: 'opendocument-converter',
+    relatedSlugs: ['office-document-converter', 'csv-to-excel', 'pdf-to-word'],
+    ar: {
+      name: 'محول مستندات OpenDocument (ODT / ODS / ODP)',
+      title: 'محول ملفات OpenDocument (ODT / ODS / ODP) أونلاين مجاناً | حلول الصور',
+      description:
+        'حوّل ملفات LibreOffice وOpenOffice بصيغ ODT وODS وODP إلى Word وExcel وPowerPoint وPDF والعكس أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'تحويل ODT إلى Word',
+        'تحويل ODS إلى Excel',
+        'تحويل ODP إلى PowerPoint',
+        'فتح وتحويل OpenDocument أونلاين',
+        'odt to docx converter free',
+      ],
+      h1: 'تحويل ملفات OpenDocument (ODT / ODS / ODP) إلى Office وPDF',
+      intro:
+        'مترجم فوري لصيغ LibreOffice المفتوحة (ODT وODS وODP) لتحويلها إلى صيغ Microsoft Office (DOCX وXLSX وPPTX) أو PDF وHTML محلياً مع تحويل عكسي سلس.',
+      steps: [
+        'اختر ملف ODT أو ODS أو ODP (أو ملف Office لتحويله إلى OpenDocument).',
+        'حدد صيغة الإخراج المطلوبة وعاين المحتوى المستخرج.',
+        'اضغط تحويل وحمّل الملف المتوافق فوراً.',
+      ],
+      faqs: [
+        {
+          question: 'هل تحوّل الأداة ملفات DOCX إلى ODT وXLSX إلى ODS أيضاً؟',
+          answer:
+            'نعم، التحويل ثنائي الاتجاه بين صيغ Microsoft Office وصيغ OpenDocument القياسية.',
+        },
+        {
+          question: 'هل تبقى الجداول والأوراق سليمة عند تحويل ODS إلى Excel؟',
+          answer:
+            'نعم، تُنقل جميع الصفوف والأعمدة وأوراق العمل بدقة كاملة.',
+        },
+        {
+          question: 'هل يتم التحويل دون الحاجة لتحميل LibreOffice؟',
+          answer:
+            'نعم، يقرأ المتصفح ملفات ODF ويبني مخرجاتها محلياً دون تثبيت برامج.',
+        },
+      ],
+    },
+    en: {
+      name: 'OpenDocument Converter (ODT / ODS / ODP)',
+      title: 'OpenDocument Converter (ODT, ODS, ODP ↔ Office / PDF) Free | Image Solutions',
+      description:
+        'Convert LibreOffice & OpenOffice ODT, ODS, and ODP files to DOCX, XLSX, PPTX, PDF, or HTML online for free inside your browser with full privacy.',
+      keywords: [
+        'odt to docx online',
+        'ods to xlsx converter',
+        'odp to pptx free',
+        'opendocument to pdf',
+        'convert libreoffice files',
+      ],
+      h1: 'Bidirectional OpenDocument Converter (ODT / ODS / ODP)',
+      intro:
+        'Bridge OpenDocument (.odt, .ods, .odp) and Microsoft Office (.docx, .xlsx, .pptx) formats effortlessly inside your browser—with PDF and HTML export support and zero server uploads.',
+      steps: [
+        'Upload your ODT, ODS, ODP, or Office document into the browser.',
+        'Select your target Office, OpenDocument, HTML, or PDF output format.',
+        'Convert locally and download the cleanly structured file.',
+      ],
+      faqs: [
+        {
+          question: 'Can I convert DOCX to ODT as well as ODT to DOCX?',
+          answer:
+            'Yes, conversion works bidirectionally between OpenDocument and Microsoft Office formats.',
+        },
+        {
+          question: 'Are multi-sheet ODS spreadsheets preserved when exported to XLSX?',
+          answer:
+            'Yes, every worksheet tab and cell value transfers cleanly.',
+        },
+        {
+          question: 'Do my documents stay private?',
+          answer:
+            'Yes, everything runs locally in your browser without server transfers.',
+        },
+      ],
+    },
+  },
+
+  'csv-to-excel': {
+    slug: 'csv-to-excel',
+    category: 'files',
+    toolId: 'excel-csv-converter',
+    relatedSlugs: ['csv-to-json', 'extract-tables-pdf', 'sql-converter'],
+    ar: {
+      name: 'تحويل CSV إلى Excel والعكس',
+      title: 'تحويل CSV إلى Excel والعكس أونلاين مجاناً – معالجة محلية سريعة | حلول الصور',
+      description:
+        'حوّل ملفات CSV وTSV إلى مصنفات Excel (XLSX) وODS والعكس مع إصلاح الترميز العربي Windows-1256 أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'تحويل CSV إلى Excel',
+        'تحويل Excel إلى CSV',
+        'تحويل XLSX إلى CSV عربي',
+        'إصلاح حروف CSV العربية في إكسل',
+        'csv to excel online free',
+      ],
+      h1: 'التحويل الثنائي بين CSV وExcel (XLSX / ODS) مع دعم العربية',
+      intro:
+        'حوّل ملفات CSV الفاصلة إلى ملفات Excel (.xlsx أو .ods) حقيقية بضبط عرض الأعمدة وتجميد الصف الأول، أو صدّر أوراق Excel إلى ملف CSV بترميز UTF-8 BOM سليم للعربية.',
+      steps: [
+        'ارفع ملف CSV أو TSV أو Excel (.xlsx / .ods) إلى مساحة العمل.',
+        'اضبط الفاصل وإعدادات الترميز العربي واختر الورقة عند التصدير من Excel.',
+        'نزّل مصنف XLSX/ODS أو ملف CSV المتوافق فوراً.',
+      ],
+      faqs: [
+        {
+          question: 'كيف تتغلب الأداة على مشكلة الحروف العربية المرموزة عند فتح CSV في Excel؟',
+          answer:
+            'تكتشف الترميز الأصلي وتُرفق علامة UTF-8 BOM القياسية ليتعرف Microsoft Excel على الحروف العربية تلقائياً.',
+        },
+        {
+          question: 'هل تحوّل الأداة جميع أوراق Excel إلى ملفات CSV منفصلة؟',
+          answer:
+            'نعم، يمكنك اختيار أي ورقة عمل أو تنزيل جميع الأوراق معاً في ملف ZIP.',
+        },
+        {
+          question: 'هل بيانات الجداول والرواتب آمنة في هذا المحول؟',
+          answer:
+            'آمنة تماماً لأن المعالجة تتم محلياً 100% في متصفحك دون اتصال بأي خادم.',
+        },
+      ],
+    },
+    en: {
+      name: 'CSV ↔ Excel (.xlsx / .ods) Converter',
+      title: 'Convert CSV to Excel (XLSX) & Excel to CSV Online Free | Image Solutions',
+      description:
+        'Bidirectional CSV/TSV ↔ Excel (.xlsx / .ods) converter with Arabic Windows-1256 repair and UTF-8 BOM support. Fast 100% local browser processing.',
+      keywords: [
+        'csv to excel online',
+        'excel to csv converter',
+        'xlsx to csv utf8 bom',
+        'fix arabic csv in excel',
+        'ods to csv free',
+      ],
+      h1: 'Bidirectional CSV ↔ Excel (.xlsx / .ods) Spreadsheet Converter',
+      intro:
+        'Convert CSV/TSV data into clean Excel (.xlsx) or OpenDocument (.ods) workbooks—or export Excel sheets to properly encoded UTF-8 BOM CSV files right inside your browser.',
+      steps: [
+        'Load your CSV, TSV, XLSX, or ODS file into the browser workspace.',
+        'Review auto-detected delimiters, Arabic encoding, and sheet tabs.',
+        'Download clean .xlsx, .ods, or UTF-8 BOM .csv files immediately.',
+      ],
+      faqs: [
+        {
+          question: 'Why do exported CSV files open cleanly in Excel with Arabic text?',
+          answer:
+            'We include a UTF-8 BOM header by default so Excel automatically picks UTF-8 instead of legacy ANSI codepages.',
+        },
+        {
+          question: 'Can I convert multi-tab Excel files to CSV?',
+          answer:
+            'Yes, choose any single tab or batch-export every sheet into a ZIP archive.',
+        },
+        {
+          question: 'Do spreadsheet files leave my device?',
+          answer:
+            'No, all binary XLSX/ODS and text CSV parsing executes strictly locally.',
+        },
+      ],
+    },
+  },
+
+  'archive-extractor-compressor': {
+    slug: 'archive-extractor-compressor',
+    category: 'files',
+    toolId: 'archive-zip-manager',
+    relatedSlugs: ['split-merge-files', 'file-hash-compare', 'bulk-image-processor'],
+    ar: {
+      name: 'ضغط وفك ضغط الأرشيف (ZIP / TAR / TAR.GZ)',
+      title: 'ضغط وفك ضغط ZIP وTAR وTAR.GZ أونلاين مجاناً | حلول الصور',
+      description:
+        'افتح وعاين محتويات ملفات ZIP وTAR وTAR.GZ واستخرج الملفات أو أنشئ أرشيفاً مضغوطاً وحوّل الصيغ أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'فك ضغط ZIP أونلاين',
+        'ضغط الملفات إلى ZIP',
+        'فتح ملفات TAR.GZ في المتصفح',
+        'تحويل TAR إلى ZIP',
+        'archive extractor online free',
+      ],
+      h1: 'فك ضغط وإنشاء وتحويل أرشيفات ZIP وTAR وTAR.GZ محلياً',
+      intro:
+        'تصفّح الملفات داخل الأرشيفات المضغوطة قبل استخراجها مع حماية أمنية ضد مسارات الاختراق Zip-Slip، أو أنشئ حزم ZIP وTAR.GZ جديدة وحوّل بينها في المتصفح.',
+      steps: [
+        'اسحب أرشيف ZIP/TAR/TAR.GZ لفتحه، أو أضف عدة ملفات لإنشاء أرشيف جديد.',
+        'استعرض شجرة الملفات والأحجام أو حدد الصيغة الهدف للتحويل.',
+        'استخرج أي ملف منفرد أو نزّل الأرشيف الكامل بضغطة واحدة.',
+      ],
+      faqs: [
+        {
+          question: 'هل يفحص فك الضغط مسارات الملفات الخطرة (Zip Slip)؟',
+          answer:
+            'نعم، يعقّم المحرك جميع أسماء المسارات ويرفض مسارات الاختراق ../ تلقائياً لحماية جهازك.',
+        },
+        {
+          question: 'هل يمكنني تحويل أرشيف TAR.GZ إلى ZIP مباشرة في المتصفح؟',
+          answer:
+            'نعم، يفك الضغط تيار GZIP وTAR ثم يعيد تجميعه في ملف ZIP قياسي محلياً.',
+        },
+        {
+          question: 'هل تُرفع ملفاتي المضغوطة لفك الضغط على خادم؟',
+          answer:
+            'لا نهائياً، كل عمليات الضغط وفك الضغط تتم داخل ذاكرة المتصفح عبر Compression Streams وJSZip.',
+        },
+      ],
+    },
+    en: {
+      name: 'ZIP / TAR / TAR.GZ Archive Manager',
+      title: 'Extract & Compress ZIP, TAR, TAR.GZ Archives Online Free | Image Solutions',
+      description:
+        'Inspect, extract, create, and convert ZIP, TAR, GZ, and TAR.GZ archives inside your browser for free with Zip-Slip path sanitization and zero uploads.',
+      keywords: [
+        'extract zip online',
+        'open tar.gz in browser',
+        'compress files to zip',
+        'convert tar.gz to zip',
+        'local archive manager free',
+      ],
+      h1: 'Extract, Compress & Convert ZIP, TAR & TAR.GZ Archives Locally',
+      intro:
+        'Browse compressed archive trees safely before extracting, repackage TAR.GZ packages into universal ZIP files, or compress multiple files into one bundle inside your browser.',
+      steps: [
+        'Drop a ZIP, TAR, GZ, or TAR.GZ archive to inspect—or drop files to pack a new archive.',
+        'Preview file entries, sizes, and sanitized folder paths.',
+        'Extract individual files or export a clean ZIP / TAR.GZ bundle.',
+      ],
+      faqs: [
+        {
+          question: 'Does the archive extractor protect against Zip-Slip paths?',
+          answer:
+            'Yes, all member paths are sanitized to strip leading slashes and parent directory traversals.',
+        },
+        {
+          question: 'Can I convert a Linux .tar.gz archive into a Windows .zip file?',
+          answer:
+            'Yes, upload your .tar.gz and convert it directly into a standard ZIP archive locally.',
+        },
+        {
+          question: 'Are compressed archives ever uploaded to remote servers?',
+          answer:
+            'Never. Decompression and packing run strictly inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'epub-converter': {
+    slug: 'epub-converter',
+    category: 'files',
+    toolId: 'epub-ebook-converter',
+    relatedSlugs: ['markdown-converter', 'pdf-to-word', 'extract-text-pdf'],
+    ar: {
+      name: 'قارئ ومحول الكتب الإلكترونية EPUB',
+      title: 'محول وقارئ الكتب الإلكترونية EPUB أونلاين مجاناً | حلول الصور',
+      description:
+        'اقرأ وحوّل كتب EPUB إلى PDF وHTML5 وMarkdown وTXT، أو اصنع كتاب EPUB من ملفات Markdown وHTML أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'تحويل EPUB إلى PDF',
+        'قارئ كتب EPUB أونلاين',
+        'تحويل Markdown إلى EPUB',
+        'تحويل EPUB إلى HTML وTXT',
+        'epub converter online free',
+      ],
+      h1: 'قارئ ومحول الكتب الإلكترونية (EPUB ↔ PDF / HTML / Markdown)',
+      intro:
+        'استعرض فصول وبيانات الكتب الإلكترونية EPUB محلياً وحوّلها إلى PDF أو HTML5 أو Markdown، أو أنشئ كتاباً إلكترونياً EPUB مع فهرس فصول تلقائي من نصوصك.',
+      steps: [
+        'افتح ملف .epub للقراءة والتحويل، أو أدخل محتوى Markdown/HTML لبناء كتاب EPUB.',
+        'راجع فهرس الفصول والغلاف وبيانات المؤلف واللغة (عربي/إنجليزي).',
+        'صدّر الكتاب بصيغة PDF أو HTML أو Markdown أو .epub جاهز للقارئات.',
+      ],
+      faqs: [
+        {
+          question: 'هل يحافظ محول EPUB على اتجاه الكتب العربية من اليمين لليسار؟',
+          answer:
+            'نعم، يدعم ضبط اتجاه RTL في خصائص الحزمة وملفات XHTML والفهرس للكتب العربية.',
+        },
+        {
+          question: 'هل يمكن تحويل مقال أو مستند Markdown طويل إلى كتاب EPUB؟',
+          answer:
+            'نعم، يقسّم المحرك المستند تلقائياً بناءً على العناوين إلى فصول مترابطة بجدول محتويات.',
+        },
+        {
+          question: 'هل يعمل المحول دون تثبيت قارئ كتب؟',
+          answer:
+            'نعم، يمكنك معاينة الفصول وتصديرها محلياً داخل المتصفح.',
+        },
+      ],
+    },
+    en: {
+      name: 'EPUB eBook Converter',
+      title: 'EPUB to PDF, HTML, Markdown & Creator Online Free | Image Solutions',
+      description:
+        'Read and convert EPUB eBooks to PDF, HTML5, Markdown, or TXT—or build EPUB books from Markdown/HTML locally in your browser with RTL Arabic support.',
+      keywords: [
+        'epub to pdf online',
+        'convert markdown to epub',
+        'epub reader converter',
+        'epub to html markdown',
+        'create epub ebook free',
+      ],
+      h1: 'EPUB eBook Reader & Bidirectional Converter in Browser',
+      intro:
+        'Inspect EPUB chapters, metadata, and tables of contents locally—convert eBooks to clean PDF, HTML5, or Markdown, or package Markdown articles into valid EPUB files.',
+      steps: [
+        'Load an .epub book or input Markdown/HTML content to package.',
+        'Inspect chapter navigation, book metadata, and RTL/LTR direction.',
+        'Download clean PDF, HTML5, Markdown, or packaged .epub output.',
+      ],
+      faqs: [
+        {
+          question: 'Does EPUB conversion support Arabic RTL books?',
+          answer:
+            'Yes, both reader parsing and EPUB package building support RTL spine direction and Arabic UTF-8 typography.',
+        },
+        {
+          question: 'Can I turn a Markdown manuscript into a chaptered EPUB?',
+          answer:
+            'Yes, headings automatically split into navigable chapters with an EPUB table of contents.',
+        },
+        {
+          question: 'Are DRM-free books processed locally?',
+          answer:
+            'Yes, everything runs inside your browser with zero uploads.',
+        },
+      ],
+    },
+  },
+
+  'yaml-xml-converter': {
+    slug: 'yaml-xml-converter',
+    category: 'files',
+    toolId: 'data-format-converter',
+    relatedSlugs: ['csv-to-json', 'sql-converter', 'markdown-converter'],
+    ar: {
+      name: 'محول وتنسيق YAML وXML وJSON وINI',
+      title: 'تحويل وتنسيق YAML وXML وJSON وINI أونلاين مجاناً | حلول الصور',
+      description:
+        'حوّل ونقّح صيغ البيانات والإعدادات YAML ↔ JSON ↔ XML ↔ INI / .env مع كشف أخطاء البنية أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'تحويل YAML إلى JSON',
+        'تحويل XML إلى JSON',
+        'تحويل JSON إلى YAML وXML',
+        'تنسيق ملفات INI و.env',
+        'yaml xml json converter',
+      ],
+      h1: 'محول وتنسيق البيانات المهيكلة (JSON ↔ YAML ↔ XML ↔ INI)',
+      intro:
+        'حوّل بسلاسة بين ملفات الإعدادات والبرمجة الشائعة: JSON وYAML وXML وملفات INI / .env محلياً داخل متصفحك دون تسريب مفاتيح أو إعدادات السيرفر.',
+      steps: [
+        'الصق النص أو ارفع ملف .json أو .yaml أو .xml أو .ini/.env.',
+        'اختر صيغة الهدف وتحقق من خلو البنية من أخطاء الصياغة.',
+        'انسخ المخرج المنسّق فوراً أو نزّله بالامتداد الصحيح.',
+      ],
+      faqs: [
+        {
+          question: 'هل يفحص المحول صيغ XML لمنع ثغرات الكيانات الخارجية (XXE)؟',
+          answer:
+            'نعم، يتم التحليل داخل المتصفح بمحلل آمن يتجاهل تعريفات الكيانات الخطرة DOCTYPE.',
+        },
+        {
+          question: 'هل ملفات .env وإعدادات السيرفر آمنة عند لصقها هنا؟',
+          answer:
+            'آمنة 100% لأن التحويل يجري داخل متصفحك فقط دون أي اتصال خارجي أو تسجيل للبيانات.',
+        },
+        {
+          question: 'هل يدعم التنسيق التحقق من صحة JSON وتجميله؟',
+          answer:
+            'نعم، ينبهك فوراً لأي فاصلة زائدة أو قوس ناقص مع تجميل أو ضغط الكود.',
+        },
+      ],
+    },
+    en: {
+      name: 'JSON ↔ YAML ↔ XML ↔ INI / .env Converter',
+      title: 'YAML, XML, JSON & INI / .env Converter Online Free | Image Solutions',
+      description:
+        'Convert and validate JSON, YAML, XML, and INI / .env configuration files bidirectionally inside your browser for free with zero server logging.',
+      keywords: [
+        'yaml to json online',
+        'xml to json converter',
+        'json to yaml free',
+        'ini env converter',
+        'format validate yaml xml',
+      ],
+      h1: 'Convert & Format JSON, YAML, XML & INI / .env Safely Locally',
+      intro:
+        'Translate structured developer configs and API payloads between JSON, YAML, XML, and INI/.env formats entirely inside your browser—keeping sensitive config data off external servers.',
+      steps: [
+        'Paste config text or upload .json, .yaml, .yml, .xml, .ini, or .env files.',
+        'Pick your target serialization format and verify clean syntax.',
+        'Copy formatted code or download the converted config file.',
+      ],
+      faqs: [
+        {
+          question: 'Are .env secrets or API config files sent to any server?',
+          answer:
+            'Never. Parsing and conversion execute 100% client-side with zero telemetry or network requests.',
+        },
+        {
+          question: 'Does XML parsing block unsafe DOCTYPE entity expansion?',
+          answer:
+            'Yes, safe in-browser parsing ignores external entity resolution.',
+        },
+        {
+          question: 'Can I also minify or pretty-print JSON and XML?',
+          answer:
+            'Yes, instant formatting and indentation controls are built right in.',
+        },
+      ],
+    },
+  },
+
+  'sql-converter': {
+    slug: 'sql-converter',
+    category: 'files',
+    toolId: 'sql-sqlite-converter',
+    relatedSlugs: ['csv-to-json', 'csv-to-excel', 'yaml-xml-converter'],
+    ar: {
+      name: 'محول قواعد بيانات SQL إلى CSV وJSON وExcel',
+      title: 'تحويل ملفات SQL Dump إلى CSV وJSON وExcel أونلاين مجاناً | حلول الصور',
+      description:
+        'حوّل تفريغات SQL (CREATE/INSERT) لـ MySQL وPostgreSQL وSQLite إلى جداول CSV وJSON وExcel والعكس أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'تحويل SQL إلى CSV',
+        'تحويل SQL إلى Excel',
+        'تحويل SQL إلى JSON',
+        'تحويل CSV وJSON إلى أوامر INSERT SQL',
+        'sql dump converter online',
+      ],
+      h1: 'تحويل تفريغات SQL إلى CSV وJSON وExcel وإنشاء جمل INSERT',
+      intro:
+        'استخرج الجداول والصفوف من ملفات .sql الكبيرة (MySQL / PostgreSQL / SQLite) وصدّرها إلى Excel أو CSV أو JSON، أو حوّل جداولك إلى أوامر CREATE وINSERT SQL جاهزة محلياً.',
+      steps: [
+        'اختر الاتجاه: SQL إلى جداول، أو CSV/JSON/Excel إلى أوامر SQL.',
+        'اختر لهجة قاعدة البيانات (PostgreSQL، MySQL، أو SQLite) وراجع الجداول المكتشفة.',
+        'نزّل الجدول بصيغة CSV/JSON/XLSX أو انسخ أوامر SQL الناتجة.',
+      ],
+      faqs: [
+        {
+          question: 'ما لهجات SQL المدعومة في المحول؟',
+          answer:
+            'يدعم أوامر PostgreSQL وMySQL/MariaDB وSQLite القياسية بما فيها النصوص العربية المُهَرّبة.',
+        },
+        {
+          question: 'هل أستطيع تحويل ملف SQL يحتوي على عدة جداول مرة واحدة؟',
+          answer:
+            'نعم، يكتشف المحرك كل جدول ويسمح بمعاينته أو تصدير جميع الجداول في ملف ZIP أو Excel واحد.',
+        },
+        {
+          question: 'هل بيانات قاعدة البيانات آمنة عند استخدام الأداة؟',
+          answer:
+            'نعم، يجري التحليل والاستخراج 100% محلياً داخل متصفحك دون رفع ملف .sql لأي خادم.',
+        },
+      ],
+    },
+    en: {
+      name: 'SQL Dump ↔ CSV / JSON / Excel Converter',
+      title: 'Convert SQL Dump to CSV, JSON & Excel Online Free | Image Solutions',
+      description:
+        'Parse MySQL, PostgreSQL, and SQLite .sql dumps into CSV, JSON, and Excel (.xlsx) sheets—or generate clean SQL INSERT scripts locally in your browser.',
+      keywords: [
+        'sql to csv online',
+        'sql dump to excel',
+        'sql to json converter',
+        'json to sql insert generator',
+        'local sql parser free',
+      ],
+      h1: 'Convert SQL Dumps to CSV, JSON & Excel — and Back Locally',
+      intro:
+        'Extract tables from .sql backup dumps directly into Excel, JSON, or CSV without spinning up a database server—or turn CSV/JSON arrays into clean PostgreSQL, MySQL, or SQLite INSERT statements.',
+      steps: [
+        'Pick SQL → Tabular or Tabular → SQL mode and paste or upload your file.',
+        'Select dialect (PostgreSQL, MySQL, SQLite) and preview parsed tables.',
+        'Export individual tables to CSV/JSON/XLSX or download all tables as a ZIP.',
+      ],
+      faqs: [
+        {
+          question: 'Can a multi-table SQL dump be exported all at once?',
+          answer:
+            'Yes, parsed tables can be browsed individually or batch-exported into a single ZIP bundle or multi-sheet XLSX.',
+        },
+        {
+          question: 'Does SQL generation escape quotes and Arabic strings properly?',
+          answer:
+            'Yes, string literals and dialect identifiers are properly escaped to avoid syntax errors.',
+        },
+        {
+          question: 'Are database backups ever uploaded online?',
+          answer:
+            'Never. SQL parsing runs strictly inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'subtitle-sync-editor': {
+    slug: 'subtitle-sync-editor',
+    category: 'files',
+    toolId: 'subtitle-srt-vtt-converter',
+    relatedSlugs: ['markdown-converter', 'file-metadata-inspector', 'yaml-xml-converter'],
+    ar: {
+      name: 'تعديل ومزامنة وتحويل ملفات الترجمة SRT وWebVTT',
+      title: 'تعديل ومزامنة ملفات الترجمة SRT وWebVTT وASS أونلاين مجاناً | حلول الصور',
+      description:
+        'حوّل بين ملفات الترجمة SRT وWebVTT وASS وLRC، وقدّم أو أخّر التوقيت بالميلي ثانية مع إصلاح ترميز الترجمة العربية Windows-1256 مجاناً محلياً.',
+      keywords: [
+        'تحويل SRT إلى WebVTT',
+        'مزامنة ملف الترجمة',
+        'تقديم وتأخير توقيت الترجمة SRT',
+        'إصلاح حروف الترجمة العربية',
+        'subtitle sync editor online',
+      ],
+      h1: 'تحويل ومزامنة ملفات الترجمة (SRT ↔ WebVTT ↔ ASS ↔ LRC)',
+      intro:
+        'عالج تأخير أو سبق الترجمة عبر إزاحة التوقيت بدقة الميلي ثانية، وحوّل بين SRT وWebVTT وASS وLRC مع استعادة النصوص العربية من ترميز Windows-1256 وإزالة الوسوم الزائدة.',
+      steps: [
+        'ارفع ملف الترجمة (.srt، .vtt، .ass، .lrc) أو الصق الأسطر الزمنية.',
+        'أدخل مقدار الإزاحة بالثواني (+ أو -) واختر صيغة الهدف وخيار إصلاح العربية.',
+        'عاين الأسطر بعد المزامنة وحمّل ملف الترجمة الجاهز.',
+      ],
+      faqs: [
+        {
+          question: 'كيف أصلح مشكلة ظهور الترجمة العربية برموز غير مفهومة؟',
+          answer:
+            'يفحص المحرك الملف تلقائياً ويفك ترميز Windows-1256 العربي ويحوله إلى UTF-8 نظيف مع خيار RTL.',
+        },
+        {
+          question: 'هل يمكن تقديم أو تأخير الترجمة بمقدار أجزاء من الثانية؟',
+          answer:
+            'نعم، اكتب الإزاحة مثل 1.5 أو -0.75 ثانية وسيتم تحديث كل أسطر التوقيت بدقة تامة.',
+        },
+        {
+          question: 'هل تحذف الأداة وسوم الألوان والتنسيق مثل <i> و{...} من ASS؟',
+          answer:
+            'نعم، يتوفر خيار تنظيف الوسوم الزائدة لتحصل على ترجمة نقية ومقروءة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Subtitle Converter & Time-Shift Sync',
+      title: 'Subtitle Converter & Time-Shift Sync (SRT, WebVTT, ASS, LRC) Free | Image Solutions',
+      description:
+        'Convert subtitles between SRT, WebVTT, ASS, and LRC, shift cue timing by milliseconds, and repair Arabic Windows-1256 subtitle encoding locally for free.',
+      keywords: [
+        'srt to vtt converter',
+        'shift subtitle timing online',
+        'fix arabic subtitle encoding',
+        'ass to srt converter',
+        'subtitle sync editor free',
+      ],
+      h1: 'Convert & Time-Shift Subtitles (SRT ↔ WebVTT ↔ ASS ↔ LRC)',
+      intro:
+        'Fix out-of-sync movie or course captions with millisecond time offsets, convert seamlessly between SRT, WebVTT, ASS, and LRC, and repair garbled legacy Arabic encodings inside your browser.',
+      steps: [
+        'Upload your .srt, .vtt, .ass, or .lrc subtitle file or paste raw cues.',
+        'Enter positive/negative seconds to shift timing and select target format.',
+        'Review synced timestamps and download your clean subtitle file.',
+      ],
+      faqs: [
+        {
+          question: 'Can this repair unreadable Arabic subtitles from older Windows PCs?',
+          answer:
+            'Yes, Windows-1256 encoding detection restores proper Arabic script and exports UTF-8 cleanly.',
+        },
+        {
+          question: 'Can I strip styling tags like {\\an8} or <i> while converting?',
+          answer:
+            'Yes, toggle Tag Cleanup to remove formatting markup automatically.',
+        },
+        {
+          question: 'Does subtitle syncing run privately in the browser?',
+          answer:
+            'Yes, all time math and encoding repair happen 100% locally.',
+        },
+      ],
+    },
+  },
+
+  'file-hash-compare': {
+    slug: 'file-hash-compare',
+    category: 'files',
+    toolId: 'file-hash-compare-split',
+    relatedSlugs: ['split-merge-files', 'file-metadata-inspector', 'archive-extractor-compressor'],
+    workbenchPreset: { fileStage4SubMode: 'checksum' },
+    ar: {
+      name: 'فحص التجزئة Hash والمقارنة الثنائية للملفات',
+      title: 'فحص التجزئة SHA-256 وMD5 والمقارنة الثنائية للملفات أونلاين مجاناً | حلول الصور',
+      description:
+        'احسب بصمات SHA-256 وSHA-512 وMD5 وCRC-32 وقارن أي ملفين بايت ببايت لاكتشاف أول اختلاف أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'حساب بصمة SHA-256 للملف',
+        'التحقق من سلامة الملفات MD5',
+        'مقارنة ملفين بايت ببايت',
+        'فحص تجزئة الملفات أونلاين',
+        'file checksum compare online',
+      ],
+      h1: 'فحص بصمات SHA-256 وMD5 والمقارنة الثنائية الدقيقة للملفات',
+      intro:
+        'تأكد من سلامة تنزيلاتك ومطابقة النسخ الاحتياطية عبر حساب بصمات التجزئة التشفيرية المتعددة (CRC-32، MD5، SHA-1، SHA-256، SHA-512) ومقارنة ملفين على مستوى البايت في متصفحك.',
+      steps: [
+        'اسحب الملف لفحص بصماته، أو انتقل لتبويب المقارنة لرفع ملفين (أ و ب).',
+        'أدخل البصمة المتوقعة للتحقق التلقائي من التطابق، أو افحص مواضع اختلاف البايتات.',
+        'انسخ بصمات التجزئة أو نزّل تقرير المقارنة الثنائية فوراً.',
+      ],
+      faqs: [
+        {
+          question: 'ما هي خوارزميات التجزئة التي تحسبها الأداة في نفس الوقت؟',
+          answer:
+            'تحسب الأداة خوارزميات CRC-32 وMD5 وSHA-1 وSHA-256 وSHA-512 دفعة واحدة داخل متصفحك.',
+        },
+        {
+          question: 'كيف تفيد المقارنة الثنائية بين ملفين؟',
+          answer:
+            'تحدد نسبة التطابق الإجمالية وتعرض عنوان البايت (Hex Offset) لأول الاختلافات حتى لو اختلفا في بايت واحد فقط.',
+        },
+        {
+          question: 'هل يتم رفع ملفاتي الحساسة لحساب Hash؟',
+          answer:
+            'لا إطلاقاً، يعتمد الحساب على Web Crypto API المحلي داخل متصفحك دون نقل بايت واحد عبر الشبكة.',
+        },
+      ],
+    },
+    en: {
+      name: 'File Checksum Audit & Binary Compare',
+      title: 'SHA-256 / MD5 File Checksum & Binary Diff Online Free | Image Solutions',
+      description:
+        'Compute CRC-32, MD5, SHA-1, SHA-256, and SHA-512 checksums and run byte-level binary comparisons locally in your browser for free with zero uploads.',
+      keywords: [
+        'sha256 file checksum online',
+        'verify md5 hash browser',
+        'binary file diff tool',
+        'compare two files byte by byte',
+        'local file integrity checker',
+      ],
+      h1: 'Cryptographic File Hash Audit & Byte-Level Binary Diff',
+      intro:
+        'Verify software downloads and inspect binary builds by computing five simultaneous checksums (CRC-32, MD5, SHA-1, SHA-256, SHA-512) and diffing files down to exact hex offsets locally.',
+      steps: [
+        'Drop a file to compute checksums or load two files to run a binary comparison.',
+        'Paste an expected hash string to confirm an exact match or inspect hex offsets.',
+        'Copy verified digests or download a comparison summary.',
+      ],
+      faqs: [
+        {
+          question: 'Which hash algorithms are generated simultaneously?',
+          answer:
+            'Every inspected file outputs CRC-32, MD5, SHA-1, SHA-256, and SHA-512 digests in one pass.',
+        },
+        {
+          question: 'Are huge files uploaded to calculate SHA-256?',
+          answer:
+            'No, hardware-accelerated browser Web Crypto hashes files purely in local memory.',
+        },
+        {
+          question: 'Can binary diff locate single-byte differences?',
+          answer:
+            'Yes, it reports match percentage, size deltas, and exact hex offsets of differences.',
+        },
+      ],
+    },
+  },
+
+  'split-merge-files': {
+    slug: 'split-merge-files',
+    category: 'files',
+    toolId: 'file-hash-compare-split',
+    isSubRoute: true,
+    parentSlug: 'file-hash-compare',
+    relatedSlugs: ['file-hash-compare', 'archive-extractor-compressor', 'merge-pdf'],
+    workbenchPreset: { fileStage4SubMode: 'split-merge' },
+    ar: {
+      name: 'تقسيم ودمج الملفات الكبيرة',
+      title: 'تقسيم ودمج الملفات الكبيرة أونلاين مجاناً – معالجة محلية سريعة | حلول الصور',
+      description:
+        'قسّم الملفات الكبيرة إلى أجزاء متساوية الحجم مع ملف تحقق SHA-256 Manifest ثم أعد دمجها بضغطة واحدة أونلاين مجاناً داخل متصفحك بخصوصية تامة.',
+      keywords: [
+        'تقسيم الملفات الكبيرة',
+        'تقطيع ملف إلى أجزاء',
+        'دمج أجزاء الملف المفصولة',
+        'split merge large files online',
+        'تقسيم ملف مع التحقق SHA-256',
+      ],
+      h1: 'تقسيم الملفات الكبيرة إلى أجزاء وإعادة دمجها مع تحقق SHA-256',
+      intro:
+        'تجاوز قيود أحجام المرفقات عبر تقسيم أي ملف إلى أجزاء ثنائية متساوية (.part-001...) مصحوبة بملف manifest.json للتحقق من سلامتها، وإعادة دمجها في أي وقت محلياً.',
+      steps: [
+        'ارفع الملف الكبير واختر حجم الجزء المطلوب (مثل 1MB أو 10MB أو قيمة مخصصة).',
+        'نزّل الأجزاء المقسّمة وملف التحقق داخل أرشيف ZIP منظم.',
+        'لإعادة الدمج: ارفع الأجزاء في تبويب الدمج ليتم التحقق من SHA-256 وإرجاع الملف الأصلي مطابقاً 100%.',
+      ],
+      faqs: [
+        {
+          question: 'كيف أضمن أن الملف بعد إعادة الدمج لم يتلف أو يفقد بايتاً واحداً؟',
+          answer:
+            'يرفق المحرك بصمة SHA-256 للملف الأصلي في manifest.json ويطابقها تلقائياً فور دمج الأجزاء.',
+        },
+        {
+          question: 'هل يعمل التقسيم والدمج على أي نوع ملف مثل الفيديو أو الأرشيف؟',
+          answer:
+            'نعم، يتعامل المحرك مع البايتات الخام لأي نوع ملف دون تغيير محتواه.',
+        },
+        {
+          question: 'هل تُرفع ملفاتي الكبيرة عند تقسيمها؟',
+          answer:
+            'لا نهائياً، يُقسّم الملف ويُدمج داخل متصفحك بسرعة كبيرة دون أي استهلاك لرفع الإنترنت.',
+        },
+      ],
+    },
+    en: {
+      name: 'Split & Merge Large Files',
+      title: 'Split & Reassemble Large Files Online Free | Image Solutions',
+      description:
+        'Split large files into fixed-size binary chunks with SHA-256 manifest verification and reassemble them anytime inside your browser for free.',
+      keywords: [
+        'split large file into chunks',
+        'merge file parts online',
+        'binary file splitter browser',
+        'reassemble split parts sha256',
+        'split file for email limit',
+      ],
+      h1: 'Split Large Files into Chunks & Reassemble with SHA-256 Check',
+      intro:
+        'Break oversized files into exact byte chunks (.part-001...) paired with a SHA-256 integrity manifest—and reassemble them back into a bit-identical file inside your browser.',
+      steps: [
+        'Select any large file and choose a target chunk size (preset MB or custom KB).',
+        'Download split parts alongside manifest.json inside a clean ZIP package.',
+        'To merge back, load all parts in Merge mode to verify SHA-256 integrity and download.',
+      ],
+      faqs: [
+        {
+          question: 'How do I verify the reassembled file is bit-identical to the original?',
+          answer:
+            'Each split bundle includes a manifest.json storing the original SHA-256 digest checked automatically upon merge.',
+        },
+        {
+          question: 'Does splitting work with videos, ISOs, or encrypted backups?',
+          answer:
+            'Yes, raw binary chunking works identically on any file extension.',
+        },
+        {
+          question: 'Are split or merged files sent across the network?',
+          answer:
+            'Never. Chunking and reassembly execute 100% locally in browser memory.',
+        },
+      ],
+    },
+  },
+};

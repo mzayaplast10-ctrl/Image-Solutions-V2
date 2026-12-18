@@ -47,6 +47,7 @@ import {
 
 interface FileStage4WorkbenchProps {
   initialMode?: FileStage4Mode;
+  initialHashSubMode?: 'checksum' | 'compare' | 'split-merge';
 }
 
 function downloadBytes(bytes: Uint8Array, mimeType: string, fileName: string) {
@@ -90,6 +91,7 @@ const SAMPLE_JSON_FOR_SQL = JSON.stringify(
 
 export function FileStage4Workbench({
   initialMode = 'sql-converter',
+  initialHashSubMode = 'checksum',
 }: FileStage4WorkbenchProps) {
   const { lang } = useApp();
   const isRtl = lang === 'ar';
@@ -100,8 +102,9 @@ export function FileStage4Workbench({
 
   useEffect(() => {
     setMode(initialMode);
+    setHashSubMode(initialHashSubMode);
     setErrorMsg(null);
-  }, [initialMode]);
+  }, [initialMode, initialHashSubMode]);
 
   const showCopied = (label: string) => {
     setCopyFeedback(label);
@@ -147,7 +150,7 @@ export function FileStage4Workbench({
   // =========================================================================
   // TAB 3 STATE: HASH AUDIT, BINARY COMPARE & SPLIT / MERGE
   // =========================================================================
-  const [hashSubMode, setHashSubMode] = useState<'checksum' | 'compare' | 'split-merge'>('checksum');
+  const [hashSubMode, setHashSubMode] = useState<'checksum' | 'compare' | 'split-merge'>(initialHashSubMode);
   const [hashTargetFile, setHashTargetFile] = useState<File | null>(null);
   const [hashReport, setHashReport] = useState<FileChecksumReport | null>(null);
   const [expectedHashInput, setExpectedHashInput] = useState('');

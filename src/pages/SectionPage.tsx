@@ -41,7 +41,13 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
         },
         lang: effectiveLang,
         robots: 'index, follow',
-        structuredData: buildSectionStructuredData(section, tools, effectiveLang, window.location.origin),
+        structuredData: buildSectionStructuredData(
+          section,
+          tools,
+          effectiveLang,
+          window.location.origin,
+          forcedLang
+        ),
       });
     } else {
       applyPageSeo({
@@ -84,7 +90,7 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
     <div className="mx-auto max-w-[1280px] px-4 py-10 md:px-8">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[var(--text-secondary)]">
-        <Link to="/" className="hover:text-[var(--text-primary)] hover:underline">
+        <Link to={forcedLang ? `/${forcedLang}` : '/'} className="hover:text-[var(--text-primary)] hover:underline">
           {t('الرئيسية', 'Home')}
         </Link>
         <span className="mx-2">/</span>
@@ -171,7 +177,7 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
               </div>
               {section.id === 'image' && (
                 <Link
-                  to="/ai-governance"
+                  to={forcedLang ? `/${forcedLang}/ai-governance` : '/ai-governance'}
                   className="inline-flex min-h-[38px] items-center rounded-lg border border-[var(--btn-primary)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-bold text-[var(--accent-text)] hover:bg-[var(--bg-elevated)]"
                 >
                   {t('مصفوفة قرارات الذكاء الاصطناعي والتراخيص', 'AI Decisions & Licensing Matrix')}

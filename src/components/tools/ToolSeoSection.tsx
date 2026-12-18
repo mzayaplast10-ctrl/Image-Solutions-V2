@@ -29,13 +29,11 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
     .map((relSlug) => getSeoToolBySlug(relSlug))
     .filter((entry): entry is SeoToolConfigEntry => Boolean(entry));
 
-  // If this tool is image-converter or one of its sub-routes, show quick conversion links
-  const conversionSubRoutes =
-    seoConfig.slug === 'image-converter' || seoConfig.parentSlug === 'image-converter'
-      ? Object.values(SEO_TOOLS_CONFIG).filter(
-          (entry) => entry.parentSlug === 'image-converter' && entry.slug !== seoConfig.slug
-        )
-      : [];
+  const rootParentSlug = seoConfig.parentSlug ?? seoConfig.slug;
+  const parentEntry = seoConfig.parentSlug ? getSeoToolBySlug(seoConfig.parentSlug) : undefined;
+  const siblingSubRoutes = Object.values(SEO_TOOLS_CONFIG).filter(
+    (entry) => entry.parentSlug === rootParentSlug && entry.slug !== seoConfig.slug
+  );
 
   return (
     <article className="mt-12 space-y-12 border-t border-[var(--border-subtle)] pt-10">
@@ -44,11 +42,11 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--accent-text)]">
           <Sparkles className="h-4 w-4" />
           <span>{t(tool.categoryAr, tool.categoryEn)}</span>
-          {seoConfig.parentSlug && (
+          {parentEntry && (
             <>
               <span aria-hidden="true">·</span>
-              <Link to={buildHref(seoConfig.parentSlug)} className="hover:underline">
-                {t('العودة إلى محول الصور الشامل', 'Back to Universal Image Converter')}
+              <Link to={buildHref(parentEntry.slug)} className="hover:underline">
+                {t(`العودة إلى ${parentEntry.ar.name}`, `Back to ${parentEntry.en.name}`)}
               </Link>
             </>
           )}
@@ -82,22 +80,22 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
           ))}
         </div>
 
-        {/* Sub-route links for Image Converter */}
-        {conversionSubRoutes.length > 0 && (
+        {/* Sub-route & bidirectional mode links */}
+        {(parentEntry || siblingSubRoutes.length > 0) && (
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-4">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
               <Layers className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-              {t('تحويلات سريعة مخصصة:', 'Dedicated format converters:')}
+              {t('أوضاع التحويل والعمل المرتبطة:', 'Direct conversion & mode shortcuts:')}
             </span>
-            {seoConfig.parentSlug && (
+            {parentEntry && (
               <Link
-                to={buildHref('image-converter')}
+                to={buildHref(parentEntry.slug)}
                 className="rounded-md border border-[var(--btn-primary)]/40 bg-[var(--purple-panel)]/40 px-3 py-1 text-xs font-semibold text-[var(--accent-text)] hover:bg-[var(--purple-panel)]"
               >
-                {t('محول الصور الشامل', 'All Formats')}
+                {lang === 'ar' ? parentEntry.ar.name : parentEntry.en.name}
               </Link>
             )}
-            {conversionSubRoutes.map((sub) => (
+            {siblingSubRoutes.map((sub) => (
               <Link
                 key={sub.slug}
                 to={buildHref(sub.slug)}
