@@ -1,0 +1,29 @@
+{
+  "name": "image-solutions",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "tsc -b && vite build && node --experimental-strip-types scripts/sitemap.mjs && node --experimental-strip-types scripts/prerender-head.mjs && node scripts/build-sw.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build:faq-images": "node scripts/build-faq-images.mjs",
+    "build:faq-svg": "node scripts/faq-art/generate-svgs.mjs assets-src/faq-svg",
+    "test:unit": "node --experimental-strip-types --test tests/geometry.test.ts tests/targetSize.test.ts tests/cropAspect.test.ts tests/resizeMath.test.ts tests/exportOptions.test.ts tests/nudge.test.ts tests/filters.test.ts tests/historyBudget.test.ts tests/batch.test.ts tests/breadcrumb.test.ts tests/preview.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "sharp": "^0.33.5",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}

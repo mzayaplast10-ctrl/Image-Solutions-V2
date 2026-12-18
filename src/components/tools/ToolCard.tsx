@@ -1,0 +1,135 @@
+import { Link } from 'react-router-dom';
+import {
+  AlignRight,
+  ArrowLeftRight,
+  ArrowUpLeft,
+  ArrowUpRight,
+  BookOpen,
+  Braces,
+  Captions,
+  Crop,
+  Database,
+  Eraser,
+  FileArchive,
+  FileCode2,
+  FileImage,
+  FileJson2,
+  FilePlus2,
+  FileScan,
+  FileSignature,
+  FileSpreadsheet,
+  Frame,
+  GitCompare,
+  ImagePlus,
+  Lasso,
+  Layers,
+  LayoutGrid,
+  LayoutTemplate,
+  Lock,
+  Maximize2,
+  Minimize2,
+  Paintbrush,
+  PenTool,
+  Presentation,
+  RotateCw,
+  ScanText,
+  Scissors,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Stamp,
+  Table2,
+  Type,
+  Wand2,
+  ZoomIn,
+} from 'lucide-react';
+import { useApp } from '../../context/AppContext.tsx';
+import type { ToolDefinition } from '../../types/tools.ts';
+
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Maximize2,
+  Crop,
+  RotateCw,
+  SlidersHorizontal,
+  Sparkles,
+  Type,
+  Stamp,
+  Frame,
+  Lasso,
+  Paintbrush,
+  Minimize2,
+  ArrowLeftRight,
+  Layers,
+  LayoutGrid,
+  LayoutTemplate,
+  Wand2,
+  Scissors,
+  Eraser,
+  ZoomIn,
+  FilePlus2,
+  FileImage,
+  FileSignature,
+  ImagePlus,
+  FileSpreadsheet,
+  FileCode2,
+  AlignRight,
+  PenTool,
+  ScanText,
+  Search,
+  Table2,
+  Lock,
+  ShieldCheck,
+  GitCompare,
+  Presentation,
+  FileJson2,
+  FileScan,
+  Database,
+  Captions,
+  FileArchive,
+  BookOpen,
+  Braces,
+};
+
+export function ToolCard({ tool }: { tool: ToolDefinition }) {
+  const { lang, t } = useApp();
+  const Icon = ICON_MAP[tool.iconName] ?? Sparkles;
+  const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
+  const isAvailable = tool.status === 'available';
+
+  return (
+    <Link
+      to={`/tools/${tool.section}/${tool.slug}`}
+      className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--btn-primary)] hover:bg-[var(--bg-elevated)]"
+    >
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--purple-panel)] text-[var(--accent-text)]">
+            <Icon className="h-5 w-5" />
+          </div>
+          <ArrowIcon className="h-4 w-4 text-[var(--text-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-text)]" />
+        </div>
+
+        {/* Unboxed metadata line per Zero-Pill Discipline */}
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
+          <span>{t(tool.categoryAr, tool.categoryEn)}</span>
+          <span aria-hidden="true">·</span>
+          <span className={isAvailable ? 'font-semibold text-emerald-500' : 'font-semibold text-amber-500'}>
+            {isAvailable ? t('متاحة وتعمل', 'Active') : t('قريبًا', 'Coming Soon')}
+          </span>
+        </div>
+
+        <h3 className="mt-2 text-lg font-bold text-[var(--text-primary)]">
+          {t(tool.nameAr, tool.nameEn)}
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+          {t(tool.shortDescAr, tool.shortDescEn)}
+        </p>
+      </div>
+
+      <div className="mt-4 border-t border-[var(--border-subtle)] pt-3 text-xs font-mono-tabular text-[var(--text-secondary)]">
+        {tool.supportedInputFormats.slice(0, 4).join(' · ')}
+      </div>
+    </Link>
+  );
+}

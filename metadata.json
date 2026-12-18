@@ -1,0 +1,6 @@
+{
+  "name": "MADYMAX TOOLS",
+  "description": "منصة MADYMAX TOOLS العالمية لحلول الصور وPDF والملفات والنصوص — تحرير ومعالجة محلية سريعة مع أدوات ذكية احترافية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

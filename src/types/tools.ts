@@ -1,0 +1,116 @@
+export type SectionId = 'image' | 'pdf' | 'file' | 'text';
+
+export type ToolStatus = 'available' | 'beta' | 'upcoming';
+
+export type EngineLocation = 'browser' | 'server' | 'upcoming';
+
+export type Language = 'ar' | 'en';
+
+export type ThemeMode = 'dark' | 'light';
+
+export interface ToolFaqItem {
+  questionAr: string;
+  questionEn: string;
+  answerAr: string;
+  answerEn: string;
+}
+
+export interface ToolDefinition {
+  id: string;
+  slug: string;
+  section: SectionId;
+  categoryAr: string;
+  categoryEn: string;
+  nameAr: string;
+  nameEn: string;
+  altNamesAr: string[];
+  altNamesEn: string[];
+  shortDescAr: string;
+  shortDescEn: string;
+  longDescAr: string;
+  longDescEn: string;
+  keywords: string[];
+  synonyms: string[];
+  searchPhrases: string[];
+  iconName: string;
+  supportedInputFormats: string[];
+  supportedOutputFormats: string[];
+  maxFileSizeMB: number;
+  engineLocation: EngineLocation;
+  status: ToolStatus;
+  workbenchMode?:
+    | 'resize'
+    | 'crop'
+    | 'rotate'
+    | 'adjust'
+    | 'filters'
+    | 'draw'
+    | 'select'
+    | 'text'
+    | 'watermark'
+    | 'frame'
+    | 'compress'
+    | 'convert'
+    | 'design'
+    | 'collage'
+    | 'batch'
+    | 'ai-generate'
+    | 'pdf-merge'
+    | 'pdf-split'
+    | 'pdf-organize'
+    | 'images-to-pdf'
+    | 'pdf-to-images'
+    | 'pdf-compress'
+    | 'pdf-stamp-crop'
+    | 'pdf-editor'
+    | 'pdf-sign'
+    | 'pdf-extract-search'
+    | 'pdf-extract-tables'
+    | 'pdf-protect-unlock'
+    | 'pdf-redact-clean'
+    | 'pdf-compare'
+    | 'pdf-office-word'
+    | 'pdf-office-excel'
+    | 'pdf-office-ppt-html'
+    | 'file-csv-json'
+    | 'file-txt-markdown'
+    | 'file-metadata'
+    | 'file-office-pdf'
+    | 'file-opendocument'
+    | 'file-csv-xlsx'
+    | 'file-archive-manager'
+    | 'file-epub-converter'
+    | 'file-data-formats'
+    | 'file-sql-converter'
+    | 'file-subtitle-converter'
+    | 'file-hash-compare';
+  stepsAr: string[];
+  stepsEn: string[];
+  featuresAr: string[];
+  featuresEn: string[];
+  limitationsAr: string[];
+  limitationsEn: string[];
+  relatedToolIds: string[];
+  faqs: ToolFaqItem[];
+  seo: {
+    titleAr: string;
+    titleEn: string;
+    descriptionAr: string;
+    descriptionEn: string;
+  };
+  lastVerified: string;
+}
+
+export interface SectionDefinition {
+  id: SectionId;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  taglineAr: string;
+  taglineEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+  iconName: string;
+  stageLabelAr: string;
+  stageLabelEn: string;
+}

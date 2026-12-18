@@ -1,0 +1,331 @@
+import { SECTIONS, TOOLS } from '../registry/tools.ts';
+import type { Language, SectionDefinition, ToolDefinition } from '../types/tools.ts';
+
+export interface PageSeoPayload {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  lang: Language;
+  robots?: string;
+  ogImagePath?: string;
+  structuredData?: Record<string, unknown>;
+}
+
+const SITE_NAME_AR = 'Image Solutions – حلول الصور';
+const SITE_NAME_EN = 'Image Solutions';
+const DEFAULT_OG_IMAGE = '/assets/images/hero_madymax_studio_1797357889781.jpg';
+
+function normalizeOrigin(origin?: string): string {
+  const raw = (origin ?? '').trim().replace(/\/+$/, '');
+  if (!raw) return 'https://image-solutions.app';
+  return raw;
+}
+
+export function buildAbsoluteUrl(origin: string, routePath: string): string {
+  const cleanOrigin = normalizeOrigin(origin);
+  const cleanPath = routePath.startsWith('/') ? routePath : `/${routePath}`;
+  return `${cleanOrigin}${cleanPath}`;
+}
+
+export function buildHomeStructuredData(lang: Language, origin: string): Record<string, unknown> {
+  const baseUrl = normalizeOrigin(origin);
+  const activeToolsCount = TOOLS.filter((tool) => tool.status === 'available').length;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${baseUrl}/#website`,
+        url: `${baseUrl}/`,
+        name: lang === 'ar' ? SITE_NAME_AR : SITE_NAME_EN,
+        inLanguage: lang === 'ar' ? 'ar' : 'en',
+        description:
+          lang === 'ar'
+            ? `منصة حلول الصور والملفات والنصوص — ${activeToolsCount} أداة صور نشطة تعمل محليًا في متصفحك بسرعة وخصوصية.`
+            : `Image, PDF, file, and text utilities suite featuring ${activeToolsCount} active fast client-side image tools.`,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${baseUrl}/search?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': 'WebApplication',
+        '@id': `${baseUrl}/#app`,
+        name: lang === 'ar' ? SITE_NAME_AR : SITE_NAME_EN,
+        url: `${baseUrl}/`,
+        applicationCategory: 'MultimediaApplication',
+        operatingSystem: 'All',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      },
+    ],
+  };
+}
+
+export function buildSectionStructuredData(
+  section: SectionDefinition,
+  sectionTools: ToolDefinition[],
+  lang: Language,
+  origin: string
+): Record<string, unknown> {
+  const baseUrl = normalizeOrigin(origin);
+  const sectionUrl = buildAbsoluteUrl(baseUrl, `/sections/${section.id}`);
+  const homeLabel = lang === 'ar' ? 'الرئيسية' : 'Home';
+  const sectionName = lang === 'ar' ? section.nameAr : section.nameEn;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${sectionUrl}#collection`,
+        url: sectionUrl,
+        name: sectionName,
+        description: lang === 'ar' ? section.descriptionAr : section.descriptionEn,
+        inLanguage: lang === 'ar' ? 'ar' : 'en',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: sectionTools.length,
+          itemListElement: sectionTools.map((tool, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: lang === 'ar' ? tool.nameAr : tool.nameEn,
+            url: buildAbsoluteUrl(baseUrl, `/tools/${tool.section}/${tool.slug}`),
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: homeLabel,
+            item: buildAbsoluteUrl(baseUrl, '/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: sectionName,
+            item: sectionUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildToolStructuredData(
+  tool: ToolDefinition,
+  section: SectionDefinition,
+  lang: Language,
+  origin: string
+): Record<string, unknown> {
+  const baseUrl = normalizeOrigin(origin);
+  const toolUrl = buildAbsoluteUrl(baseUrl, `/tools/${tool.section}/${tool.slug}`);
+  const sectionUrl = buildAbsoluteUrl(baseUrl, `/sections/${section.id}`);
+  const homeLabel = lang === 'ar' ? 'الرئيسية' : 'Home';
+  const sectionLabel = lang === 'ar' ? section.nameAr : section.nameEn;
+  const toolLabel = lang === 'ar' ? tool.nameAr : tool.nameEn;
+  const description = lang === 'ar' ? tool.longDescAr : tool.longDescEn;
+
+  const graph: Array<Record<string, unknown>> = [
+    {
+      '@type': 'WebApplication',
+      '@id': `${toolUrl}#app`,
+      name: toolLabel,
+      url: toolUrl,
+      inLanguage: lang === 'ar' ? 'ar' : 'en',
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'All',
+      browserRequirements:
+        tool.engineLocation === 'browser'
+          ? 'Requires HTML5 Canvas in a modern browser'
+          : tool.engineLocation === 'server'
+          ? 'Requires modern web browser and server connectivity'
+          : 'Scheduled roadmap utility',
+      description,
+      featureList: lang === 'ar' ? tool.featuresAr : tool.featuresEn,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: homeLabel,
+          item: buildAbsoluteUrl(baseUrl, '/'),
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: sectionLabel,
+          item: sectionUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: toolLabel,
+          item: toolUrl,
+        },
+      ],
+    },
+  ];
+
+  // Emit FAQPage schema strictly matching the visible FAQ items rendered on the page.
+  if (tool.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${toolUrl}#faq`,
+      mainEntity: tool.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: lang === 'ar' ? faq.questionAr : faq.questionEn,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: lang === 'ar' ? faq.answerAr : faq.answerEn,
+        },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+export function buildSitemapXml(origin: string): string {
+  const baseUrl = normalizeOrigin(origin);
+  const urls: Array<{ loc: string; lastmod: string; priority: string }> = [
+    { loc: `${baseUrl}/`, lastmod: '2026-12-16', priority: '1.0' },
+    { loc: `${baseUrl}/ai-governance`, lastmod: '2026-12-16', priority: '0.7' },
+  ];
+
+  for (const section of SECTIONS) {
+    urls.push({
+      loc: buildAbsoluteUrl(baseUrl, `/sections/${section.id}`),
+      lastmod: '2026-12-16',
+      priority: section.id === 'image' ? '0.9' : '0.6',
+    });
+  }
+
+  for (const tool of TOOLS) {
+    urls.push({
+      loc: buildAbsoluteUrl(baseUrl, `/tools/${tool.section}/${tool.slug}`),
+      lastmod: tool.lastVerified || '2026-12-16',
+      priority: tool.status === 'available' ? '0.8' : '0.4',
+    });
+  }
+
+  const rows = urls
+    .map(
+      (entry) => `  <url>
+    <loc>${escapeXml(entry.loc)}</loc>
+    <lastmod>${escapeXml(entry.lastmod)}</lastmod>
+    <priority>${escapeXml(entry.priority)}</priority>
+  </url>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${rows}
+</urlset>
+`;
+}
+
+export function buildRobotsTxt(origin: string): string {
+  const baseUrl = normalizeOrigin(origin);
+  return `User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: ${baseUrl}/sitemap.xml
+`;
+}
+
+function upsertMetaTag(attrName: 'name' | 'property', attrValue: string, content: string) {
+  if (typeof document === 'undefined') return;
+  let el = document.querySelector(`meta[${attrName}="${attrValue}"]`) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function upsertLinkTag(rel: string, href: string) {
+  if (typeof document === 'undefined') return;
+  let el = document.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement | null;
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+export function applyPageSeo(payload: PageSeoPayload): void {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
+  const origin = window.location.origin;
+  const canonicalUrl = buildAbsoluteUrl(origin, payload.canonicalPath);
+  const ogImageUrl = buildAbsoluteUrl(origin, payload.ogImagePath ?? DEFAULT_OG_IMAGE);
+  const siteName = payload.lang === 'ar' ? SITE_NAME_AR : SITE_NAME_EN;
+
+  document.title = payload.title;
+  upsertMetaTag('name', 'description', payload.description);
+  upsertMetaTag('name', 'robots', payload.robots ?? 'index, follow');
+
+  // OpenGraph
+  upsertMetaTag('property', 'og:type', 'website');
+  upsertMetaTag('property', 'og:site_name', siteName);
+  upsertMetaTag('property', 'og:locale', payload.lang === 'ar' ? 'ar_AR' : 'en_US');
+  upsertMetaTag('property', 'og:url', canonicalUrl);
+  upsertMetaTag('property', 'og:title', payload.title);
+  upsertMetaTag('property', 'og:description', payload.description);
+  upsertMetaTag('property', 'og:image', ogImageUrl);
+
+  // Twitter / X
+  upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+  upsertMetaTag('name', 'twitter:title', payload.title);
+  upsertMetaTag('name', 'twitter:description', payload.description);
+  upsertMetaTag('name', 'twitter:image', ogImageUrl);
+
+  // Canonical
+  upsertLinkTag('canonical', canonicalUrl);
+
+  // Schema.org JSON-LD
+  const scriptId = 'image-solutions-structured-data';
+  let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
+  if (payload.structuredData) {
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = scriptId;
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = JSON.stringify(payload.structuredData);
+  } else if (scriptEl) {
+    scriptEl.remove();
+  }
+}

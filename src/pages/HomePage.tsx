@@ -1,0 +1,241 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, FileText, FolderKanban, Image, Type } from 'lucide-react';
+import { useApp } from '../context/AppContext.tsx';
+import { SearchBox } from '../components/search/SearchBox.tsx';
+import { ToolCard } from '../components/tools/ToolCard.tsx';
+import { applyPageSeo, buildHomeStructuredData } from '../lib/seo.ts';
+import { SECTIONS, TOOLS } from '../registry/tools.ts';
+
+const SECTION_ICONS = {
+  image: Image,
+  pdf: FileText,
+  file: FolderKanban,
+  text: Type,
+};
+
+export function HomePage() {
+  const { lang, t } = useApp();
+  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    applyPageSeo({
+      title: t(
+        'Image Solutions – حلول الصور | منصة حلول الصور والمستندات والملفات والنصوص',
+        'Image Solutions — Image, PDF, File & Text Solutions'
+      ),
+      description: t(
+        'منصة Image Solutions – حلول الصور: تحرير الصور، القص، الضغط، التحويل الشامل، المعالجة الجماعية، استوديو التصميم وتوليد الصور بالذكاء الاصطناعي.',
+        'All-in-one client-side Image, PDF, file, and text platform: resize, crop, compress, batch process, design templates, and generate 4K AI images.'
+      ),
+      canonicalPath: '/',
+      lang,
+      robots: 'index, follow',
+      structuredData: buildHomeStructuredData(lang, window.location.origin),
+    });
+  }, [lang, t]);
+
+  const imageTools = useMemo(() => TOOLS.filter((tool) => tool.section === 'image' && tool.status === 'available'), []);
+
+  const categories = useMemo(() => {
+    const map = new Map<string, { ar: string; en: string }>();
+    for (const tool of imageTools) {
+      map.set(tool.categoryEn, { ar: tool.categoryAr, en: tool.categoryEn });
+    }
+    return Array.from(map.values());
+  }, [imageTools]);
+
+  const filteredTools = useMemo(() => {
+    if (activeCategory === 'all') return imageTools;
+    return imageTools.filter((tool) => tool.categoryEn === activeCategory);
+  }, [imageTools, activeCategory]);
+
+  const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
+
+  return (
+    <div>
+      {/* Hero Section */}
+      <section className="hero-surface border-b border-[var(--border-subtle)]">
+        <div className="mx-auto max-w-[1280px] px-4 py-12 md:px-8 md:py-16">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+            <div className="flex flex-col justify-center lg:col-span-7">
+              <p className="text-sm font-semibold text-[var(--accent-text)]">
+                {t('منصة أدوات احترافية موحدة · معالجة محلية سريعة', 'Unified Tools Platform · Fast Local Processing')}
+              </p>
+              <h1
+                className="mt-3 font-bold tracking-tight text-[var(--text-primary)]"
+                style={{ fontSize: 'clamp(2.1rem, 4vw, 3.5rem)', lineHeight: 1.15, textWrap: 'balance' }}
+              >
+                {t(
+                  'كل حلول الصور والمستندات والملفات في مساحة عمل واحدة',
+                  'Every Image, PDF, File & Text Solution in One Workspace'
+                )}
+              </h1>
+              <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-[var(--text-secondary)]">
+                {t(
+                  'ابدأ الآن بقسم حلول الصور الكامل: تغيير الحجم، القص التفاعلي، الضغط، تحويل الصيغ، المعالجة الجماعية، وتوليد الصور بدقة تصل إلى 4K.',
+                  'Start immediately with Image Solutions: precision resize, 8-handle crop, compression, format conversion, batch queue, and 4K AI generation.'
+                )}
+              </p>
+
+              {/* Global Search Engine */}
+              <div className="mt-7 max-w-2xl">
+                <SearchBox />
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <Link
+                  to="/tools/image/resize-image"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg brand-gradient px-6 py-2.5 text-sm font-bold text-white hover:opacity-90"
+                >
+                  <span>{t('افتح محرر الصور الآن', 'Launch Image Workbench')}</span>
+                  <ArrowIcon className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/tools/image/ai-image-generator"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                >
+                  <span>{t('توليد صور 1K / 2K / 4K', 'Generate 1K / 2K / 4K AI Images')}</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Hero Media Frame */}
+            <div className="lg:col-span-5">
+              <div className="h-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-contrast)]">
+                {!heroImgFailed ? (
+                  <img
+                    src="/src/assets/images/hero_madymax_studio_1797357889781.jpg"
+                    alt={t('استوديو معالجة الصور والأدوات في Image Solutions – حلول الصور', 'Image Solutions digital media workspace')}
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImgFailed(true)}
+                    className="h-full min-h-[260px] w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full min-h-[260px] items-center justify-center p-8 text-center">
+                    <p className="text-lg font-bold text-[var(--text-primary)]">{t('Image Solutions – حلول الصور', 'Image Solutions')}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Four Main Platform Sections */}
+      <section className="mx-auto max-w-[1280px] px-4 pt-14 md:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
+              {t('الأقسام الأربعة الرئيسية للمنصة', 'Four Core Platform Divisions')}
+            </h2>
+            <p className="mt-2 text-base text-[var(--text-secondary)]">
+              {t(
+                'كل قسم يمتلك صفحته المستقلة وأدواته المتخصصة ومساحة العمل الملائمة لنوع الملف.',
+                'Each division has its own dedicated hub, specialized tools, and file-native workspace.'
+              )}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {SECTIONS.map((sec, index) => {
+            const Icon = SECTION_ICONS[sec.id];
+            const isPrimaryActive = sec.id === 'image';
+            return (
+              <Link
+                key={sec.id}
+                to={`/sections/${sec.id}`}
+                className={`group flex flex-col justify-between rounded-xl border p-6 transition-colors ${
+                  isPrimaryActive
+                    ? 'border-[var(--btn-primary)] bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-text)] hover:bg-[var(--bg-elevated)]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--purple-panel)] text-[var(--accent-text)]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono-tabular text-xs font-bold text-[var(--text-secondary)]">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 text-xs font-semibold text-[var(--accent-text)]">
+                    {t(sec.stageLabelAr, sec.stageLabelEn)}
+                  </div>
+
+                  <h3 className="mt-1.5 text-xl font-bold text-[var(--text-primary)]">
+                    {t(sec.nameAr, sec.nameEn)}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {t(sec.descriptionAr, sec.descriptionEn)}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex items-center gap-2 text-sm font-bold text-[var(--accent-text)]">
+                  <span>{t('تصفح القسم', 'Explore Division')}</span>
+                  <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Active Image Solutions Catalog */}
+      <section className="mx-auto max-w-[1280px] px-4 pt-16 md:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
+              {t('أدوات حلول الصور المتاحة الآن', 'Active Image Solutions')}
+            </h2>
+            <p className="mt-2 text-base text-[var(--text-secondary)]">
+              {t(
+                'جميع هذه الأدوات تعمل فعليًا الآن وتفتح في مساحة عمل تفاعلية فورية.',
+                'All listed tools are active and ready inside the interactive workbench.'
+              )}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveCategory('all')}
+              className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                activeCategory === 'all'
+                  ? 'bg-[var(--btn-primary)] text-white'
+                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+              }`}
+            >
+              {t('الكل', 'All')}
+            </button>
+            {categories.map((cat) => (
+              <button
+                key={cat.en}
+                type="button"
+                onClick={() => setActiveCategory(cat.en)}
+                className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  activeCategory === cat.en
+                    ? 'bg-[var(--btn-primary)] text-white'
+                    : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+                }`}
+              >
+                {t(cat.ar, cat.en)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredTools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

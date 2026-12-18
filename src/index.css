@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-nav: #FFFFFF;
+  --bg-surface: #F7F3F8;
+  --bg-elevated: #EFE8F1;
+  --bg-card-contrast: #F7F3F8;
+  --border-subtle: #E4DCE8;
+  --text-primary: #0A0A0A;
+  --text-secondary: #5C5560;
+  --accent-text: #9B0F9E;
+  --btn-primary: #C209C1;
+  --btn-highlight: #9B0F9E;
+  --grad-start: #6F0DC0;
+  --grad-end: #CD27E5;
+  --purple-panel: #F3E4F6;
+  --hero-gradient: linear-gradient(160deg, #F7F3F8 0%, #EFE8F1 55%, #FFFFFF 100%);
+  --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-page: #0A0A0A;
+  --bg-nav: #121212;
+  --bg-surface: #141414;
+  --bg-elevated: #1C1C1C;
+  --bg-card-contrast: #000000;
+  --border-subtle: #1E171B;
+  --text-primary: #FFFFFF;
+  --text-secondary: #8A8A8A;
+  --accent-text: #E541C9;
+  --btn-primary: #C209C1;
+  --btn-highlight: #FF47FF;
+  --grad-start: #6F0DC0;
+  --grad-end: #CD27E5;
+  --purple-panel: #591959;
+  --hero-gradient: linear-gradient(160deg, #3E0A42, #280A2C 50%, #0D0A10);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-gradient {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
+}
+
+.hero-surface {
+  background: var(--hero-gradient);
+}
+
+:focus-visible {
+  outline: 2px solid var(--btn-highlight);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
