@@ -1,10 +1,21 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Globe, Moon, Sun } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 
 export function Header() {
   const { lang, toggleLang, theme, toggleTheme, t } = useApp();
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLanguageToggle = () => {
+    const nextLang = lang === 'ar' ? 'en' : 'ar';
+    toggleLang();
+    if (location.pathname === '/ar' || location.pathname === '/en') {
+      navigate(`/${nextLang}`);
+    } else if (location.pathname.startsWith('/ar/') || location.pathname.startsWith('/en/')) {
+      navigate(`/${nextLang}${location.pathname.slice(3)}${location.search}`);
+    }
+  };
 
   const navItems = [
     { to: '/', labelAr: 'الرئيسية', labelEn: 'Home' },
@@ -31,7 +42,9 @@ export function Header() {
         >
           {navItems.map((item) => {
             const active =
-              item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to);
+              item.to === '/'
+                ? location.pathname === '/' || location.pathname === '/ar' || location.pathname === '/en'
+                : location.pathname.includes(item.to);
             return (
               <Link
                 key={item.to}
@@ -48,7 +61,7 @@ export function Header() {
 
         <div className="flex items-center shrink-0">
           <Link
-            to="/tools/image/resize-image"
+            to="/resize-image"
             className="inline-flex min-h-[40px] items-center justify-center rounded-lg brand-gradient px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
           >
             {t('ابدأ التحرير', 'Open Editor')}
@@ -78,7 +91,7 @@ export function Header() {
           <div className="flex items-center gap-2 ms-auto">
             <button
               type="button"
-              onClick={toggleLang}
+              onClick={handleLanguageToggle}
               className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] whitespace-nowrap"
             >
               <Globe className="h-3.5 w-3.5 text-[var(--accent-text)]" />

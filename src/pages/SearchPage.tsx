@@ -5,16 +5,27 @@ import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
 import { applyPageSeo } from '../lib/seo.ts';
 import { searchTools, suggestNearbyTools } from '../lib/search.ts';
-import type { SectionId } from '../types/tools.ts';
+import type { Language, SectionId } from '../types/tools.ts';
 
-export function SearchPage() {
-  const { lang, t } = useApp();
+interface SearchPageProps {
+  forcedLang?: Language;
+}
+
+export function SearchPage({ forcedLang }: SearchPageProps = {}) {
+  const { lang, setLang, t } = useApp();
   const [params, setParams] = useSearchParams();
   const initialQ = params.get('q') ?? '';
   const [query, setQuery] = useState(initialQ);
   const [section, setSection] = useState<SectionId | 'all'>('all');
 
   useEffect(() => {
+    if (forcedLang && forcedLang !== lang) {
+      setLang(forcedLang);
+    }
+  }, [forcedLang, lang, setLang]);
+
+  useEffect(() => {
+    const effectiveLang = forcedLang ?? lang;
     applyPageSeo({
       title: query.trim()
         ? t(`نتائج البحث: ${query} | Image Solutions – حلول الصور`, `Search: ${query} | Image Solutions`)
@@ -23,11 +34,12 @@ export function SearchPage() {
         'ابحث في جميع أدوات الصور وPDF والملفات والنصوص بالعربية والإنجليزية عبر محرك البحث الشامل.',
         'Search all Arabic and English Image, PDF, file, and text tools in one unified directory.'
       ),
-      canonicalPath: '/search',
-      lang,
+      canonicalPath: forcedLang ? `/${forcedLang}/search` : '/search',
+      hreflangPaths: { ar: '/ar/search', en: '/en/search', xDefault: '/search' },
+      lang: effectiveLang,
       robots: query.trim() ? 'noindex, follow' : 'index, follow',
     });
-  }, [query, lang, t]);
+  }, [query, forcedLang, lang, t]);
 
   useEffect(() => {
     setQuery(params.get('q') ?? '');

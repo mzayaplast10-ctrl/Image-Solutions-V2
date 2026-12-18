@@ -28,8 +28,8 @@ export const SECTIONS: SectionDefinition[] = [
     descriptionEn:
       'Complete client-side PDF suite: merge, split, Images ↔ PDF, compress, edit & sign, search & extract, AES-256 protection, redaction & diffing, plus bidirectional Office ↔ PDF conversions (DOCX, XLSX, PPTX, CSV, HTML).',
     iconName: 'FileText',
-    stageLabelAr: '17 أداة PDF نشطة الآن (P-1 حتى P-7)',
-    stageLabelEn: '17 active PDF tools ready (P-1 to P-7)',
+    stageLabelAr: '17 أداة PDF نشطة الآن',
+    stageLabelEn: '17 active PDF tools ready',
   },
   {
     id: 'file',
@@ -39,12 +39,12 @@ export const SECTIONS: SectionDefinition[] = [
     taglineAr: 'الأرشيف، الكتب الإلكترونية، SQL، الترجمات، CSV، JSON، XML، Office وفحص البصمة والتقسيم',
     taglineEn: 'Archives, EPUB, SQL, Subtitles, CSV, JSON, YAML/XML, Office, Checksums & File Split',
     descriptionAr:
-      'قسم حلول الملفات الشامل داخل المتصفح (F-1 إلى F-4 مكتملة): تحويل CSV ↔ JSON وMarkdown، فحص البصمة الوصفية، تحويل Office وOpenDocument، إدارة الأرشيف (ZIP/TAR/TAR.GZ) وEPUB وYAML/XML، بالإضافة إلى محول قواعد بيانات SQL، ومزامنة الترجمات (SRT/WebVTT/ASS/LRC)، وفحص التجزئة والمقارنة الثنائية وتقسيم ودمج الملفات.',
+      'قسم حلول الملفات الشامل داخل المتصفح: تحويل CSV ↔ JSON وMarkdown، فحص البصمة الوصفية، تحويل Office وOpenDocument، إدارة الأرشيف (ZIP/TAR/TAR.GZ) وEPUB وYAML/XML، بالإضافة إلى محول قواعد بيانات SQL، ومزامنة الترجمات (SRT/WebVTT/ASS/LRC)، وفحص التجزئة والمقارنة الثنائية وتقسيم ودمج الملفات.',
     descriptionEn:
-      'Complete client-side File Solutions suite (Stages F-1 to F-4 active): CSV ↔ JSON, Markdown, metadata audit, Office & ODF conversion, ZIP/TAR/TAR.GZ archives, EPUB eBooks, JSON ↔ YAML ↔ XML ↔ INI, plus SQL Dump ↔ CSV/JSON/Excel, Subtitle Time-Shift (SRT/VTT/ASS/LRC), and Hash Audit, Binary Diff & File Split/Merge.',
+      'Complete client-side File Solutions suite: CSV ↔ JSON, Markdown, metadata audit, Office & ODF conversion, ZIP/TAR/TAR.GZ archives, EPUB eBooks, JSON ↔ YAML ↔ XML ↔ INI, plus SQL Dump ↔ CSV/JSON/Excel, Subtitle Time-Shift (SRT/VTT/ASS/LRC), and Hash Audit, Binary Diff & File Split/Merge.',
     iconName: 'FolderKanban',
-    stageLabelAr: '12 أداة نشطة الآن (F-1 حتى F-4 مكتملة)',
-    stageLabelEn: '12 active Stage F-1 to F-4 tools ready',
+    stageLabelAr: '12 أداة نشطة الآن',
+    stageLabelEn: '12 active file tools ready',
   },
   {
     id: 'text',

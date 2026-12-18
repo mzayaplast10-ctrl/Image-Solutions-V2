@@ -21,37 +21,86 @@ import { FileStage4Workbench } from '../components/workspace/FileStage4Workbench
 import { FaqOppositeGrid } from '../components/tools/FaqOppositeGrid.tsx';
 import { ToolBeforeAfterShowcase } from '../components/tools/ToolBeforeAfterShowcase.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
+import { ToolSeoSection } from '../components/tools/ToolSeoSection.tsx';
+import {
+  getSeoToolBySlug,
+  getSeoToolByToolId,
+} from '../config/seo-tools-config.ts';
 import { applyPageSeo, buildToolStructuredData } from '../lib/seo.ts';
 import { SECTIONS, TOOLS, getToolBySlug } from '../registry/tools.ts';
+import type { Language } from '../types/tools.ts';
 
-export function ToolPage() {
-  const { sectionId, slug } = useParams<{ sectionId: string; slug: string }>();
-  const { lang, t } = useApp();
+interface ToolPageProps {
+  forcedLang?: Language;
+}
 
-  const tool = sectionId && slug ? getToolBySlug(sectionId, slug) : undefined;
-  const section = SECTIONS.find((s) => s.id === sectionId);
+export function ToolPage({ forcedLang }: ToolPageProps = {}) {
+  const { sectionId, slug } = useParams<{ sectionId?: string; slug: string }>();
+  const { lang, setLang, t } = useApp();
+
+  useEffect(() => {
+    if (forcedLang && forcedLang !== lang) {
+      setLang(forcedLang);
+    }
+  }, [forcedLang, lang, setLang]);
+
+  const directSeoConfig = slug ? getSeoToolBySlug(slug) : undefined;
+  const tool = directSeoConfig
+    ? TOOLS.find((candidate) => candidate.id === directSeoConfig.toolId)
+    : sectionId && slug
+    ? getToolBySlug(sectionId, slug)
+    : slug
+    ? TOOLS.find((candidate) => candidate.slug === slug)
+    : undefined;
+
+  const seoConfig = directSeoConfig ?? (tool ? getSeoToolByToolId(tool.id) : undefined);
+  const section = tool ? SECTIONS.find((s) => s.id === tool.section) : undefined;
 
   useEffect(() => {
     window.scrollTo(0, 0);
     if (tool && section && typeof window !== 'undefined') {
+      const effectiveLang = forcedLang ?? lang;
+      const seoLocale = seoConfig ? (effectiveLang === 'ar' ? seoConfig.ar : seoConfig.en) : null;
+      const canonicalPath = seoConfig
+        ? forcedLang
+          ? `/${forcedLang}/${seoConfig.slug}`
+          : `/${seoConfig.slug}`
+        : `/tools/${tool.section}/${tool.slug}`;
+
       applyPageSeo({
-        title: t(tool.seo.titleAr, tool.seo.titleEn),
-        description: t(tool.seo.descriptionAr, tool.seo.descriptionEn),
-        canonicalPath: `/tools/${tool.section}/${tool.slug}`,
-        lang,
+        title: seoLocale ? seoLocale.title : t(tool.seo.titleAr, tool.seo.titleEn),
+        description: seoLocale
+          ? seoLocale.description
+          : t(tool.seo.descriptionAr, tool.seo.descriptionEn),
+        keywords: seoLocale ? seoLocale.keywords : undefined,
+        canonicalPath,
+        hreflangPaths: seoConfig
+          ? {
+              ar: `/ar/${seoConfig.slug}`,
+              en: `/en/${seoConfig.slug}`,
+              xDefault: `/${seoConfig.slug}`,
+            }
+          : undefined,
+        lang: effectiveLang,
         robots: 'index, follow',
-        structuredData: buildToolStructuredData(tool, section, lang, window.location.origin),
+        structuredData: buildToolStructuredData(
+          tool,
+          section,
+          effectiveLang,
+          window.location.origin,
+          seoConfig
+        ),
       });
     } else if (typeof window !== 'undefined') {
       applyPageSeo({
         title: t('الأداة غير موجودة | Image Solutions – حلول الصور', 'Tool Not Found | Image Solutions'),
         description: t('تعذّر العثور على صفحة الأداة المطلوبة.', 'The requested tool page could not be found.'),
-        canonicalPath: sectionId && slug ? `/tools/${sectionId}/${slug}` : '/',
+        canonicalPath: sectionId && slug ? `/tools/${sectionId}/${slug}` : slug ? `/${slug}` : '/',
         lang,
         robots: 'noindex, follow',
       });
     }
-  }, [tool, section, lang, t, sectionId, slug]);
+  }, [tool, section, seoConfig, forcedLang, lang, t, sectionId, slug]);
 
   if (!tool || !section) {
     return (
@@ -72,6 +121,8 @@ export function ToolPage() {
   const relatedTools = tool.relatedToolIds
     .map((id) => TOOLS.find((candidate) => candidate.id === id))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  const seoLocale = seoConfig ? (lang === 'ar' ? seoConfig.ar : seoConfig.en) : null;
 
   const renderWorkspace = () => {
     if (tool.status !== 'available') {
@@ -102,7 +153,7 @@ export function ToolPage() {
                 to="/ai-governance"
                 className="inline-flex min-h-[42px] items-center rounded-lg border border-[var(--btn-primary)] bg-[var(--bg-page)] px-5 py-2 text-sm font-semibold text-[var(--accent-text)] hover:bg-[var(--bg-elevated)]"
               >
-                {t('عرض مصفوفة القرارات والتراخيص (المرحلة I-9)', 'View Stage I-9 AI Governance Matrix')}
+                {t('عرض مصفوفة قرارات الذكاء الاصطناعي والتراخيص', 'View AI Governance & Licensing Matrix')}
               </Link>
             )}
             {relatedTools.some((r) => r.status === 'available') && (
@@ -130,7 +181,12 @@ export function ToolPage() {
     }
 
     if (tool.workbenchMode === 'convert') {
-      return <ConvertWorkbench />;
+      return (
+        <ConvertWorkbench
+          initialTargetFormat={seoConfig?.workbenchPreset?.targetFormat}
+          sourceFormatHint={seoConfig?.workbenchPreset?.sourceFormatHint}
+        />
+      );
     }
 
     if (tool.workbenchMode === 'ai-generate') {
@@ -256,19 +312,24 @@ export function ToolPage() {
     return <ImageWorkbench initialTab={(tool.workbenchMode as WorkbenchTab) ?? 'resize'} />;
   };
 
+  const homeHref = forcedLang ? `/${forcedLang}` : '/';
+  const sectionHref = forcedLang ? `/${forcedLang}/sections/${section.id}` : `/sections/${section.id}`;
+
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-8 md:px-8 md:py-10">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
-        <Link to="/" className="hover:text-[var(--text-primary)] hover:underline">
+        <Link to={homeHref} className="hover:text-[var(--text-primary)] hover:underline">
           {t('الرئيسية', 'Home')}
         </Link>
         <span>/</span>
-        <Link to={`/sections/${section.id}`} className="hover:text-[var(--text-primary)] hover:underline">
+        <Link to={sectionHref} className="hover:text-[var(--text-primary)] hover:underline">
           {t(section.nameAr, section.nameEn)}
         </Link>
         <span>/</span>
-        <span className="font-semibold text-[var(--text-primary)]">{t(tool.nameAr, tool.nameEn)}</span>
+        <span className="font-semibold text-[var(--text-primary)]">
+          {seoLocale ? seoLocale.name : t(tool.nameAr, tool.nameEn)}
+        </span>
       </nav>
 
       {/* Tool Heading & Summary Specs */}
@@ -289,11 +350,17 @@ export function ToolPage() {
           </span>
         </div>
 
-        <h1 className="mt-2.5 text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
-          {t(tool.nameAr, tool.nameEn)}
-        </h1>
+        {seoConfig ? (
+          <p className="mt-2.5 text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
+            {seoLocale?.name}
+          </p>
+        ) : (
+          <h1 className="mt-2.5 text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
+            {t(tool.nameAr, tool.nameEn)}
+          </h1>
+        )}
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
-          {t(tool.longDescAr, tool.longDescEn)}
+          {seoLocale ? seoLocale.intro : t(tool.longDescAr, tool.longDescEn)}
         </p>
 
         {/* Clear Structured Formats & Limits Summary Strip */}
@@ -352,87 +419,93 @@ export function ToolPage() {
       {/* Interactive Before & After Example (for active tools) */}
       <ToolBeforeAfterShowcase tool={tool} />
 
-      {/* Steps, Features, Limitations */}
-      {tool.status === 'available' ? (
-        <section className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-            <h2 className="text-lg font-bold text-[var(--text-primary)]">
-              {t('طريقة الاستخدام خطوة بخطوة', 'Step-by-Step Guide')}
-            </h2>
-            <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-              {(t('ar', 'en') === 'ar' ? tool.stepsAr : tool.stepsEn).map((step, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <span className="font-mono-tabular font-bold text-[var(--accent-text)]">
-                    {idx + 1}.
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-            <h2 className="text-lg font-bold text-[var(--text-primary)]">
-              {t('المميزات الفعلية', 'Key Capabilities')}
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-              {(t('ar', 'en') === 'ar' ? tool.featuresAr : tool.featuresEn).map((feat, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-            <h2 className="text-lg font-bold text-[var(--text-primary)]">
-              {t('الصيغ والقيود الحالية', 'Formats & Limitations')}
-            </h2>
-            <div className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-              <p className="font-mono-tabular text-xs text-[var(--text-primary)]">
-                {t('الإخراج:', 'Output:')} {tool.supportedOutputFormats.join(' · ')}
-              </p>
-              {(t('ar', 'en') === 'ar' ? tool.limitationsAr : tool.limitationsEn).map((lim, idx) => (
-                <div key={idx} className="flex items-start gap-2.5">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
-                  <span>{lim}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+      {seoConfig ? (
+        <ToolSeoSection seoConfig={seoConfig} tool={tool} langPrefix={forcedLang} />
       ) : (
-        <section className="mt-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-          <h2 className="text-lg font-bold text-[var(--text-primary)]">
-            {t('تفاصيل المرحلة والقيود الحالية', 'Roadmap Stage & Limitations')}
-          </h2>
-          <div className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
-            {(t('ar', 'en') === 'ar' ? tool.limitationsAr : tool.limitationsEn).map((lim, idx) => (
-              <div key={idx} className="flex items-start gap-2.5">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
-                <span>{lim}</span>
+        <>
+          {/* Legacy Steps, Features, Limitations (for tools pending Batch 2 & 3) */}
+          {tool.status === 'available' ? (
+            <section className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+                <h2 className="text-lg font-bold text-[var(--text-primary)]">
+                  {t('طريقة الاستخدام خطوة بخطوة', 'Step-by-Step Guide')}
+                </h2>
+                <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {(t('ar', 'en') === 'ar' ? tool.stepsAr : tool.stepsEn).map((step, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="font-mono-tabular font-bold text-[var(--accent-text)]">
+                        {idx + 1}.
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-            ))}
-          </div>
-        </section>
-      )}
 
-      {/* 10 Opposite-Box FAQs */}
-      <FaqOppositeGrid faqs={tool.faqs} toolNameAr={tool.nameAr} toolNameEn={tool.nameEn} />
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+                <h2 className="text-lg font-bold text-[var(--text-primary)]">
+                  {t('المميزات الفعلية', 'Key Capabilities')}
+                </h2>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {(t('ar', 'en') === 'ar' ? tool.featuresAr : tool.featuresEn).map((feat, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-      {/* Related Tools */}
-      {relatedTools.length > 0 && (
-        <section className="mt-14">
-          <h2 className="text-2xl font-bold text-[var(--text-primary)]">
-            {t('أدوات ذات صلة', 'Related Tools')}
-          </h2>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {relatedTools.map((rel) => (
-              <ToolCard key={rel.id} tool={rel} />
-            ))}
-          </div>
-        </section>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+                <h2 className="text-lg font-bold text-[var(--text-primary)]">
+                  {t('الصيغ والقيود الحالية', 'Formats & Limitations')}
+                </h2>
+                <div className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="font-mono-tabular text-xs text-[var(--text-primary)]">
+                    {t('الإخراج:', 'Output:')} {tool.supportedOutputFormats.join(' · ')}
+                  </p>
+                  {(t('ar', 'en') === 'ar' ? tool.limitationsAr : tool.limitationsEn).map((lim, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5">
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+                      <span>{lim}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          ) : (
+            <section className="mt-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+              <h2 className="text-lg font-bold text-[var(--text-primary)]">
+                {t('تفاصيل المرحلة والقيود الحالية', 'Roadmap Stage & Limitations')}
+              </h2>
+              <div className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
+                {(t('ar', 'en') === 'ar' ? tool.limitationsAr : tool.limitationsEn).map((lim, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5">
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+                    <span>{lim}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 10 Opposite-Box FAQs */}
+          <FaqOppositeGrid faqs={tool.faqs} toolNameAr={tool.nameAr} toolNameEn={tool.nameEn} />
+
+          {/* Related Tools */}
+          {relatedTools.length > 0 && (
+            <section className="mt-14">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)]">
+                {t('أدوات ذات صلة', 'Related Tools')}
+              </h2>
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {relatedTools.map((rel) => (
+                  <ToolCard key={rel.id} tool={rel} />
+                ))}
+              </div>
+            </section>
+          )}
+        </>
       )}
     </div>
   );

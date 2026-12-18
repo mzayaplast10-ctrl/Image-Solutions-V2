@@ -1,10 +1,19 @@
+import type { SeoToolConfigEntry } from '../config/seo-tools-config.ts';
 import { SECTIONS, TOOLS } from '../registry/tools.ts';
 import type { Language, SectionDefinition, ToolDefinition } from '../types/tools.ts';
+
+export interface HreflangPaths {
+  ar: string;
+  en: string;
+  xDefault: string;
+}
 
 export interface PageSeoPayload {
   title: string;
   description: string;
+  keywords?: string[];
   canonicalPath: string;
+  hreflangPaths?: HreflangPaths;
   lang: Language;
   robots?: string;
   ogImagePath?: string;
@@ -123,25 +132,52 @@ export function buildToolStructuredData(
   tool: ToolDefinition,
   section: SectionDefinition,
   lang: Language,
-  origin: string
+  origin: string,
+  seoConfig?: SeoToolConfigEntry
 ): Record<string, unknown> {
   const baseUrl = normalizeOrigin(origin);
-  const toolUrl = buildAbsoluteUrl(baseUrl, `/tools/${tool.section}/${tool.slug}`);
+  const canonicalSlugPath = seoConfig ? `/${seoConfig.slug}` : `/tools/${tool.section}/${tool.slug}`;
+  const toolUrl = buildAbsoluteUrl(baseUrl, canonicalSlugPath);
   const sectionUrl = buildAbsoluteUrl(baseUrl, `/sections/${section.id}`);
   const homeLabel = lang === 'ar' ? 'الرئيسية' : 'Home';
   const sectionLabel = lang === 'ar' ? section.nameAr : section.nameEn;
-  const toolLabel = lang === 'ar' ? tool.nameAr : tool.nameEn;
-  const description = lang === 'ar' ? tool.longDescAr : tool.longDescEn;
+  const seoLocale = seoConfig ? (lang === 'ar' ? seoConfig.ar : seoConfig.en) : null;
+  const toolLabel = seoLocale ? seoLocale.h1 : lang === 'ar' ? tool.nameAr : tool.nameEn;
+  const description = seoLocale
+    ? seoLocale.description
+    : lang === 'ar'
+    ? tool.longDescAr
+    : tool.longDescEn;
+
+  const faqEntities = seoLocale
+    ? seoLocale.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      }))
+    : tool.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: lang === 'ar' ? faq.questionAr : faq.questionEn,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: lang === 'ar' ? faq.answerAr : faq.answerEn,
+        },
+      }));
 
   const graph: Array<Record<string, unknown>> = [
     {
-      '@type': 'WebApplication',
+      '@type': 'SoftwareApplication',
       '@id': `${toolUrl}#app`,
-      name: toolLabel,
+      name: seoLocale ? seoLocale.name : toolLabel,
+      headline: toolLabel,
       url: toolUrl,
       inLanguage: lang === 'ar' ? 'ar' : 'en',
-      applicationCategory: 'MultimediaApplication',
-      operatingSystem: 'All',
+      applicationCategory:
+        section.id === 'image' ? 'MultimediaApplication' : 'UtilitiesApplication',
+      operatingSystem: 'Web, All',
       browserRequirements:
         tool.engineLocation === 'browser'
           ? 'Requires HTML5 Canvas in a modern browser'
@@ -149,6 +185,7 @@ export function buildToolStructuredData(
           ? 'Requires modern web browser and server connectivity'
           : 'Scheduled roadmap utility',
       description,
+      ...(seoLocale ? { keywords: seoLocale.keywords.join(', ') } : {}),
       featureList: lang === 'ar' ? tool.featuresAr : tool.featuresEn,
       offers: {
         '@type': 'Offer',
@@ -174,7 +211,7 @@ export function buildToolStructuredData(
         {
           '@type': 'ListItem',
           position: 3,
-          name: toolLabel,
+          name: seoLocale ? seoLocale.name : toolLabel,
           item: toolUrl,
         },
       ],
@@ -182,18 +219,11 @@ export function buildToolStructuredData(
   ];
 
   // Emit FAQPage schema strictly matching the visible FAQ items rendered on the page.
-  if (tool.faqs.length > 0) {
+  if (faqEntities.length > 0) {
     graph.push({
       '@type': 'FAQPage',
       '@id': `${toolUrl}#faq`,
-      mainEntity: tool.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: lang === 'ar' ? faq.questionAr : faq.questionEn,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: lang === 'ar' ? faq.answerAr : faq.answerEn,
-        },
-      })),
+      mainEntity: faqEntities,
     });
   }
 
@@ -284,6 +314,25 @@ function upsertLinkTag(rel: string, href: string) {
   el.setAttribute('href', href);
 }
 
+function upsertHreflangTag(hreflang: string, href: string) {
+  if (typeof document === 'undefined') return;
+  let el = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`) as HTMLLinkElement | null;
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'alternate');
+    el.setAttribute('hreflang', hreflang);
+    el.setAttribute('data-managed-hreflang', 'true');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+function removeManagedHreflangTags() {
+  if (typeof document === 'undefined') return;
+  const nodes = document.querySelectorAll('link[rel="alternate"][data-managed-hreflang="true"]');
+  nodes.forEach((node) => node.remove());
+}
+
 export function applyPageSeo(payload: PageSeoPayload): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
@@ -295,6 +344,13 @@ export function applyPageSeo(payload: PageSeoPayload): void {
   document.title = payload.title;
   upsertMetaTag('name', 'description', payload.description);
   upsertMetaTag('name', 'robots', payload.robots ?? 'index, follow');
+
+  if (payload.keywords && payload.keywords.length > 0) {
+    upsertMetaTag('name', 'keywords', payload.keywords.join(', '));
+  } else {
+    const existingKw = document.querySelector('meta[name="keywords"]');
+    if (existingKw) existingKw.remove();
+  }
 
   // OpenGraph
   upsertMetaTag('property', 'og:type', 'website');
@@ -313,6 +369,21 @@ export function applyPageSeo(payload: PageSeoPayload): void {
 
   // Canonical
   upsertLinkTag('canonical', canonicalUrl);
+
+  // Hreflang alternate tags (ar, en, x-default)
+  const cleanBase = payload.canonicalPath.replace(/^\/(ar|en)(?=\/|$)/, '') || '/';
+  const hreflangPaths = payload.hreflangPaths ?? {
+    ar: cleanBase === '/' ? '/ar' : `/ar${cleanBase}`,
+    en: cleanBase === '/' ? '/en' : `/en${cleanBase}`,
+    xDefault: cleanBase,
+  };
+  if (payload.robots?.includes('noindex')) {
+    removeManagedHreflangTags();
+  } else {
+    upsertHreflangTag('ar', buildAbsoluteUrl(origin, hreflangPaths.ar));
+    upsertHreflangTag('en', buildAbsoluteUrl(origin, hreflangPaths.en));
+    upsertHreflangTag('x-default', buildAbsoluteUrl(origin, hreflangPaths.xDefault));
+  }
 
   // Schema.org JSON-LD
   const scriptId = 'image-solutions-structured-data';

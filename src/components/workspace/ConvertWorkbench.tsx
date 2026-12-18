@@ -66,7 +66,15 @@ interface QueueEntry {
   source: DecodedImageSource;
 }
 
-export function ConvertWorkbench() {
+interface ConvertWorkbenchProps {
+  initialTargetFormat?: ConvertTargetFormat;
+  sourceFormatHint?: string;
+}
+
+export function ConvertWorkbench({
+  initialTargetFormat,
+  sourceFormatHint,
+}: ConvertWorkbenchProps = {}) {
   const { t } = useApp();
   const dropRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -86,12 +94,18 @@ export function ConvertWorkbench() {
   const [dropHintActive, setDropHintActive] = useState(false);
 
   // Conversion parameters
-  const [targetFormat, setTargetFormat] = useState<ConvertTargetFormat>('webp');
+  const [targetFormat, setTargetFormat] = useState<ConvertTargetFormat>(initialTargetFormat ?? 'webp');
   const [quality, setQuality] = useState<number>(0.88);
   const [bgFallback, setBgFallback] = useState<string>('#FFFFFF');
   const [bmpIncludeAlpha, setBmpIncludeAlpha] = useState<boolean>(false);
   const [customWidth, setCustomWidth] = useState<string>('');
   const [customHeight, setCustomHeight] = useState<string>('');
+
+  useEffect(() => {
+    if (initialTargetFormat) {
+      setTargetFormat(initialTargetFormat);
+    }
+  }, [initialTargetFormat, sourceFormatHint]);
   const [lockRatio, setLockRatio] = useState<boolean>(true);
   const [svgScale, setSvgScale] = useState<number>(1);
   const [icoSizes, setIcoSizes] = useState<number[]>([16, 32, 48, 64, 128]);

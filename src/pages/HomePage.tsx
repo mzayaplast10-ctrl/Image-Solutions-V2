@@ -6,6 +6,7 @@ import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
 import { applyPageSeo, buildHomeStructuredData } from '../lib/seo.ts';
 import { SECTIONS, TOOLS } from '../registry/tools.ts';
+import type { Language } from '../types/tools.ts';
 
 const SECTION_ICONS = {
   image: Image,
@@ -14,13 +15,24 @@ const SECTION_ICONS = {
   text: Type,
 };
 
-export function HomePage() {
-  const { lang, t } = useApp();
+interface HomePageProps {
+  forcedLang?: Language;
+}
+
+export function HomePage({ forcedLang }: HomePageProps = {}) {
+  const { lang, setLang, t } = useApp();
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   useEffect(() => {
+    if (forcedLang && forcedLang !== lang) {
+      setLang(forcedLang);
+    }
+  }, [forcedLang, lang, setLang]);
+
+  useEffect(() => {
     if (typeof window === 'undefined') return;
+    const effectiveLang = forcedLang ?? lang;
     applyPageSeo({
       title: t(
         'Image Solutions – حلول الصور | منصة حلول الصور والمستندات والملفات والنصوص',
@@ -30,12 +42,13 @@ export function HomePage() {
         'منصة Image Solutions – حلول الصور: تحرير الصور، القص، الضغط، التحويل الشامل، المعالجة الجماعية، استوديو التصميم وتوليد الصور بالذكاء الاصطناعي.',
         'All-in-one client-side Image, PDF, file, and text platform: resize, crop, compress, batch process, design templates, and generate 4K AI images.'
       ),
-      canonicalPath: '/',
-      lang,
+      canonicalPath: forcedLang ? `/${forcedLang}` : '/',
+      hreflangPaths: { ar: '/ar', en: '/en', xDefault: '/' },
+      lang: effectiveLang,
       robots: 'index, follow',
-      structuredData: buildHomeStructuredData(lang, window.location.origin),
+      structuredData: buildHomeStructuredData(effectiveLang, window.location.origin),
     });
-  }, [lang, t]);
+  }, [forcedLang, lang, t]);
 
   const imageTools = useMemo(() => TOOLS.filter((tool) => tool.section === 'image' && tool.status === 'available'), []);
 
@@ -87,14 +100,14 @@ export function HomePage() {
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
-                  to="/tools/image/resize-image"
+                  to={forcedLang ? `/${forcedLang}/resize-image` : '/resize-image'}
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-lg brand-gradient px-6 py-2.5 text-sm font-bold text-white hover:opacity-90"
                 >
                   <span>{t('افتح محرر الصور الآن', 'Launch Image Workbench')}</span>
                   <ArrowIcon className="h-4 w-4" />
                 </Link>
                 <Link
-                  to="/tools/image/ai-image-generator"
+                  to={forcedLang ? `/${forcedLang}/ai-image-generator` : '/ai-image-generator'}
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
                 >
                   <span>{t('توليد صور 1K / 2K / 4K', 'Generate 1K / 2K / 4K AI Images')}</span>

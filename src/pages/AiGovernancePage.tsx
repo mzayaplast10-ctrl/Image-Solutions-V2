@@ -14,26 +14,39 @@ import {
 import { useApp } from '../context/AppContext.tsx';
 import { applyPageSeo } from '../lib/seo.ts';
 import { AI_DECISION_GROUPS, ALL_PROPOSED_AI_TOOLS } from '../registry/aiDecisions.ts';
+import type { Language } from '../types/tools.ts';
 
-export function AiGovernancePage() {
-  const { lang, t } = useApp();
+interface AiGovernancePageProps {
+  forcedLang?: Language;
+}
+
+export function AiGovernancePage({ forcedLang }: AiGovernancePageProps = {}) {
+  const { lang, setLang, t } = useApp();
+
+  useEffect(() => {
+    if (forcedLang && forcedLang !== lang) {
+      setLang(forcedLang);
+    }
+  }, [forcedLang, lang, setLang]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const effectiveLang = forcedLang ?? lang;
     applyPageSeo({
       title: t(
-        'المرحلة I-9: قرارات الذكاء الاصطناعي للصور والتراخيص والتكلفة | Image Solutions – حلول الصور',
-        'Stage I-9: AI Image Technical & Commercial Decisions | Image Solutions'
+        'قرارات الذكاء الاصطناعي للصور والتراخيص والتكلفة | Image Solutions – حلول الصور',
+        'AI Image Technical & Commercial Decisions | Image Solutions'
       ),
       description: t(
         'توثيق تقني وتجاري كامل لأدوات الذكاء الاصطناعي الـ12: التراخيص التجارية، المعالجة المحلية مقابل السحابية، التكلفة لكل صورة، الخصوصية، والبدائل الآمنة.',
         'Complete technical and commercial decision matrix for all 12 proposed AI image tools: licensing, local vs paid cloud, per-image cost, retention, and fallbacks.'
       ),
-      canonicalPath: '/ai-governance',
-      lang,
+      canonicalPath: forcedLang ? `/${forcedLang}/ai-governance` : '/ai-governance',
+      hreflangPaths: { ar: '/ar/ai-governance', en: '/en/ai-governance', xDefault: '/ai-governance' },
+      lang: effectiveLang,
       robots: 'index, follow',
     });
-  }, [lang, t]);
+  }, [forcedLang, lang, t]);
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 md:px-8">
@@ -48,7 +61,7 @@ export function AiGovernancePage() {
         </Link>
         <span>/</span>
         <span className="font-semibold text-[var(--text-primary)]">
-          {t('حوكمة الذكاء الاصطناعي (المرحلة I-9)', 'AI Technical & Commercial Matrix (Stage I-9)')}
+          {t('حوكمة الذكاء الاصطناعي', 'AI Technical & Commercial Matrix')}
         </span>
       </nav>
 
@@ -58,8 +71,8 @@ export function AiGovernancePage() {
           <div className="max-w-3xl">
             <span className="text-xs font-bold text-[var(--accent-text)]">
               {t(
-                'المرحلة I-9 · تقييم النماذج، التراخيص التجارية، والتكلفة التشغيلية',
-                'Stage I-9 · Model Licensing, Cost & Architecture Governance'
+                'تقييم النماذج، التراخيص التجارية، والتكلفة التشغيلية',
+                'Model Licensing, Cost & Architecture Governance'
               )}
             </span>
             <h1 className="mt-2 text-3xl md:text-4xl font-bold text-[var(--text-primary)]">

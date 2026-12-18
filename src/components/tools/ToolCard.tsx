@@ -45,6 +45,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
+import { getToolSeoHref } from '../../config/seo-tools-config.ts';
 import type { ToolDefinition } from '../../types/tools.ts';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -99,7 +100,7 @@ export function ToolCard({ tool }: { tool: ToolDefinition }) {
 
   return (
     <Link
-      to={`/tools/${tool.section}/${tool.slug}`}
+      to={getToolSeoHref(tool)}
       className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--btn-primary)] hover:bg-[var(--bg-elevated)]"
     >
       <div>

@@ -2,8 +2,9 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, X, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
+import { getToolSeoHref } from '../../config/seo-tools-config.ts';
 import { searchTools, suggestNearbyTools } from '../../lib/search.ts';
-import type { SectionId } from '../../types/tools.ts';
+import type { SectionId, ToolDefinition } from '../../types/tools.ts';
 
 interface SearchBoxProps {
   initialQuery?: string;
@@ -71,9 +72,9 @@ export function SearchBox({
     onQueryChange?.('');
   };
 
-  const navigateToTool = (section: string, slug: string) => {
+  const navigateToTool = (tool: Pick<ToolDefinition, 'id' | 'section' | 'slug'>) => {
     setIsOpen(false);
-    navigate(`/tools/${section}/${slug}`);
+    navigate(getToolSeoHref(tool));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -100,7 +101,7 @@ export function SearchBox({
       e.preventDefault();
       if (activeIndex >= 0 && results[activeIndex]) {
         const chosen = results[activeIndex].tool;
-        navigateToTool(chosen.section, chosen.slug);
+        navigateToTool(chosen);
       } else {
         setIsOpen(false);
         navigate(`/search?q=${encodeURIComponent(query.trim())}`);
@@ -179,7 +180,7 @@ export function SearchBox({
                   >
                     <button
                       type="button"
-                      onClick={() => navigateToTool(tool.section, tool.slug)}
+                      onClick={() => navigateToTool(tool)}
                       className={`flex w-full items-center justify-between gap-4 px-4 py-3 text-start transition-colors ${
                         isSelected ? 'bg-[var(--bg-elevated)]' : 'hover:bg-[var(--bg-elevated)]'
                       }`}
@@ -225,7 +226,7 @@ export function SearchBox({
                   <button
                     key={tool.id}
                     type="button"
-                    onClick={() => navigateToTool(tool.section, tool.slug)}
+                    onClick={() => navigateToTool(tool)}
                     className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
                   >
                     {t(tool.nameAr, tool.nameEn)}

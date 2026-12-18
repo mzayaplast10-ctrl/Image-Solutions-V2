@@ -5,12 +5,22 @@ import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
 import { applyPageSeo, buildSectionStructuredData } from '../lib/seo.ts';
 import { SECTIONS, getToolsBySection } from '../registry/tools.ts';
-import type { SectionId } from '../types/tools.ts';
+import type { Language, SectionId } from '../types/tools.ts';
 
-export function SectionPage() {
+interface SectionPageProps {
+  forcedLang?: Language;
+}
+
+export function SectionPage({ forcedLang }: SectionPageProps = {}) {
   const { sectionId } = useParams<{ sectionId: string }>();
-  const { lang, t } = useApp();
+  const { lang, setLang, t } = useApp();
   const [categoryFilter, setCategoryFilter] = useState('all');
+
+  useEffect(() => {
+    if (forcedLang && forcedLang !== lang) {
+      setLang(forcedLang);
+    }
+  }, [forcedLang, lang, setLang]);
 
   const section = SECTIONS.find((s) => s.id === sectionId);
   const tools = useMemo(() => (section ? getToolsBySection(section.id) : []), [section]);
@@ -18,25 +28,31 @@ export function SectionPage() {
   useEffect(() => {
     setCategoryFilter('all');
     if (typeof window === 'undefined') return;
+    const effectiveLang = forcedLang ?? lang;
     if (section) {
       applyPageSeo({
         title: `${t(section.nameAr, section.nameEn)} | ${t('Image Solutions – حلول الصور', 'Image Solutions')}`,
         description: t(section.descriptionAr, section.descriptionEn),
-        canonicalPath: `/sections/${section.id}`,
-        lang,
+        canonicalPath: forcedLang ? `/${forcedLang}/sections/${section.id}` : `/sections/${section.id}`,
+        hreflangPaths: {
+          ar: `/ar/sections/${section.id}`,
+          en: `/en/sections/${section.id}`,
+          xDefault: `/sections/${section.id}`,
+        },
+        lang: effectiveLang,
         robots: 'index, follow',
-        structuredData: buildSectionStructuredData(section, tools, lang, window.location.origin),
+        structuredData: buildSectionStructuredData(section, tools, effectiveLang, window.location.origin),
       });
     } else {
       applyPageSeo({
         title: t('القسم غير موجود | Image Solutions – حلول الصور', 'Section Not Found | Image Solutions'),
         description: t('تعذّر العثور على القسم المطلوب.', 'Requested section not found.'),
         canonicalPath: '/',
-        lang,
+        lang: effectiveLang,
         robots: 'noindex, follow',
       });
     }
-  }, [section, tools, lang, t]);
+  }, [section, tools, forcedLang, lang, t]);
 
   if (!section) {
     return (
@@ -158,7 +174,7 @@ export function SectionPage() {
                   to="/ai-governance"
                   className="inline-flex min-h-[38px] items-center rounded-lg border border-[var(--btn-primary)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs font-bold text-[var(--accent-text)] hover:bg-[var(--bg-elevated)]"
                 >
-                  {t('مصفوفة قرارات الذكاء والتراخيص (المرحلة I-9)', 'Stage I-9 AI Decisions & Cost Matrix')}
+                  {t('مصفوفة قرارات الذكاء الاصطناعي والتراخيص', 'AI Decisions & Licensing Matrix')}
                 </Link>
               )}
             </div>
