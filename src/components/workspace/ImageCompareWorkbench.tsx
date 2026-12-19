@@ -495,7 +495,7 @@ export function ImageCompareWorkbench() {
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  aria-label="Zoom out"
+                  aria-label={t('تصغير العرض', 'Zoom out')}
                   onClick={() => {
                     const next = Math.max(1, Math.round((zoom - 0.5) * 10) / 10);
                     setZoom(next);
@@ -526,7 +526,7 @@ export function ImageCompareWorkbench() {
                 />
                 <button
                   type="button"
-                  aria-label="Zoom in"
+                  aria-label={t('تكبير العرض', 'Zoom in')}
                   onClick={() => setZoom((z) => Math.min(4, Math.round((z + 0.5) * 10) / 10))}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
                 >

@@ -54,6 +54,7 @@ function triggerTextDownload(text: string, mimeType: string, filename: string) {
 export function ColorExtractorWorkbench() {
   const { t } = useApp();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const loupeCanvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const currentObjectUrlRef = useRef<string | null>(null);
 
@@ -63,6 +64,14 @@ export function ColorExtractorWorkbench() {
   const [swatches, setSwatches] = useState<ExtractedColorSwatch[]>([]);
   const [pickedSwatches, setPickedSwatches] = useState<ExtractedColorSwatch[]>([]);
   const [hoverColor, setHoverColor] = useState<ExtractedColorSwatch | null>(null);
+  const [loupeState, setLoupeState] = useState<{
+    visible: boolean;
+    x: number;
+    y: number;
+    clientLeft: number;
+    clientTop: number;
+    color: ExtractedColorSwatch | null;
+  }>({ visible: false, x: 0, y: 0, clientLeft: 0, clientTop: 0, color: null });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -119,9 +128,10 @@ export function ColorExtractorWorkbench() {
         const loaded = await loadImageFromFile(file);
         currentObjectUrlRef.current = loaded.objectUrl;
         imageRef.current = loaded.image;
-        setImageName(file.name);
+        setImageName(file.name || 'pasted-image.png');
         setPickedSwatches([]);
         setHoverColor(null);
+        setLoupeState((prev) => ({ ...prev, visible: false }));
         analyzeImageElement(loaded.image, paletteCount);
       } catch (err) {
         setErrorMsg(
@@ -133,6 +143,28 @@ export function ColorExtractorWorkbench() {
     },
     [analyzeImageElement, paletteCount, t]
   );
+
+  // Support direct Ctrl+V / Cmd+V image paste from clipboard
+  useEffect(() => {
+    const handlePaste = (e: ClipboardEvent) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of Array.from(items)) {
+        if (item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            e.preventDefault();
+            const ext = blob.type.split('/')[1]?.replace('jpeg', 'jpg') || 'png';
+            const pastedFile = new File([blob], `clipboard-palette.${ext}`, { type: blob.type });
+            void handleFilesSelected([pastedFile]);
+            return;
+          }
+        }
+      }
+    };
+    window.addEventListener('paste', handlePaste);
+    return () => window.removeEventListener('paste', handlePaste);
+  }, [handleFilesSelected]);
 
   const loadSampleImage = useCallback(
     async (sample: (typeof SAMPLE_COLOR_IMAGES)[number]) => {
@@ -147,6 +179,7 @@ export function ColorExtractorWorkbench() {
         setImageName(sample.name);
         setPickedSwatches([]);
         setHoverColor(null);
+        setLoupeState((prev) => ({ ...prev, visible: false }));
         analyzeImageElement(img, paletteCount);
       } catch {
         setErrorMsg(t('تعذر تحميل صورة العينة.', 'Failed to load sample image.'));
@@ -155,23 +188,91 @@ export function ColorExtractorWorkbench() {
     [analyzeImageElement, paletteCount, t]
   );
 
-  const readPixelAtPointer = useCallback((e: React.MouseEvent<HTMLCanvasElement>): ExtractedColorSwatch | null => {
-    const canvas = canvasRef.current;
-    if (!canvas) return null;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return null;
-    const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(((e.clientX - rect.left) / rect.width) * canvas.width)));
-    const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(((e.clientY - rect.top) / rect.height) * canvas.height)));
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) return null;
-    const px = ctx.getImageData(x, y, 1, 1).data;
-    if (px[3] < 8) return null;
-    return buildColorSwatch(px[0], px[1], px[2], 0);
-  }, []);
+  const inspectClientPoint = useCallback(
+    (clientX: number, clientY: number): { color: ExtractedColorSwatch | null; x: number; y: number; left: number; top: number } | null => {
+      const canvas = canvasRef.current;
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const relX = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      const relY = Math.max(0, Math.min(rect.height, clientY - rect.top));
+      const x = Math.max(0, Math.min(canvas.width - 1, Math.floor((relX / rect.width) * canvas.width)));
+      const y = Math.max(0, Math.min(canvas.height - 1, Math.floor((relY / rect.height) * canvas.height)));
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return null;
+      const px = ctx.getImageData(x, y, 1, 1).data;
+      const color = px[3] < 8 ? null : buildColorSwatch(px[0], px[1], px[2], 0);
+      return { color, x, y, left: relX, top: relY };
+    },
+    []
+  );
 
-  const handleCanvasClick = useCallback(
-    (e: React.MouseEvent<HTMLCanvasElement>) => {
-      const swatch = readPixelAtPointer(e);
+  // Render crisp 11x11 zoomed pixel grid inside the Magnifier Loupe
+  useEffect(() => {
+    if (!loupeState.visible) return;
+    const srcCanvas = canvasRef.current;
+    const loupeCanvas = loupeCanvasRef.current;
+    if (!srcCanvas || !loupeCanvas) return;
+    const lCtx = loupeCanvas.getContext('2d');
+    if (!lCtx) return;
+
+    const sampleSize = 11; // odd number so exact pixel sits in center
+    const half = Math.floor(sampleSize / 2);
+    const cell = loupeCanvas.width / sampleSize;
+
+    lCtx.imageSmoothingEnabled = false;
+    lCtx.clearRect(0, 0, loupeCanvas.width, loupeCanvas.height);
+
+    // Checkerboard background for transparent pixels
+    for (let gy = 0; gy < sampleSize; gy++) {
+      for (let gx = 0; gx < sampleSize; gx++) {
+        lCtx.fillStyle = (gx + gy) % 2 === 0 ? '#1f2937' : '#374151';
+        lCtx.fillRect(gx * cell, gy * cell, cell, cell);
+      }
+    }
+
+    const sx = loupeState.x - half;
+    const sy = loupeState.y - half;
+    lCtx.drawImage(
+      srcCanvas,
+      sx,
+      sy,
+      sampleSize,
+      sampleSize,
+      0,
+      0,
+      loupeCanvas.width,
+      loupeCanvas.height
+    );
+
+    // Subtle pixel grid
+    lCtx.strokeStyle = 'rgba(255,255,255,0.16)';
+    lCtx.lineWidth = 0.75;
+    for (let i = 1; i < sampleSize; i++) {
+      const pos = Math.round(i * cell) + 0.5;
+      lCtx.beginPath();
+      lCtx.moveTo(pos, 0);
+      lCtx.lineTo(pos, loupeCanvas.height);
+      lCtx.stroke();
+      lCtx.beginPath();
+      lCtx.moveTo(0, pos);
+      lCtx.lineTo(loupeCanvas.width, pos);
+      lCtx.stroke();
+    }
+
+    // Center crosshair box
+    const cx = half * cell;
+    const cy = half * cell;
+    lCtx.strokeStyle = '#000000';
+    lCtx.lineWidth = 2.5;
+    lCtx.strokeRect(cx + 0.5, cy + 0.5, cell - 1, cell - 1);
+    lCtx.strokeStyle = '#FFFFFF';
+    lCtx.lineWidth = 1.25;
+    lCtx.strokeRect(cx + 0.5, cy + 0.5, cell - 1, cell - 1);
+  }, [loupeState]);
+
+  const commitPickedSwatch = useCallback(
+    (swatch: ExtractedColorSwatch | null) => {
       if (!swatch) return;
       setPickedSwatches((prev) => {
         if (prev.some((s) => s.hex === swatch.hex)) return prev;
@@ -179,7 +280,54 @@ export function ColorExtractorWorkbench() {
       });
       copyText(swatch.hex, `pick-${swatch.hex}`);
     },
-    [copyText, readPixelAtPointer]
+    [copyText]
+  );
+
+  const handlePointerInspect = useCallback(
+    (clientX: number, clientY: number) => {
+      const hit = inspectClientPoint(clientX, clientY);
+      if (!hit) return;
+      setHoverColor(hit.color);
+      setLoupeState({
+        visible: true,
+        x: hit.x,
+        y: hit.y,
+        clientLeft: hit.left,
+        clientTop: hit.top,
+        color: hit.color,
+      });
+    },
+    [inspectClientPoint]
+  );
+
+  const handleCanvasClick = useCallback(
+    (e: React.MouseEvent<HTMLCanvasElement>) => {
+      const hit = inspectClientPoint(e.clientX, e.clientY);
+      commitPickedSwatch(hit?.color ?? null);
+    },
+    [commitPickedSwatch, inspectClientPoint]
+  );
+
+  const handleTouchInspect = useCallback(
+    (e: React.TouchEvent<HTMLCanvasElement>, shouldPick = false) => {
+      const touch = e.touches[0] ?? e.changedTouches[0];
+      if (!touch) return;
+      const hit = inspectClientPoint(touch.clientX, touch.clientY);
+      if (!hit) return;
+      setHoverColor(hit.color);
+      setLoupeState({
+        visible: true,
+        x: hit.x,
+        y: hit.y,
+        clientLeft: hit.left,
+        clientTop: hit.top,
+        color: hit.color,
+      });
+      if (shouldPick) {
+        commitPickedSwatch(hit.color);
+      }
+    },
+    [commitPickedSwatch, inspectClientPoint]
   );
 
   const exportPngPaletteCard = useCallback(() => {
@@ -254,8 +402,8 @@ export function ColorExtractorWorkbench() {
         </h2>
         <p className="mx-auto mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
           {t(
-            'حلّل أي صورة أو شعار لاستخراج أبرز الألوان السائدة ونسبها وفحص التباين مع قطارة ألوان تفاعلية بدقة البكسل وتصدير CSS/Tailwind/SVG.',
-            'Analyze any photo or logo locally using Median-Cut quantization, live pixel-accurate eyedropper picking, WCAG contrast scoring, and instant CSS/Tailwind/SVG export.'
+            'حلّل أي صورة أو شعار (أو الصقها مباشرة عبر Ctrl+V) لاستخراج أبرز الألوان السائدة ونسبها وفحص التباين مع قطارة ألوان وعدسة مكبرة تفاعلية وتصدير CSS/Tailwind/SVG/PNG.',
+            'Analyze any photo or logo (or paste directly with Ctrl+V) locally using Median-Cut quantization, a live magnifying-loupe eyedropper, WCAG contrast scoring, and instant CSS/Tailwind/SVG/PNG export.'
           )}
         </p>
 
@@ -309,14 +457,49 @@ export function ColorExtractorWorkbench() {
               )}
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)]">
+            <div className="relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)]">
               <canvas
                 ref={canvasRef}
-                onMouseMove={(e) => setHoverColor(readPixelAtPointer(e))}
-                onMouseLeave={() => setHoverColor(null)}
+                onMouseMove={(e) => handlePointerInspect(e.clientX, e.clientY)}
+                onMouseLeave={() => {
+                  setHoverColor(null);
+                  setLoupeState((prev) => ({ ...prev, visible: false }));
+                }}
+                onTouchStart={(e) => handleTouchInspect(e, false)}
+                onTouchMove={(e) => handleTouchInspect(e, false)}
+                onTouchEnd={(e) => {
+                  handleTouchInspect(e, true);
+                  setLoupeState((prev) => ({ ...prev, visible: false }));
+                }}
                 onClick={handleCanvasClick}
-                className="w-full cursor-crosshair object-contain max-h-[380px]"
+                className="w-full cursor-crosshair touch-none object-contain max-h-[380px]"
               />
+
+              {loupeState.visible && (
+                <div
+                  className="pointer-events-none absolute z-20 flex flex-col items-center rounded-xl border-2 border-white/90 bg-slate-950/90 p-1.5 shadow-2xl"
+                  style={{
+                    left: `${Math.max(8, loupeState.clientLeft - 54)}px`,
+                    top: `${loupeState.clientTop > 136 ? loupeState.clientTop - 134 : loupeState.clientTop + 18}px`,
+                  }}
+                >
+                  <canvas
+                    ref={loupeCanvasRef}
+                    width={99}
+                    height={99}
+                    className="h-[99px] w-[99px] rounded-lg border border-white/25"
+                  />
+                  {loupeState.color && (
+                    <div className="mt-1 flex items-center gap-1.5 px-1 font-mono-tabular text-[10px] font-bold text-white">
+                      <span
+                        className="inline-block h-2.5 w-2.5 rounded-sm border border-white/40"
+                        style={{ backgroundColor: loupeState.color.hex }}
+                      />
+                      <span>{loupeState.color.hex}</span>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {imageDims && (

@@ -1,33 +1,132 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, Clock, FileCheck2, HardDrive, Info, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
-import { AiImageGenerator } from '../components/workspace/AiImageGenerator.tsx';
-import { Base64ImageWorkbench } from '../components/workspace/Base64ImageWorkbench.tsx';
-import { BatchWorkbench } from '../components/workspace/BatchWorkbench.tsx';
-import { CollageWorkbench } from '../components/workspace/CollageWorkbench.tsx';
-import { ColorExtractorWorkbench } from '../components/workspace/ColorExtractorWorkbench.tsx';
-import { ConvertWorkbench } from '../components/workspace/ConvertWorkbench.tsx';
-import { ExifRemoverWorkbench } from '../components/workspace/ExifRemoverWorkbench.tsx';
-import { FaviconGeneratorWorkbench } from '../components/workspace/FaviconGeneratorWorkbench.tsx';
-import { GridSplitterWorkbench } from '../components/workspace/GridSplitterWorkbench.tsx';
-import { ImageCompareWorkbench } from '../components/workspace/ImageCompareWorkbench.tsx';
-import { ImageWorkbench, type WorkbenchTab } from '../components/workspace/ImageWorkbench.tsx';
-import { QrCodeLogoWorkbench } from '../components/workspace/QrCodeLogoWorkbench.tsx';
-import { ShadowMockupWorkbench } from '../components/workspace/ShadowMockupWorkbench.tsx';
-import { SketchAndPixelWorkbench } from '../components/workspace/SketchAndPixelWorkbench.tsx';
-import { SolidBgRemoverWorkbench } from '../components/workspace/SolidBgRemoverWorkbench.tsx';
-import { PdfPagesWorkbench } from '../components/workspace/PdfPagesWorkbench.tsx';
-import { PdfImagesWorkbench } from '../components/workspace/PdfImagesWorkbench.tsx';
-import { PdfOptimizeWorkbench } from '../components/workspace/PdfOptimizeWorkbench.tsx';
-import { PdfEditorWorkbench } from '../components/workspace/PdfEditorWorkbench.tsx';
-import { PdfExtractWorkbench } from '../components/workspace/PdfExtractWorkbench.tsx';
-import { PdfSecurityWorkbench } from '../components/workspace/PdfSecurityWorkbench.tsx';
-import { PdfOfficeWorkbench } from '../components/workspace/PdfOfficeWorkbench.tsx';
-import { FileSimpleWorkbench } from '../components/workspace/FileSimpleWorkbench.tsx';
-import { FileOfficeWorkbench } from '../components/workspace/FileOfficeWorkbench.tsx';
-import { FileStage3Workbench } from '../components/workspace/FileStage3Workbench.tsx';
-import { FileStage4Workbench } from '../components/workspace/FileStage4Workbench.tsx';
+import type { WorkbenchTab } from '../components/workspace/ImageWorkbench.tsx';
+
+const AiImageGenerator = lazy(() =>
+  import('../components/workspace/AiImageGenerator.tsx').then((m) => ({ default: m.AiImageGenerator }))
+);
+const Base64ImageWorkbench = lazy(() =>
+  import('../components/workspace/Base64ImageWorkbench.tsx').then((m) => ({ default: m.Base64ImageWorkbench }))
+);
+const BatchWorkbench = lazy(() =>
+  import('../components/workspace/BatchWorkbench.tsx').then((m) => ({ default: m.BatchWorkbench }))
+);
+const CollageWorkbench = lazy(() =>
+  import('../components/workspace/CollageWorkbench.tsx').then((m) => ({ default: m.CollageWorkbench }))
+);
+const ColorExtractorWorkbench = lazy(() =>
+  import('../components/workspace/ColorExtractorWorkbench.tsx').then((m) => ({ default: m.ColorExtractorWorkbench }))
+);
+const ConvertWorkbench = lazy(() =>
+  import('../components/workspace/ConvertWorkbench.tsx').then((m) => ({ default: m.ConvertWorkbench }))
+);
+const ExifRemoverWorkbench = lazy(() =>
+  import('../components/workspace/ExifRemoverWorkbench.tsx').then((m) => ({ default: m.ExifRemoverWorkbench }))
+);
+const FaviconGeneratorWorkbench = lazy(() =>
+  import('../components/workspace/FaviconGeneratorWorkbench.tsx').then((m) => ({ default: m.FaviconGeneratorWorkbench }))
+);
+const GridSplitterWorkbench = lazy(() =>
+  import('../components/workspace/GridSplitterWorkbench.tsx').then((m) => ({ default: m.GridSplitterWorkbench }))
+);
+const ImageCompareWorkbench = lazy(() =>
+  import('../components/workspace/ImageCompareWorkbench.tsx').then((m) => ({ default: m.ImageCompareWorkbench }))
+);
+const ImageToLinkWorkbench = lazy(() =>
+  import('../components/workspace/ImageToLinkWorkbench.tsx').then((m) => ({ default: m.ImageToLinkWorkbench }))
+);
+const ImageWorkbench = lazy(() =>
+  import('../components/workspace/ImageWorkbench.tsx').then((m) => ({ default: m.ImageWorkbench }))
+);
+const QrCodeLogoWorkbench = lazy(() =>
+  import('../components/workspace/QrCodeLogoWorkbench.tsx').then((m) => ({ default: m.QrCodeLogoWorkbench }))
+);
+const ShadowMockupWorkbench = lazy(() =>
+  import('../components/workspace/ShadowMockupWorkbench.tsx').then((m) => ({ default: m.ShadowMockupWorkbench }))
+);
+const SiteImageAuditWorkbench = lazy(() =>
+  import('../components/workspace/SiteImageAuditWorkbench.tsx').then((m) => ({ default: m.SiteImageAuditWorkbench }))
+);
+const SketchAndPixelWorkbench = lazy(() =>
+  import('../components/workspace/SketchAndPixelWorkbench.tsx').then((m) => ({ default: m.SketchAndPixelWorkbench }))
+);
+const SolidBgRemoverWorkbench = lazy(() =>
+  import('../components/workspace/SolidBgRemoverWorkbench.tsx').then((m) => ({ default: m.SolidBgRemoverWorkbench }))
+);
+const PdfPagesWorkbench = lazy(() =>
+  import('../components/workspace/PdfPagesWorkbench.tsx').then((m) => ({ default: m.PdfPagesWorkbench }))
+);
+const PdfImagesWorkbench = lazy(() =>
+  import('../components/workspace/PdfImagesWorkbench.tsx').then((m) => ({ default: m.PdfImagesWorkbench }))
+);
+const PdfOptimizeWorkbench = lazy(() =>
+  import('../components/workspace/PdfOptimizeWorkbench.tsx').then((m) => ({ default: m.PdfOptimizeWorkbench }))
+);
+const PdfEditorWorkbench = lazy(() =>
+  import('../components/workspace/PdfEditorWorkbench.tsx').then((m) => ({ default: m.PdfEditorWorkbench }))
+);
+const PdfExtractWorkbench = lazy(() =>
+  import('../components/workspace/PdfExtractWorkbench.tsx').then((m) => ({ default: m.PdfExtractWorkbench }))
+);
+const PdfSecurityWorkbench = lazy(() =>
+  import('../components/workspace/PdfSecurityWorkbench.tsx').then((m) => ({ default: m.PdfSecurityWorkbench }))
+);
+const PdfOfficeWorkbench = lazy(() =>
+  import('../components/workspace/PdfOfficeWorkbench.tsx').then((m) => ({ default: m.PdfOfficeWorkbench }))
+);
+const FileSimpleWorkbench = lazy(() =>
+  import('../components/workspace/FileSimpleWorkbench.tsx').then((m) => ({ default: m.FileSimpleWorkbench }))
+);
+const FileOfficeWorkbench = lazy(() =>
+  import('../components/workspace/FileOfficeWorkbench.tsx').then((m) => ({ default: m.FileOfficeWorkbench }))
+);
+const FileStage3Workbench = lazy(() =>
+  import('../components/workspace/FileStage3Workbench.tsx').then((m) => ({ default: m.FileStage3Workbench }))
+);
+const FileStage4Workbench = lazy(() =>
+  import('../components/workspace/FileStage4Workbench.tsx').then((m) => ({ default: m.FileStage4Workbench }))
+);
+const TextSolutionsWorkbench = lazy(() =>
+  import('../components/workspace/TextSolutionsWorkbench.tsx').then((m) => ({ default: m.TextSolutionsWorkbench }))
+);
+const TextStage2Workbench = lazy(() =>
+  import('../components/workspace/TextStage2Workbench.tsx').then((m) => ({ default: m.TextStage2Workbench }))
+);
+const FlattenPdfWorkbench = lazy(() =>
+  import('../components/workspace/FlattenPdfWorkbench.tsx').then((m) => ({ default: m.FlattenPdfWorkbench }))
+);
+const JsonToolWorkbench = lazy(() =>
+  import('../components/workspace/JsonToolWorkbench.tsx').then((m) => ({ default: m.JsonToolWorkbench }))
+);
+const PasswordToolWorkbench = lazy(() =>
+  import('../components/workspace/PasswordToolWorkbench.tsx').then((m) => ({ default: m.PasswordToolWorkbench }))
+);
+const QrBarcodeReaderWorkbench = lazy(() =>
+  import('../components/workspace/QrBarcodeReaderWorkbench.tsx').then((m) => ({ default: m.QrBarcodeReaderWorkbench }))
+);
+const RegexTesterWorkbench = lazy(() =>
+  import('../components/workspace/RegexTesterWorkbench.tsx').then((m) => ({ default: m.RegexTesterWorkbench }))
+);
+const UnixTimestampWorkbench = lazy(() =>
+  import('../components/workspace/UnixTimestampWorkbench.tsx').then((m) => ({ default: m.UnixTimestampWorkbench }))
+);
+const FakeDataGeneratorWorkbench = lazy(() =>
+  import('../components/workspace/FakeDataGeneratorWorkbench.tsx').then((m) => ({ default: m.FakeDataGeneratorWorkbench }))
+);
+const InvoiceQuoteWorkbench = lazy(() =>
+  import('../components/workspace/InvoiceQuoteWorkbench.tsx').then((m) => ({ default: m.InvoiceQuoteWorkbench }))
+);
+const CvResumeBuilderWorkbench = lazy(() =>
+  import('../components/workspace/CvResumeBuilderWorkbench.tsx').then((m) => ({ default: m.CvResumeBuilderWorkbench }))
+);
+const CsvListCleanerWorkbench = lazy(() =>
+  import('../components/workspace/CsvListCleanerWorkbench.tsx').then((m) => ({ default: m.CsvListCleanerWorkbench }))
+);
+const LiveMarkdownWorkbench = lazy(() =>
+  import('../components/workspace/LiveMarkdownWorkbench.tsx').then((m) => ({ default: m.LiveMarkdownWorkbench }))
+);
 import { FaqOppositeGrid } from '../components/tools/FaqOppositeGrid.tsx';
 import { ToolBeforeAfterShowcase } from '../components/tools/ToolBeforeAfterShowcase.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
@@ -249,6 +348,14 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       return <Base64ImageWorkbench />;
     }
 
+    if (tool.workbenchMode === 'site-image-audit') {
+      return <SiteImageAuditWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-to-link') {
+      return <ImageToLinkWorkbench />;
+    }
+
     if (tool.workbenchMode === 'pdf-merge') {
       return <PdfPagesWorkbench initialTab="merge" />;
     }
@@ -385,6 +492,82 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       );
     }
 
+    if (tool.workbenchMode === 'text-word-counter') {
+      return <TextSolutionsWorkbench mode="word-counter" />;
+    }
+
+    if (tool.workbenchMode === 'text-cleaner') {
+      return <TextSolutionsWorkbench mode="text-cleaner" />;
+    }
+
+    if (tool.workbenchMode === 'text-diff') {
+      return <TextSolutionsWorkbench mode="text-diff" />;
+    }
+
+    if (tool.workbenchMode === 'text-case') {
+      return <TextSolutionsWorkbench mode="text-case" />;
+    }
+
+    if (tool.workbenchMode === 'text-ocr') {
+      return <TextStage2Workbench mode="ocr" />;
+    }
+
+    if (tool.workbenchMode === 'text-lorem') {
+      return <TextStage2Workbench mode="lorem" />;
+    }
+
+    if (tool.workbenchMode === 'text-codec') {
+      return <TextStage2Workbench mode="codec" />;
+    }
+
+    if (tool.workbenchMode === 'text-extractor') {
+      return <TextStage2Workbench mode="extractor" />;
+    }
+
+    if (tool.workbenchMode === 'pdf-flatten') {
+      return <FlattenPdfWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'json-formatter') {
+      return <JsonToolWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'file-password-generator') {
+      return <PasswordToolWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'qr-barcode-reader') {
+      return <QrBarcodeReaderWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'text-regex-tester') {
+      return <RegexTesterWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'file-unix-timestamp') {
+      return <UnixTimestampWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'file-fake-data') {
+      return <FakeDataGeneratorWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'pdf-invoice-quote') {
+      return <InvoiceQuoteWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'pdf-cv-builder') {
+      return <CvResumeBuilderWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'file-csv-list-cleaner') {
+      return <CsvListCleanerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'text-live-markdown') {
+      return <LiveMarkdownWorkbench />;
+    }
+
     return <ImageWorkbench initialTab={(tool.workbenchMode as WorkbenchTab) ?? 'resize'} />;
   };
 
@@ -490,7 +673,22 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       </header>
 
       {/* Workspace / Upload Area */}
-      {renderWorkspace()}
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center"
+          >
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--border-subtle)] border-t-[var(--btn-primary)]" />
+            <p className="text-sm font-medium text-[var(--text-secondary)]">
+              {t('جاري تحميل مساحة عمل الأداة...', 'Loading tool workspace...')}
+            </p>
+          </div>
+        }
+      >
+        {renderWorkspace()}
+      </Suspense>
 
       {/* Interactive Before & After Example (for active tools) */}
       <ToolBeforeAfterShowcase tool={tool} />
@@ -507,7 +705,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
                   {t('طريقة الاستخدام خطوة بخطوة', 'Step-by-Step Guide')}
                 </h2>
                 <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {(t('ar', 'en') === 'ar' ? tool.stepsAr : tool.stepsEn).map((step, idx) => (
+                  {(lang === 'ar' ? tool.stepsAr : tool.stepsEn).map((step, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <span className="font-mono-tabular font-bold text-[var(--accent-text)]">
                         {idx + 1}.
@@ -523,7 +721,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
                   {t('المميزات الفعلية', 'Key Capabilities')}
                 </h2>
                 <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {(t('ar', 'en') === 'ar' ? tool.featuresAr : tool.featuresEn).map((feat, idx) => (
+                  {(lang === 'ar' ? tool.featuresAr : tool.featuresEn).map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                       <span>{feat}</span>
@@ -540,7 +738,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
                   <p className="font-mono-tabular text-xs text-[var(--text-primary)]">
                     {t('الإخراج:', 'Output:')} {tool.supportedOutputFormats.join(' · ')}
                   </p>
-                  {(t('ar', 'en') === 'ar' ? tool.limitationsAr : tool.limitationsEn).map((lim, idx) => (
+                  {(lang === 'ar' ? tool.limitationsAr : tool.limitationsEn).map((lim, idx) => (
                     <div key={idx} className="flex items-start gap-2.5">
                       <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
                       <span>{lim}</span>
@@ -555,7 +753,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
                 {t('تفاصيل المرحلة والقيود الحالية', 'Roadmap Stage & Limitations')}
               </h2>
               <div className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
-                {(t('ar', 'en') === 'ar' ? tool.limitationsAr : tool.limitationsEn).map((lim, idx) => (
+                {(lang === 'ar' ? tool.limitationsAr : tool.limitationsEn).map((lim, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
                     <span>{lim}</span>
@@ -576,7 +774,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
               </h2>
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {relatedTools.map((rel) => (
-                  <ToolCard key={rel.id} tool={rel} />
+                  <ToolCard key={rel.id} tool={rel} langPrefix={forcedLang} />
                 ))}
               </div>
             </section>

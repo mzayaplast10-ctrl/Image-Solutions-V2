@@ -65,6 +65,8 @@ export interface ToolDefinition {
     | 'qr-logo'
     | 'image-compare'
     | 'image-base64'
+    | 'site-image-audit'
+    | 'image-to-link'
     | 'pdf-merge'
     | 'pdf-split'
     | 'pdf-organize'
@@ -93,7 +95,26 @@ export interface ToolDefinition {
     | 'file-data-formats'
     | 'file-sql-converter'
     | 'file-subtitle-converter'
-    | 'file-hash-compare';
+    | 'file-hash-compare'
+    | 'text-word-counter'
+    | 'text-cleaner'
+    | 'text-diff'
+    | 'text-case'
+    | 'text-ocr'
+    | 'text-lorem'
+    | 'text-codec'
+    | 'text-extractor'
+    | 'pdf-flatten'
+    | 'json-formatter'
+    | 'file-password-generator'
+    | 'qr-barcode-reader'
+    | 'text-regex-tester'
+    | 'file-unix-timestamp'
+    | 'file-fake-data'
+    | 'pdf-invoice-quote'
+    | 'pdf-cv-builder'
+    | 'file-csv-list-cleaner'
+    | 'text-live-markdown';
   stepsAr: string[];
   stepsEn: string[];
   featuresAr: string[];

@@ -26,7 +26,7 @@ export interface PageSeoPayload {
 
 const SITE_NAME_AR = 'Image Solutions – حلول الصور';
 const SITE_NAME_EN = 'Image Solutions';
-const DEFAULT_OG_IMAGE = '/assets/images/hero_madymax_studio_1797357889781.jpg';
+const DEFAULT_OG_IMAGE = '/src/assets/images/hero_madymax_studio_1797357889781.jpg';
 
 function normalizeOrigin(origin?: string): string {
   const raw = (origin ?? '').trim().replace(/\/+$/, '');
@@ -280,37 +280,45 @@ function escapeXml(str: string): string {
 export function buildSitemapXml(origin: string): string {
   const baseUrl = normalizeOrigin(origin);
   const seen = new Set<string>();
-  const urls: Array<{ loc: string; lastmod: string; priority: string }> = [];
+  const urls: Array<{
+    loc: string;
+    lastmod: string;
+    changefreq: 'daily' | 'weekly' | 'monthly';
+    priority: string;
+  }> = [];
 
-  const pushUrl = (routePath: string, lastmod: string, priority: string) => {
+  const pushUrl = (
+    routePath: string,
+    lastmod: string,
+    changefreq: 'daily' | 'weekly' | 'monthly',
+    priority: string
+  ) => {
     const loc = buildAbsoluteUrl(baseUrl, routePath);
     if (seen.has(loc)) return;
     seen.add(loc);
-    urls.push({ loc, lastmod, priority });
+    urls.push({ loc, lastmod, changefreq, priority });
   };
 
-  pushUrl('/', '2026-12-18', '1.0');
-  pushUrl('/ar', '2026-12-18', '1.0');
-  pushUrl('/en', '2026-12-18', '1.0');
+  pushUrl('/', '2026-12-18', 'daily', '1.0');
+  pushUrl('/ar', '2026-12-18', 'daily', '1.0');
+  pushUrl('/en', '2026-12-18', 'daily', '1.0');
 
-  pushUrl('/ai-governance', '2026-12-18', '0.7');
-  pushUrl('/ar/ai-governance', '2026-12-18', '0.7');
-  pushUrl('/en/ai-governance', '2026-12-18', '0.7');
+  pushUrl('/ai-governance', '2026-12-18', 'monthly', '0.7');
+  pushUrl('/ar/ai-governance', '2026-12-18', 'monthly', '0.7');
+  pushUrl('/en/ai-governance', '2026-12-18', 'monthly', '0.7');
 
   for (const section of SECTIONS) {
-    const secPriority = section.id === 'image' ? '0.9' : '0.8';
-    pushUrl(`/sections/${section.id}`, '2026-12-18', secPriority);
-    pushUrl(`/ar/sections/${section.id}`, '2026-12-18', secPriority);
-    pushUrl(`/en/sections/${section.id}`, '2026-12-18', secPriority);
+    pushUrl(`/sections/${section.id}`, '2026-12-18', 'weekly', '0.9');
+    pushUrl(`/ar/sections/${section.id}`, '2026-12-18', 'weekly', '0.9');
+    pushUrl(`/en/sections/${section.id}`, '2026-12-18', 'weekly', '0.9');
   }
 
   for (const seoEntry of SEO_TOOLS_LIST) {
     const tool = TOOLS.find((t) => t.id === seoEntry.toolId);
     const lastmod = tool?.lastVerified || '2026-12-18';
-    const priority = seoEntry.isSubRoute ? '0.8' : '0.9';
-    pushUrl(`/${seoEntry.slug}`, lastmod, priority);
-    pushUrl(`/ar/${seoEntry.slug}`, lastmod, priority);
-    pushUrl(`/en/${seoEntry.slug}`, lastmod, priority);
+    pushUrl(`/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
+    pushUrl(`/ar/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
+    pushUrl(`/en/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
   }
 
   for (const tool of TOOLS) {
@@ -318,6 +326,7 @@ export function buildSitemapXml(origin: string): string {
       pushUrl(
         `/tools/${tool.section}/${tool.slug}`,
         tool.lastVerified || '2026-12-18',
+        tool.status === 'available' ? 'weekly' : 'monthly',
         tool.status === 'available' ? '0.8' : '0.4'
       );
     }
@@ -328,6 +337,7 @@ export function buildSitemapXml(origin: string): string {
       (entry) => `  <url>
     <loc>${escapeXml(entry.loc)}</loc>
     <lastmod>${escapeXml(entry.lastmod)}</lastmod>
+    <changefreq>${escapeXml(entry.changefreq)}</changefreq>
     <priority>${escapeXml(entry.priority)}</priority>
   </url>`
     )

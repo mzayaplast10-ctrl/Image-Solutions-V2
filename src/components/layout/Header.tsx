@@ -37,6 +37,7 @@ export function Header() {
     { to: '/sections/image', labelAr: 'حلول الصور', labelEn: 'Image' },
     { to: '/sections/pdf', labelAr: 'حلول PDF', labelEn: 'PDF' },
     { to: '/sections/file', labelAr: 'حلول الملفات', labelEn: 'Files' },
+    { to: '/sections/text', labelAr: 'حلول النصوص', labelEn: 'Text' },
     { to: '/search', labelAr: 'البحث', labelEn: 'Search' },
   ];
 

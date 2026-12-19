@@ -142,10 +142,10 @@ describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
     assert.equal(howToNode.step[0].text, wordToPdfSeo.en.steps[0]);
   });
 
-  it('verifies unified bilingual SEO registry covers all 55 active tools + 9 sub-routes cleanly', () => {
+  it('verifies unified bilingual SEO registry covers all 76 active tools + 9 sub-routes cleanly', () => {
     const activeTools = TOOLS.filter((t) => t.status === 'available');
-    assert.equal(activeTools.length, 55, `Expected 55 active tools, found ${activeTools.length}`);
-    assert.equal(SEO_TOOLS_LIST.length, 64, `Expected 64 SEO routes (55 tools + 9 sub-routes), found ${SEO_TOOLS_LIST.length}`);
+    assert.equal(activeTools.length, 76, `Expected 76 active tools, found ${activeTools.length}`);
+    assert.equal(SEO_TOOLS_LIST.length, 85, `Expected 85 SEO routes (76 tools + 9 sub-routes), found ${SEO_TOOLS_LIST.length}`);
 
     const seenSlugs = new Set<string>();
     const seenPrimaryToolIds = new Set<string>();
@@ -220,9 +220,30 @@ describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
     assert.ok(locs.includes(`${origin}/en/qr-code-image-generator`));
     assert.ok(locs.includes(`${origin}/ar/image-compare-slider`));
     assert.ok(locs.includes(`${origin}/en/image-to-base64`));
+    assert.ok(locs.includes(`${origin}/ar/website-image-savings`));
+    assert.ok(locs.includes(`${origin}/ar/image-to-link`));
+    assert.ok(locs.includes(`${origin}/ar/word-character-counter`));
+    assert.ok(locs.includes(`${origin}/en/text-cleaner-formatter`));
+    assert.ok(locs.includes(`${origin}/ar/text-diff-checker`));
+    assert.ok(locs.includes(`${origin}/en/text-case-converter`));
+    assert.ok(locs.includes(`${origin}/ar/image-to-text-ocr`));
+    assert.ok(locs.includes(`${origin}/en/lorem-ipsum-generator`));
+    assert.ok(locs.includes(`${origin}/ar/text-encoder-decoder`));
+    assert.ok(locs.includes(`${origin}/en/text-data-extractor`));
     assert.ok(locs.includes(`${origin}/en/word-to-pdf`));
     assert.ok(locs.includes(`${origin}/ar/pdf-to-excel`));
     assert.ok(locs.includes(`${origin}/en/csv-to-json`));
+    assert.ok(locs.includes(`${origin}/ar/flatten-pdf`));
+    assert.ok(locs.includes(`${origin}/en/json-formatter-validator`));
+    assert.ok(locs.includes(`${origin}/ar/password-generator-checker`));
+    assert.ok(locs.includes(`${origin}/ar/qr-barcode-reader`));
+    assert.ok(locs.includes(`${origin}/en/regex-tester`));
+    assert.ok(locs.includes(`${origin}/ar/unix-timestamp-converter`));
+    assert.ok(locs.includes(`${origin}/en/fake-test-data-generator`));
+    assert.ok(locs.includes(`${origin}/ar/invoice-quote-generator`));
+    assert.ok(locs.includes(`${origin}/en/cv-resume-builder`));
+    assert.ok(locs.includes(`${origin}/ar/csv-list-cleaner`));
+    assert.ok(locs.includes(`${origin}/en/live-markdown-editor`));
     assert.ok(locs.includes(`${origin}/split-merge-files`));
 
     for (const seoEntry of SEO_TOOLS_LIST) {

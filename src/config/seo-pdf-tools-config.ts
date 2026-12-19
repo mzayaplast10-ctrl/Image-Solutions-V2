@@ -1675,4 +1675,253 @@ export const SEO_PDF_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
       ],
     },
   },
+
+  'flatten-pdf': {
+    slug: 'flatten-pdf',
+    category: 'pdf',
+    toolId: 'flatten-pdf',
+    relatedSlugs: ['protect-unlock-pdf', 'redact-pdf', 'sign-pdf'],
+    ar: {
+      name: 'تسطيح وقفل ملفات PDF',
+      title: 'تسطيح وقفل PDF لمنع التعديل أونلاين مجانًا | حلول الصور',
+      description:
+        'ادمج النماذج التفاعلية والتعليقات والتواقيع نهائيًا داخل ملف PDF لمنع تعديل العقود والفواتير أونلاين مجانًا محليًا داخل متصفحك بدون رفع الملف.',
+      keywords: [
+        'تسطيح ملف PDF',
+        'قفل PDF ضد التعديل',
+        'دمج نماذج PDF نهائياً',
+        'flatten pdf online free',
+        'حماية الفواتير والعقود PDF',
+      ],
+      h1: 'تسطيح وقفل ملفات PDF لمنع تعديل النماذج والتعليقات',
+      intro:
+        'حوّل ملفات PDF التفاعلية إلى مستندات ثابتة ومغلقة جاهزة للمشاركة الرسمية — اختر التسطيح القياسي مع إبقاء النص قابلًا للنسخ أو التسطيح الكامل بدقة 150 أو 300 DPI محليًا 100%.',
+      steps: [
+        'ارفع ملف PDF أو اختر النموذج التجريبي داخل المتصفح.',
+        'اختر التسطيح القياسي (Vector Flatten) أو القفل الكامل (150/300 DPI).',
+        'نفّذ التسطيح وقارن الحجم قبل وبعد ثم نزّل الملف النهائي فورًا.',
+      ],
+      faqs: [
+        {
+          question: 'ما الفرق بين التسطيح القياسي والتسطيح الكامل بالصور؟',
+          answer:
+            'التسطيح القياسي يدمج حقول النماذج مع إبقاء النصوص قابلة للتحديد وحجم الملف صغيرًا، أما الكامل فيحوّل الصفحات لصور ثابتة تمامًا لمنع أي تعديل.',
+        },
+        {
+          question: 'هل تصلح الأداة لتثبيت التواقيع على العقود والفواتير؟',
+          answer:
+            'نعم، يضمن التسطيح عدم إمكانية تحريك التوقيع أو تغيير قيم الحقول بعد الإرسال.',
+        },
+        {
+          question: 'هل تُرفع مستنداتي إلى أي خادم أثناء التسطيح؟',
+          answer:
+            'لا إطلاقًا، تتم كل عمليات التسطيح والقفل محليًا داخل ذاكرة المتصفح فقط.',
+        },
+      ],
+    },
+    en: {
+      name: 'Flatten & Lock PDF',
+      title: 'Flatten & Lock PDF Forms Online Free – Browser Local | Image Solutions',
+      description:
+        'Permanently flatten PDF forms, annotations, and signatures into non-editable documents online for free. 100% browser-local with zero uploads.',
+      keywords: [
+        'flatten pdf online free',
+        'lock pdf forms permanently',
+        'make pdf non editable',
+        'rasterize pdf 300 dpi',
+        'flatten pdf annotations browser',
+      ],
+      h1: 'Flatten & Lock PDF Forms, Signatures & Annotations Locally',
+      intro:
+        'Bake interactive AcroForm fields, comments, and signatures directly into static PDF pages—choose Standard Vector Flatten to keep selectable text or Full Rasterize Lock at 150/300 DPI with zero server uploads.',
+      steps: [
+        'Upload your PDF document or load the built-in sample form.',
+        'Select Standard Vector Flatten or Full Rasterize Lock (150 or 300 DPI).',
+        'Compare page count and before/after file size, then download immediately.',
+      ],
+      faqs: [
+        {
+          question: 'What is the difference between Vector Flatten and Full Rasterize?',
+          answer:
+            'Vector Flatten locks form fields while keeping selectable text and small file sizes; Full Rasterize turns every page into flat non-editable image pages.',
+        },
+        {
+          question: 'Can I flatten a password-protected PDF?',
+          answer:
+            'Yes, enter the document open password before flattening if the PDF is encrypted.',
+        },
+        {
+          question: 'Are contracts or invoices uploaded to a server?',
+          answer:
+            'Never—flattening executes 100% client-side in your browser memory.',
+        },
+      ],
+    },
+  },
+
+  'invoice-quote-generator': {
+    slug: 'invoice-quote-generator',
+    category: 'pdf',
+    toolId: 'invoice-quote-generator',
+    relatedSlugs: ['edit-pdf', 'sign-pdf', 'flatten-pdf'],
+    ar: {
+      name: 'منشئ الفواتير وعروض الأسعار PDF',
+      title: 'إنشاء فاتورة ضريبية أو عرض سعر PDF بالعربية والإنجليزية مجانًا | حلول PDF',
+      description:
+        'أنشئ فاتورة ضريبية أو عرض سعر احترافي بالعربية (RTL) والإنجليزية (LTR) مع شعار الشركة وحساب الخصم وضريبة القيمة المضافة VAT تلقائيًا وتصدير PDF محليًا.',
+      keywords: [
+        'إنشاء فاتورة PDF مجانًا',
+        'نموذج فاتورة ضريبية عربي',
+        'تصميم عرض سعر احترافي',
+        'حاسبة فاتورة VAT أونلاين',
+        'invoice quote generator pdf',
+      ],
+      h1: 'منشئ الفواتير الضريبية وعروض الأسعار PDF بالعربية والإنجليزية',
+      intro:
+        'قالب تفاعلي فوري لإنشاء فواتير ضريبية وعروض أسعار جاهزة للطباعة والتصدير كملف PDF من متصفحك مباشرة دون حفظ أي بيانات مالية على السيرفر.',
+      steps: [
+        'اختر نوع المستند (فاتورة ضريبية أو عرض سعر) واتجاه اللغة (عربي RTL أو إنجليزي LTR) وارفع شعار شركتك اختياريًا.',
+        'أدخل بيانات البائع والعميل وأضف البنود مع الكمية والسعر والخصم ونسبة ضريبة القيمة المضافة ليتم الحساب تلقائيًا.',
+        'راجع المعاينة الحية ثم اضغط «تصدير PDF جاهز للطباعة» واختر حفظ بتنسيق PDF للحصول على ملف A4 نظيف.',
+      ],
+      faqs: [
+        {
+          question: 'هل تُحفظ بيانات الفواتير أو العملاء على أي خادم؟',
+          answer:
+            'لا مطلقًا؛ تتم جميع الحسابات وتوليد المستند محليًا 100% داخل ذاكرة متصفحك دون رفع أي بيانات مالية.',
+        },
+        {
+          question: 'هل يدعم القالب ضريبة القيمة المضافة والخصومات لكل بند؟',
+          answer:
+            'نعم، يمكنك تحديد نسبة خصم ونسبة ضريبة VAT مستقلة لكل بند مع حساب المجموع الفرعي والخاضع للضريبة والإجمالي النهائي فورًا.',
+        },
+        {
+          question: 'هل يمكن تصدير الفاتورة بالعربية بشكل منسق للطباعة؟',
+          answer:
+            'نعم، يدعم التصدير اتجاه RTL كاملًا وخطوطًا عربية واضحة وتنسيق A4 جاهزًا للحفظ بصيغة PDF أو الطباعة المباشرة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Invoice & Quote Generator PDF',
+      title: 'Free Invoice & Quote PDF Generator (RTL & LTR) | PDF Solutions',
+      description:
+        'Create professional tax invoices and price quotes with your logo, automatic discount and VAT calculation, RTL/LTR layout, and instant local PDF export.',
+      keywords: [
+        'free invoice generator pdf',
+        'quote maker online',
+        'tax invoice vat calculator',
+        'arabic rtl invoice template',
+        'client side invoice pdf',
+      ],
+      h1: 'Free Online Invoice & Price Quote PDF Generator',
+      intro:
+        'Build clean, print-ready tax invoices and client quotes right inside your browser with live discount, VAT, and multi-currency math—zero server uploads.',
+      steps: [
+        'Switch between Tax Invoice or Price Quote, choose LTR or RTL language mode, and optionally upload your company logo.',
+        'Fill in seller/client details and add dynamic line items with quantity, unit price, discount percentage, and VAT rate.',
+        'Review the live A4 preview and click Export Print-Ready PDF, then choose Save as PDF.',
+      ],
+      faqs: [
+        {
+          question: 'Is any billing or client data saved on a server?',
+          answer:
+            'Never—all invoice calculations and print-ready PDF rendering occur strictly locally inside your browser.',
+        },
+        {
+          question: 'Does it calculate per-item discounts and VAT automatically?',
+          answer:
+            'Yes, every line item supports independent discount and VAT percentages with automatic subtotal, taxable amount, and grand total updates.',
+        },
+        {
+          question: 'Which currencies are supported?',
+          answer:
+            'Supports SAR, AED, EGP, USD, EUR, GBP, KWD, and QAR out of the box.',
+        },
+      ],
+    },
+  },
+
+  'cv-resume-builder': {
+    slug: 'cv-resume-builder',
+    category: 'pdf',
+    toolId: 'cv-resume-builder',
+    relatedSlugs: ['invoice-quote-generator', 'edit-pdf', 'extract-text-pdf'],
+    ar: {
+      name: 'صانع السيرة الذاتية الاحترافية ATS',
+      title: 'صانع السيرة الذاتية ATS أونلاين بالعربية والإنجليزية PDF | حلول PDF',
+      description:
+        'ابنِ سيرة ذاتية احترافية متوافقة مع أنظمة تتبع المتقدمين (ATS) بالعربية والإنجليزية مع مؤشر جاهزية فوري ومعاينة حية وتصدير PDF نظيف محليًا.',
+      keywords: [
+        'صانع سيرة ذاتية ATS',
+        'إنشاء CV PDF مجانًا',
+        'سيرة ذاتية عربي إنجليزي',
+        'قالب سيرة ذاتية متوافق مع ATS',
+        'ats resume builder free',
+      ],
+      h1: 'صانع السيرة الذاتية الاحترافية المتوافقة مع أنظمة ATS',
+      intro:
+        'صمّم سيرة ذاتية نظيفة بعمود واحد يسهل على برامج الفرز الآلي قراءتها بالعربية والإنجليزية مع فحص جاهزية فوري وتصدير PDF محلي وآمن.',
+      steps: [
+        'اختر لغة السيرة الذاتية (عربية RTL أو إنجليزية LTR) وأدخل بياناتك الشخصية والملخص المهني.',
+        'أضف خبراتك العملية بنقاط إنجاز واضحة ومدعومة بأرقام، ثم المؤهل التعليمي والمهارات والشهادات.',
+        'تحقق من مؤشر جاهزية ATS ثم اضغط تصدير PDF للحصول على ملف نظيف وقابل للبحث والنسخ.',
+      ],
+      faqs: [
+        {
+          question: 'لماذا تصميم العمود الواحد أفضل لأنظمة ATS؟',
+          answer:
+            'تقرأ أنظمة الفرز الآلي النصوص بشكل خطي؛ لذا يضمن تصميم العمود الواحد بدون جداول معقدة استخراج جميع خبراتك ومهاراتك بدقة.',
+        },
+        {
+          question: 'هل النص داخل ملف PDF قابل للنسخ والبحث؟',
+          answer:
+            'نعم، يتم تصدير السيرة الإنجليزية مباشرة كنص متجهي PDF، وتدعم الطباعة/حفظ PDF نصًا عربيًا متصلًا وقابلًا للبحث والنسخ.',
+        },
+        {
+          question: 'هل تُرفع بياناتي الشخصية إلى أي خادم؟',
+          answer:
+            'لا أبدًا؛ تبقى جميع بيانات سيرتك الذاتية داخل متصفحك فقط ولا تُرسل لأي جهة خارجية.',
+        },
+      ],
+    },
+    en: {
+      name: 'ATS-Friendly CV & Resume Builder',
+      title: 'Free ATS-Friendly CV & Resume Builder PDF (EN & AR) | PDF Solutions',
+      description:
+        'Build a clean single-column ATS-friendly resume in English or Arabic with live readiness scoring, instant preview, and local vector PDF export.',
+      keywords: [
+        'ats resume builder free',
+        'cv maker pdf online',
+        'arabic english resume builder',
+        'single column ats template',
+        'local pdf resume creator',
+      ],
+      h1: 'Free ATS-Friendly CV & Resume Builder (PDF Export)',
+      intro:
+        'Create a crisp, parser-friendly single-column resume in English or Arabic right in your browser with real-time ATS tips and clean PDF export.',
+      steps: [
+        'Pick English (LTR) or Arabic (RTL) and fill in your personal contact details and concise professional summary.',
+        'Add work experience bullet points with measurable impact, plus education, skills, languages, and certifications.',
+        'Review the live ATS readiness bar and export a clean vector PDF locally with zero uploads.',
+      ],
+      faqs: [
+        {
+          question: 'Why is a single-column layout recommended for ATS?',
+          answer:
+            'Automated recruiting parsers scan text top-to-bottom; avoiding decorative multi-column boxes prevents scrambled dates and keywords.',
+        },
+        {
+          question: 'Does the exported PDF preserve selectable text?',
+          answer:
+            'Yes—English resumes download directly as selectable vector PDF via pdf-lib, and print-to-PDF preserves connected Arabic text as well.',
+        },
+        {
+          question: 'Is my resume stored anywhere online?',
+          answer:
+            'Never—everything stays strictly local in your browser memory.',
+        },
+      ],
+    },
+  },
 };

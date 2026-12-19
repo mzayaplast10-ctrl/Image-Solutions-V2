@@ -80,6 +80,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
   const imageCount = useMemo(() => activeTools.filter((t) => t.section === 'image').length, [activeTools]);
   const pdfCount = useMemo(() => activeTools.filter((t) => t.section === 'pdf').length, [activeTools]);
   const fileCount = useMemo(() => activeTools.filter((t) => t.section === 'file').length, [activeTools]);
+  const textCount = useMemo(() => activeTools.filter((t) => t.section === 'text').length, [activeTools]);
 
   const divisionTools = useMemo(() => {
     if (activeDivision === 'all') {
@@ -209,7 +210,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           {SECTIONS.map((sec, index) => {
             const Icon = SECTION_ICONS[sec.id];
-            const isActiveDivision = sec.id !== 'text';
+            const isActiveDivision = true;
             return (
               <Link
                 key={sec.id}
@@ -282,6 +283,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                 { id: 'image', ar: `الصور (${imageCount})`, en: `Images (${imageCount})` },
                 { id: 'pdf', ar: `PDF (${pdfCount})`, en: `PDF (${pdfCount})` },
                 { id: 'file', ar: `الملفات (${fileCount})`, en: `Files (${fileCount})` },
+                { id: 'text', ar: `النصوص (${textCount})`, en: `Text (${textCount})` },
               ] as const
             ).map((div) => (
               <button

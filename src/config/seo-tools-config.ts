@@ -1,8 +1,9 @@
 import type { Language, ToolDefinition } from '../types/tools.ts';
 import { SEO_PDF_TOOLS_CONFIG } from './seo-pdf-tools-config.ts';
 import { SEO_FILE_TOOLS_CONFIG } from './seo-file-tools-config.ts';
+import { SEO_TEXT_TOOLS_CONFIG } from './seo-text-tools-config.ts';
 
-export type SeoToolCategory = 'images' | 'pdf' | 'files';
+export type SeoToolCategory = 'images' | 'pdf' | 'files' | 'text';
 
 export interface SeoFaqEntry {
   question: string;
@@ -42,9 +43,10 @@ export interface SeoToolConfigEntry {
 
 /**
  * Unified SEO Tools Registry (`seo-tools-config.ts`)
- * Batch 1: 26 Image Tools + 5 Image Converter Sub-Routes
+ * Batch 1: 28 Image Tools + 5 Image Converter Sub-Routes
  * Batch 2: 17 PDF Tools + 3 Bidirectional Office/PDF Sub-Routes
  * Batch 3: 12 File Tools + Split/Merge Sub-Route
+ * Batch 4: 8 Text Tools (Stages 1 & 2)
  */
 export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
   'resize-image': {
@@ -2636,8 +2638,258 @@ export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
     },
   },
 
+  'website-image-savings': {
+    slug: 'website-image-savings',
+    category: 'images',
+    toolId: 'website-image-savings',
+    relatedSlugs: ['bulk-image-processor', 'compress-image', 'image-converter'],
+    ar: {
+      name: 'اكتشف توفير الصور على موقعك الإلكتروني',
+      title: 'اكتشف توفير الصور على موقعك الإلكتروني – فحص حجم الصور وWebP | حلول الصور',
+      description:
+        'افحص رابط موقعك أو ارفع صورك المحلية لاكتشاف حجم الصور الحالي، كشف الصيغ القديمة وملاحظات السرعة، وحساب التوفير المتوقع بالتحويل إلى WebP/AVIF مع تقرير CSV وJSON.',
+      keywords: [
+        'اكتشف توفير الصور على موقعك',
+        'فحص حجم صور الموقع الإلكتروني',
+        'تحليل سرعة صور الويب',
+        'حاسبة توفير WebP للمواقع',
+        'فحص صور السيو Core Web Vitals',
+      ],
+      h1: 'اكتشف توفير الصور على موقعك الإلكتروني وزد سرعة التحميل',
+      intro:
+        'حلّل رابط موقعك العام أو قس صور مشروعك محلياً بالبايت لمعرفة مقدار الحجم وزمن التحميل الذي يمكنك توفيره عبر التحويل إلى WebP/AVIF وتصحيح ملاحظات lazy loading وalt.',
+      steps: [
+        'أدخل رابط موقعك العام، أو بدّل إلى تبويب «فحص صورك محلياً» لقياس ضغط WebP الفعلي.',
+        'انقر «اكتشف التوفير الآن» لمراجعة مؤشر الكفاءة، الصيغ القديمة، والتوفير المتوقع.',
+        'صدّر التقرير بصيغة CSV أو JSON وانتقل مباشرة إلى أداة الضغط أو المعالجة الجماعية.',
+      ],
+      faqs: [
+        {
+          question: 'هل يفحص الأداة رابط موقعي مباشرة أم يحتاج تثبيت إضافة؟',
+          answer:
+            'تفحص الأداة رابط موقعك العام مباشرة دون أي إضافات، وتتيح أيضاً رفع صورك محلياً أو لصق كود HTML كبديل فوري.',
+        },
+        {
+          question: 'هل يعرض التقرير التوفير المتوقع بالتحويل إلى WebP وAVIF؟',
+          answer:
+            'نعم، يحسب التقرير الحجم الحالي لكل صورة، والحجم المتوقع أو الفعلي بعد WebP/AVIF، ونسبة التوفير وزمن التحميل المكتسب على 3G.',
+        },
+        {
+          question: 'هل يمكنني تحميل تقرير الفحص ومشاركته؟',
+          answer:
+            'نعم، يمكنك تصدير التقرير الكامل بضغطة زر بصيغة CSV أو JSON.',
+        },
+      ],
+    },
+    en: {
+      name: 'Website Image Savings Analyzer',
+      title: 'Website Image Savings Analyzer – Audit WebP & Image Weight Free | Image Solutions',
+      description:
+        'Audit any public website URL, HTML snippet, or local images to uncover heavy files, legacy formats, missing lazy-loading/alt tags, and WebP/AVIF byte savings.',
+      keywords: [
+        'website image savings analyzer',
+        'audit website image sizes',
+        'check webp savings online',
+        'core web vitals image checker',
+        'site image optimization report',
+      ],
+      h1: 'Discover Image Savings on Your Website & Boost Page Speed',
+      intro:
+        'Inspect public web pages or measure your local project images byte-by-byte to uncover wasted payload, legacy formats, and lazy-loading/alt gaps with exportable CSV/JSON reports.',
+      steps: [
+        'Enter your public website URL, paste HTML markup, or switch to Local Images for real WebP measurement.',
+        'Click Analyze Savings to view your 0–100 score, legacy formats, and total potential savings.',
+        'Export your CSV or JSON audit report and optimize flagged files directly in our local tools.',
+      ],
+      faqs: [
+        {
+          question: 'Can I audit a live website URL or measure local project images?',
+          answer:
+            'Yes—enter any public website URL, paste HTML markup, or drop local image files to measure exact browser-encoded WebP savings.',
+        },
+        {
+          question: 'Which performance and SEO issues are detected?',
+          answer:
+            'Flags legacy raster formats (JPG/PNG/BMP), oversized files over 180 KB, missing loading="lazy", missing explicit width/height, and missing alt attributes.',
+        },
+        {
+          question: 'Can I download the image audit results?',
+          answer:
+            'Yes—export the full report instantly in either CSV (Excel) or structured JSON format.',
+        },
+      ],
+    },
+  },
+
+  'image-to-link': {
+    slug: 'image-to-link',
+    category: 'images',
+    toolId: 'image-to-link',
+    relatedSlugs: ['image-to-base64', 'compress-image', 'qr-code-image-generator'],
+    ar: {
+      name: 'محول الصورة إلى رابط مباشر',
+      title: 'محول الصورة إلى رابط مباشر – تحويل الصور إلى URL وأكواد HTML | حلول الصور',
+      description:
+        'حوّل صور JPG وPNG وWebP وGIF إلى رابط مباشر جاهز للمشاركة فوراً، مع أكواد HTML وMarkdown وBBCode وCSS ورمز QR واختيار مدة الصلاحية والحذف الفوري.',
+      keywords: [
+        'محول صورة إلى رابط',
+        'تحويل صورة إلى رابط مباشر',
+        'رفع صورة والحصول على رابط',
+        'إنشاء رابط للصورة مجاناً',
+        'صورة إلى URL وأكواد HTML',
+      ],
+      h1: 'محول الصورة إلى رابط مباشر جاهز للمشاركة فوراً',
+      intro:
+        'ارفع أي صورة أو الصقها مباشرة (Ctrl+V) للحصول على رابط URL مباشر سريع، وأكواد HTML <img> وMarkdown وBBCode وCSS جاهزة للنسخ، مع رمز QR وتحكم كامل بالصلاحية والحذف.',
+      steps: [
+        'حدد مدة صلاحية الرابط (ساعة، 24 ساعة، أو 7 أيام) وخيار الضغط الذكي WebP.',
+        'ارفع الصورة من جهازك أو اسحبها أو الصقها من الحافظة عبر Ctrl+V.',
+        'انسخ الرابط المباشر أو كود التضمين المطلوب، أو حمّل رمز QR واحذف الرابط متى شئت.',
+      ],
+      faqs: [
+        {
+          question: 'هل أحتاج إلى تسجيل حساب لتحويل الصورة إلى رابط؟',
+          answer:
+            'لا، يمكنك رفع الصورة والحصول على الرابط المباشر وأكواد التضمين ورمز QR فوراً دون أي حساب.',
+        },
+        {
+          question: 'ما صيغ الصور المسموح برفعها؟',
+          answer:
+            'تدعم الأداة صور JPG وPNG وWebP وGIF حتى 5 ميجابايت، مع خيار ضغط ذكي إلى WebP لتقليل الحجم قبل الرفع.',
+        },
+        {
+          question: 'هل أستطيع حذف الصورة والرابط قبل انتهاء المدة؟',
+          answer:
+            'نعم، يتضمن كل رابط رمز حذف خاص محفوظ محلياً على جهازك لإزالة الصورة من الخادم فوراً بضغطة زر.',
+        },
+      ],
+    },
+    en: {
+      name: 'Image to Link Converter',
+      title: 'Image to Link Converter – Turn Images into Shareable URLs | Image Solutions',
+      description:
+        'Convert JPG, PNG, WebP, or GIF images into direct shareable URLs with ready-to-copy HTML, Markdown, BBCode, and CSS snippets, QR code download, and instant deletion.',
+      keywords: [
+        'image to link converter',
+        'convert image to url online',
+        'direct image link generator',
+        'upload image get shareable link',
+        'image url html markdown bbcode',
+      ],
+      h1: 'Convert Any Image into a Direct Shareable URL',
+      intro:
+        'Upload or paste (Ctrl+V) raster images to generate fast direct URLs, copy-ready HTML <img>, Markdown, BBCode, and CSS snippets, plus a scannable QR code with instant owner deletion.',
+      steps: [
+        'Choose your link expiration (1h, 24h, or 7d) and optional Smart WebP optimization.',
+        'Upload an image file, drag & drop it, or paste a screenshot directly with Ctrl+V.',
+        'Copy your direct link or embed snippet, download the QR code, or delete the link anytime.',
+      ],
+      faqs: [
+        {
+          question: 'Do I need an account to create a direct image link?',
+          answer:
+            'No signup required—upload or paste your image and get a direct shareable URL immediately.',
+        },
+        {
+          question: 'Which image formats and sizes are accepted?',
+          answer:
+            'Supports JPG, PNG, WebP, and GIF up to 5 MB, with optional browser-side WebP compression to shrink large files first.',
+        },
+        {
+          question: 'Can I delete my image link before it expires?',
+          answer:
+            'Yes—every uploaded link stores a private delete token locally in your browser so you can remove it anytime.',
+        },
+      ],
+    },
+  },
+
+  'qr-barcode-reader': {
+    slug: 'qr-barcode-reader',
+    category: 'images',
+    toolId: 'qr-barcode-reader',
+    relatedSlugs: ['qr-code-image-generator', 'image-to-text-ocr', 'extract-image-colors'],
+    ar: {
+      name: 'قارئ ومحلل رموز QR والباركود من الصور',
+      title: 'قارئ ومحلل QR Code والباركود من الصور والكاميرا مجانًا | حلول الصور',
+      description:
+        'اقرأ رموز QR والباركود من أي صورة (JPG, PNG, WebP) أو باللصق Ctrl+V أو عبر كاميرا الجهاز محليًا 100% واعرض الروابط وشبكات Wi-Fi وبطاقات الاتصال بأمان.',
+      keywords: [
+        'قارئ QR من الصور',
+        'مسح الباركود أونلاين',
+        'فحص رمز QR بالكاميرا',
+        'تحليل بيانات Wi-Fi QR',
+        'qr barcode reader online free',
+      ],
+      h1: 'قارئ ومحلل رموز QR Code والباركود من الصور والكاميرا',
+      intro:
+        'ارفع صورة رمز QR أو باركود (أو الصقها عبر Ctrl+V أو امسحها بالكاميرا) لاستخراج الرابط أو النص أو بيانات Wi-Fi أو بطاقة الاتصال vCard محليًا دون رفع أي صورة إلى الخادم.',
+      steps: [
+        'ارفع صورة الرمز (JPG, PNG, WebP) أو الصقها من الحافظة أو فعّل كاميرا الجهاز.',
+        'يتعرف المحرك تلقائيًا على صيغة QR أو الباركود ويحلّل نوع المحتوى المستخرج.',
+        'انسخ النتيجة فورًا أو افتح الرابط بأمان بعد التحقق من بروتوكول HTTP/HTTPS.',
+      ],
+      faqs: [
+        {
+          question: 'هل تعمل الأداة مع صور الباركود التقليدية بجانب QR Code؟',
+          answer:
+            'نعم، تدعم قراءة رموز QR وEAN-13 وEAN-8 وCode 128 وCode 39 وUPC وData Matrix وغيرها محليًا.',
+        },
+        {
+          question: 'هل يفحص قارئ QR الروابط الخطرة قبل عرض زر الفتح؟',
+          answer:
+            'نعم، لا يعرض زر «فتح الرابط بأمان» إلا للروابط التي تبدأ بـ http:// أو https:// ويرفض روابط javascript: أو data:.',
+        },
+        {
+          question: 'هل تُرفع صوري أو بث الكاميرا لأي خادم؟',
+          answer:
+            'لا إطلاقًا، تتم قراءة وتحليل الرموز بالكامل داخل ذاكرة المتصفح فقط.',
+        },
+      ],
+    },
+    en: {
+      name: 'QR & Barcode Reader from Images',
+      title: 'QR Code & Barcode Reader from Image or Camera Online Free | Image Solutions',
+      description:
+        'Scan and decode QR codes and 1D/2D barcodes from uploaded images, Ctrl+V paste, or live camera 100% locally—parse URLs, Wi-Fi, vCards, and text safely.',
+      keywords: [
+        'qr code reader from image',
+        'online barcode scanner free',
+        'decode qr code camera',
+        'read wifi qr code browser',
+        'local qr barcode decoder',
+      ],
+      h1: 'Read & Decode QR Codes and Barcodes from Images or Camera',
+      intro:
+        'Upload an image (JPG, PNG, WebP), paste via Ctrl+V, or use your device camera to decode QR codes and standard barcodes locally—extracting safe URLs, Wi-Fi credentials, vCards, and raw text with zero uploads.',
+      steps: [
+        'Upload a QR/barcode photo, paste directly from clipboard, or start live camera scanning.',
+        'The local ZXing engine detects the format and structures URL, Wi-Fi, vCard, or text payloads.',
+        'Copy decoded text in one click or open verified HTTP/HTTPS links safely.',
+      ],
+      faqs: [
+        {
+          question: 'Does it support 1D barcodes in addition to QR codes?',
+          answer:
+            'Yes, it decodes QR, EAN-13, EAN-8, UPC-A/E, Code 128, Code 39, Data Matrix, and more inside any modern browser.',
+        },
+        {
+          question: 'Are dangerous QR link schemes blocked?',
+          answer:
+            'Yes, the Open Safe Link action only renders for verified `http://` and `https://` URLs.',
+        },
+        {
+          question: 'Are uploaded photos or camera frames sent to a server?',
+          answer:
+            'Never. All image decoding and camera scanning execute 100% locally in your browser.',
+        },
+      ],
+    },
+  },
+
   ...SEO_PDF_TOOLS_CONFIG,
   ...SEO_FILE_TOOLS_CONFIG,
+  ...SEO_TEXT_TOOLS_CONFIG,
 };
 
 export const SEO_TOOLS_LIST: SeoToolConfigEntry[] = Object.values(SEO_TOOLS_CONFIG);

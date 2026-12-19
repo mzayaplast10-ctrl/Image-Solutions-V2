@@ -1187,7 +1187,11 @@ export function FileStage4Workbench({
                   type="text"
                   value={expectedHashInput}
                   onChange={(e) => setExpectedHashInput(e.target.value)}
-                  placeholder="e.g. e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  placeholder={
+                    isRtl
+                      ? 'مثال: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+                      : 'e.g. e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+                  }
                   className="min-h-[42px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--btn-primary)] focus:outline-none"
                 />
               </div>
@@ -1537,7 +1541,7 @@ export function FileStage4Workbench({
                       type="text"
                       value={mergeExpectedSha}
                       onChange={(e) => setMergeExpectedSha(e.target.value)}
-                      placeholder="Optional SHA-256 checksum"
+                      placeholder={isRtl ? 'بصمة SHA-256 اختيارية للتحقق' : 'Optional SHA-256 checksum'}
                       className="min-h-[42px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 font-mono text-xs text-[var(--text-primary)]"
                     />
                   </div>

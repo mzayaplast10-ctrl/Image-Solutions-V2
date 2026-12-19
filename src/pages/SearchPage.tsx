@@ -110,7 +110,7 @@ export function SearchPage({ forcedLang }: SearchPageProps = {}) {
             </p>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((item) => (
-                <ToolCard key={item.tool.id} tool={item.tool} />
+                <ToolCard key={item.tool.id} tool={item.tool} langPrefix={forcedLang} />
               ))}
             </div>
           </>
@@ -127,7 +127,7 @@ export function SearchPage({ forcedLang }: SearchPageProps = {}) {
             </p>
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {nearby.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} />
+                <ToolCard key={tool.id} tool={tool} langPrefix={forcedLang} />
               ))}
             </div>
           </div>

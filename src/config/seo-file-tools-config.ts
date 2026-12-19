@@ -1086,4 +1086,419 @@ export const SEO_FILE_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
       ],
     },
   },
+
+  'json-formatter-validator': {
+    slug: 'json-formatter-validator',
+    category: 'files',
+    toolId: 'json-formatter-validator',
+    relatedSlugs: ['yaml-xml-converter', 'csv-to-json', 'text-diff-checker'],
+    ar: {
+      name: 'منسق وفاحص وضغط JSON',
+      title: 'منسق وفاحص JSON أونلاين مجانًا – عرض الشجرة واكتشاف الأخطاء | حلول الصور',
+      description:
+        'نسّق وجمّل وتحقق من صحة ملفات JSON واضغطها (Minify) ورتّب مفاتيحها أبجديًا مع عرض شجرة تفاعلية واكتشاف رقم السطر والعمود للخطأ محليًا 100%.',
+      keywords: [
+        'منسق JSON أونلاين',
+        'فحص أخطاء JSON',
+        'ضغط JSON minify',
+        'عرض شجرة JSON تفاعلية',
+        'json formatter validator online',
+      ],
+      h1: 'منسق وفاحص وضغط ملفات JSON مع عرض الشجرة التفاعلي',
+      intro:
+        'الصق نص JSON أو ارفع ملف .json للتنسيق الفوري (مسافتان، 4 مسافات، أو Tab)، الضغط في سطر واحد، ترتيب المفاتيح أبجديًا، وتحديد رقم السطر والعمود لأي خطأ صياغة محليًا دون رفع بياناتك.',
+      steps: [
+        'الصق بيانات JSON أو ارفع ملف .json من جهازك أو جرّب البيانات النموذجية.',
+        'اختر التنسيق أو الضغط أو ترتيب المفاتيح أبجديًا، أو بدّل إلى وضع عرض الشجرة التفاعلية.',
+        'راجع حالة التحقق وإحصائيات الحجم والمفاتيح ثم انسخ النتيجة أو نزّلها كملف .json.',
+      ],
+      faqs: [
+        {
+          question: 'هل تحدد الأداة موضع خطأ JSON بدقة؟',
+          answer:
+            'نعم، تعرض رسالة واضحة باللون الأحمر تتضمن رقم السطر والعمود وسبب الخطأ مع مقتطف السطر دون تعطل الواجهة.',
+        },
+        {
+          question: 'هل يمكنني ترتيب جميع المفاتيح أبجديًا داخل الكائنات المتداخلة؟',
+          answer:
+            'نعم، يرتب زر الترتيب جميع مفاتيح JSON بشكل متكرر أبجديًا مع الحفاظ على ترتيب عناصر المصفوفات.',
+        },
+        {
+          question: 'هل تُرفع بيانات API أو ملفات الإعدادات لأي خادم؟',
+          answer:
+            'لا نهائيًا، تعمل جميع عمليات الفحص والتنسيق والعرض محليًا 100% داخل متصفحك.',
+        },
+      ],
+    },
+    en: {
+      name: 'JSON Formatter, Validator & Minifier',
+      title: 'JSON Formatter, Validator & Tree Viewer Online Free | Image Solutions',
+      description:
+        'Beautify, validate, minify, sort keys, and inspect JSON in an interactive collapsible tree view with exact line/column error reporting — 100% browser-local.',
+      keywords: [
+        'json formatter validator',
+        'beautify json online free',
+        'json minifier browser',
+        'json tree viewer collapsible',
+        'check json syntax line column',
+      ],
+      h1: 'JSON Formatter, Strict Validator, Minifier & Interactive Tree Viewer',
+      intro:
+        'Paste JSON or upload a `.json` file to beautify (2 spaces, 4 spaces, or Tab), minify into one line, sort keys alphabetically, inspect collapsible tree nodes, and pinpoint exact line/column syntax errors locally.',
+      steps: [
+        'Paste raw JSON, upload a `.json` file, or load the built-in sample payload.',
+        'Beautify, minify, sort keys recursively, or switch to the collapsible Tree View.',
+        'Inspect live byte/key/depth stats, then copy or download the clean `.json` file.',
+      ],
+      faqs: [
+        {
+          question: 'Does the validator pinpoint exact line and column numbers?',
+          answer:
+            'Yes, syntax errors display the exact line number, column number, reason, and offending line snippet without crashing the page.',
+        },
+        {
+          question: 'Does Sort Keys preserve array order?',
+          answer:
+            'Yes, keys are sorted alphabetically across nested objects while array element ordering stays intact.',
+        },
+        {
+          question: 'Are API payloads or config files sent to a server?',
+          answer:
+            'Never—all parsing, formatting, validation, and tree rendering run strictly in your browser.',
+        },
+      ],
+    },
+  },
+
+  'password-generator-checker': {
+    slug: 'password-generator-checker',
+    category: 'files',
+    toolId: 'password-generator-checker',
+    relatedSlugs: ['file-hash-compare', 'protect-unlock-pdf', 'text-encoder-decoder'],
+    ar: {
+      name: 'مولد كلمات المرور القوية وفاحص قوتها',
+      title: 'مولد كلمات المرور القوية وفاحص القوة أونلاين مجانًا | حلول الصور',
+      description:
+        'ولّد كلمات مرور عشوائية وعبارات مرور سهلة الحفظ مشفّرة محليًا عبر Web Crypto وافحص الإنتروبيا ووقت الكسر التقديري دون إرسال أي بيانات للإنترنت.',
+      keywords: [
+        'مولد كلمات مرور قوية',
+        'فاحص قوة كلمة المرور',
+        'توليد كلمة سر عشوائية',
+        'وقت كسر كلمة المرور',
+        'password generator strength checker',
+      ],
+      h1: 'مولد كلمات المرور القوية وعبارات المرور وفاحص القوة محليًا',
+      intro:
+        'أنشئ كلمات مرور عشوائية مشفّرة من 8 إلى 128 حرفًا أو عبارات مرور سهلة الحفظ باستخدام window.crypto.getRandomValues، وافحص قوة أي كلمة مرور ومقياس الإنتروبيا ووقت الكسر التقديري دون اتصال بأي خادم.',
+      steps: [
+        'اختر وضع التوليد (كلمة مرور عشوائية أو عبارة مرور) واضبط الطول والخيارات المطلوبة.',
+        'ولّد من 1 إلى 10 كلمات مرور دفعة واحدة وانسخها بضغطة واحدة.',
+        'اختبر أي كلمة مرور داخل فاحص القوة لمعرفة الإنتروبيا والوقت التقديري لكسرها ونصائح التحسين.',
+      ],
+      faqs: [
+        {
+          question: 'كيف تضمن الأداة عشوائية حقيقية وآمنة لكلمات المرور؟',
+          answer:
+            'تعتمد حصريًا على واجهة التشفير الآمنة في المتصفح window.crypto.getRandomValues مع خوارزمية إزالة الانحياز (Rejection Sampling).',
+        },
+        {
+          question: 'هل يتم حفظ أو إرسال كلمات المرور لأي خادم؟',
+          answer:
+            'لا نهائيًا، يعمل المولد والفاحص محليًا 100% داخل ذاكرة متصفحك فقط دون تخزين أو اتصال خارجي.',
+        },
+        {
+          question: 'ما هو وضع عبارة المرور سهلة الحفظ (Passphrase)؟',
+          answer:
+            'يولّد من 4 إلى 8 كلمات عشوائية مفصولة بشرطة يسهل تذكرها وكتابتها مع إمكانية تكبير الحروف وإضافة رقم لرفع الأمان.',
+        },
+      ],
+    },
+    en: {
+      name: 'Strong Password Generator & Strength Checker',
+      title: 'Strong Password Generator, Passphrase & Crack-Time Checker | Image Solutions',
+      description:
+        'Generate cryptographically secure random passwords (8–128 chars) or memorable passphrases locally via Web Crypto and measure entropy and crack time.',
+      keywords: [
+        'strong password generator',
+        'password strength checker',
+        'passphrase generator online',
+        'password entropy crack time',
+        'web crypto password maker',
+      ],
+      h1: 'Cryptographic Password Generator, Passphrases & Crack-Time Checker',
+      intro:
+        'Create truly random passwords (8–128 characters) or hyphenated memorable passphrases powered strictly by window.crypto.getRandomValues, and audit any password’s entropy bits and realistic brute-force crack time locally.',
+      steps: [
+        'Pick Random Password or Memorable Passphrase mode and configure length/character options.',
+        'Generate 1 to 10 secure passwords at once and copy any entry in one click.',
+        'Type or paste any password in the Strength Checker to inspect entropy bits, crack time, and tips.',
+      ],
+      faqs: [
+        {
+          question: 'Does the generator use cryptographically secure randomness?',
+          answer:
+            'Yes—it exclusively uses `window.crypto.getRandomValues` with rejection sampling to eliminate modulo bias.',
+        },
+        {
+          question: 'Are generated or checked passwords ever sent over the network?',
+          answer:
+            'Never. Everything runs 100% inside browser memory with zero logging or server calls.',
+        },
+        {
+          question: 'How is estimated crack time calculated?',
+          answer:
+            'Using realistic effective entropy (penalizing common words, repeats, and sequences) against an offline GPU rig trying 10 billion guesses per second.',
+        },
+      ],
+    },
+  },
+
+  'unix-timestamp-converter': {
+    slug: 'unix-timestamp-converter',
+    category: 'files',
+    toolId: 'unix-timestamp-converter',
+    relatedSlugs: ['json-formatter-validator', 'sql-converter', 'password-generator-checker'],
+    ar: {
+      name: 'محول الطوابع الزمنية والتوقيت',
+      title: 'محول Unix Timestamp إلى تاريخ ووقت والعكس مجانًا | حلول الملفات',
+      description:
+        'اعرض Unix Timestamp الحالي بالثواني والملي ثانية وحوّل أي طابع زمني إلى تاريخ UTC ومحلي ووقت نسبي (منذ 3 أيام) والعكس محليًا 100%.',
+      keywords: [
+        'محول unix timestamp',
+        'تحويل timestamp إلى تاريخ',
+        'تحويل التاريخ إلى epoch',
+        'الوقت الحالي بالثواني',
+        'unix timestamp converter online',
+      ],
+      h1: 'محول الطوابع الزمنية (Unix Timestamp ↔ Date/Time) المباشر',
+      intro:
+        'تابع الوقت الحالي بصيغة Unix Epoch بالثواني والملي ثانية مع نسخ فوري، وحوّل أي طابع زمني إلى تاريخ UTC ومحلي ونسبي أو حوّل أي تاريخ إلى Timestamp محليًا بدقة.',
+      steps: [
+        'انسخ Unix Timestamp الحالي بالثواني أو الملي ثانية أو أوقفه مؤقتًا.',
+        'أدخل أي رقم Timestamp لتحويله إلى تاريخ ISO وUTC ومحلي ووقت نسبي.',
+        'استخدم اللوحة المقابلة لتحويل أي تاريخ ووقت إلى Unix Seconds وMilliseconds.',
+      ],
+      faqs: [
+        {
+          question: 'هل يكتشف المحول تلقائيًا الثواني مقابل الملي ثانية؟',
+          answer:
+            'نعم، يميز تلقائيًا بين الأرقام من 10 خانات (ثوانٍ) و13 خانة (ملي ثانية) مع إمكانية التحديد اليدوي.',
+        },
+        {
+          question: 'هل يدعم عرض الوقت النسبي مثل «منذ 3 أيام»؟',
+          answer:
+            'نعم، يحسب الفارق الزمني ويعرضه بالعربية والإنجليزية للماضي والمستقبل.',
+        },
+        {
+          question: 'هل يدعم التحويل بتوقيت UTC أو التوقيت المحلي؟',
+          answer:
+            'نعم، يمكنك التبديل بين تفسير التاريخ المدخل كتوقيت محلي أو توقيت عالمي UTC.',
+        },
+      ],
+    },
+    en: {
+      name: 'Unix Timestamp Converter',
+      title: 'Unix Timestamp Converter – Epoch Seconds/ms ↔ Date & UTC | File Solutions',
+      description:
+        'View the live Unix Epoch timestamp in seconds and milliseconds and convert any timestamp to UTC, local, and relative time (or vice versa) 100% locally.',
+      keywords: [
+        'unix timestamp converter',
+        'epoch to date online',
+        'date to unix timestamp',
+        'current unix time seconds',
+        'milliseconds timestamp utc',
+      ],
+      h1: 'Live Unix Timestamp (Epoch) ↔ Date & UTC Converter',
+      intro:
+        'Track the live Unix clock in seconds and milliseconds with one-click copy, convert any timestamp into readable UTC, Local, ISO-8601, and relative time, or convert dates back into epoch numbers.',
+      steps: [
+        'Copy the live current Unix timestamp in seconds or milliseconds—pause anytime.',
+        'Enter a timestamp to auto-detect seconds vs ms and view UTC, local, and relative output.',
+        'Use the Date → Timestamp panel with UTC or Local toggle to generate exact epoch values.',
+      ],
+      faqs: [
+        {
+          question: 'Does it auto-detect seconds vs milliseconds?',
+          answer:
+            'Yes, 10-digit values are parsed as seconds and 12+ digit values as milliseconds automatically, with manual override.',
+        },
+        {
+          question: 'Can I convert dates before 1970 (negative timestamps)?',
+          answer:
+            'Yes, negative Unix timestamps are supported cleanly.',
+        },
+        {
+          question: 'Does conversion depend on a backend server?',
+          answer:
+            'No, all epoch math runs strictly locally inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'fake-test-data-generator': {
+    slug: 'fake-test-data-generator',
+    category: 'files',
+    toolId: 'fake-test-data-generator',
+    relatedSlugs: ['json-formatter-validator', 'sql-converter', 'csv-to-json'],
+    ar: {
+      name: 'مولد البيانات التجريبية للمطورين',
+      title: 'مولد البيانات التجريبية JSON وCSV وSQL مجانًا | حلول الملفات',
+      description:
+        'ولّد من 1 إلى 100 سجل بيانات وهمية واقعية (أسماء، إيميلات، هواتف، مدن، شركات، UUID، تواريخ) محليًا وصدّرها فورًا بصيغة JSON أو CSV أو SQL INSERT.',
+      keywords: [
+        'مولد بيانات تجريبية',
+        'بيانات وهمية للاختبار',
+        'توليد json csv sql وهمي',
+        'مولد uuid وأسماء تجريبية',
+        'fake test data generator',
+      ],
+      h1: 'مولد البيانات التجريبية للمطورين (JSON / CSV / SQL INSERT)',
+      intro:
+        'أنشئ بيانات اختبار واقعية بالعربية أو الإنجليزية أو مختلطة لقواعد البيانات وواجهات API محليًا 100% — مع اختيار الحقول وعدد السجلات (1 إلى 100) والتصدير الفوري.',
+      steps: [
+        'حدد عدد السجلات (من 1 إلى 100) ولغة البيانات (عربي، إنجليزي، أو مختلط).',
+        'فعّل أو ألغِ الحقول المطلوبة (UUID، الاسم، الإيميل، الهاتف، المدينة، الشركة، التاريخ).',
+        'عاين النتيجة في الجدول ثم انسخ أو نزّل ملف JSON أو CSV أو SQL INSERT فورًا.',
+      ],
+      faqs: [
+        {
+          question: 'هل الإيميلات والأرقام المولّدة حقيقية أم آمنة للاختبار؟',
+          answer:
+            'كل البيانات وهمية وآمنة تمامًا وتستخدم نطاقات محجوزة للاختبار مثل example.com.',
+        },
+        {
+          question: 'هل يدعم التصدير المباشر كأوامر SQL INSERT؟',
+          answer:
+            'نعم، يمكنك تحديد اسم الجدول وتنزيل ملف .sql يحتوي أوامر INSERT جاهزة للتنفيذ.',
+        },
+        {
+          question: 'هل تعمل الأداة بدون اتصال بالإنترنت أو خادم؟',
+          answer:
+            'نعم، يتم توليد وتصدير جميع السجلات محليًا 100% داخل متصفحك.',
+        },
+      ],
+    },
+    en: {
+      name: 'Fake Test Data Generator',
+      title: 'Fake Test Data Generator – Mock JSON, CSV & SQL INSERT Free | File Solutions',
+      description:
+        'Generate 1 to 100 realistic mock records (names, emails, phones, cities, companies, UUIDs, dates) locally and export straight to JSON, CSV, or SQL INSERT.',
+      keywords: [
+        'fake test data generator',
+        'mock json csv sql generator',
+        'dummy user data arabic english',
+        'generate uuid test records',
+        'sql insert seed generator',
+      ],
+      h1: 'Local Fake Test Data Generator for Developers (JSON / CSV / SQL)',
+      intro:
+        'Create realistic Arabic, English, or mixed seed records (1–100 rows) with UUIDs, names, emails, phones, cities, companies, and dates right inside your browser—export ready for APIs and databases.',
+      steps: [
+        'Pick record count (1–100), data locale (Arabic, English, or Mixed), and SQL table name.',
+        'Toggle the fields you need: UUID, name, email, phone, city, company, and date.',
+        'Preview inside Table View, then copy or download JSON, CSV, or SQL INSERT.',
+      ],
+      faqs: [
+        {
+          question: 'Are generated emails safe to use in QA environments?',
+          answer:
+            'Yes—emails exclusively use reserved test domains like `example.com` and `test.local`.',
+        },
+        {
+          question: 'Does exported CSV support Arabic names in Excel?',
+          answer:
+            'Yes, CSV downloads include a UTF-8 BOM header so Excel opens Arabic characters cleanly.',
+        },
+        {
+          question: 'Is any generated dataset sent to a remote API?',
+          answer:
+            'Never—all mock records are synthesized strictly locally inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'csv-list-cleaner': {
+    slug: 'csv-list-cleaner',
+    category: 'files',
+    toolId: 'csv-list-cleaner',
+    relatedSlugs: ['csv-to-excel', 'csv-to-json', 'fake-test-data-generator'],
+    ar: {
+      name: 'منظف ومزيل تكرارات قوائم CSV و Excel',
+      title: 'إزالة التكرارات وتنظيف قوائم CSV و Excel مجانًا محليًا | حلول الملفات',
+      description:
+        'ارفع ملف CSV أو Excel أو الصق البيانات لإزالة الصفوف المكررة حسب أي عمود، وحذف الصفوف الفارغة وتوحيد المسافات، مع تقرير مفصل وتصدير CSV وXLSX.',
+      keywords: [
+        'إزالة تكرارات Excel',
+        'تنظيف ملف CSV أونلاين',
+        'حذف الصفوف المكررة',
+        'توحيد المسافات في الجداول',
+        'csv deduplicator cleaner',
+      ],
+      h1: 'منظف ومزيل تكرارات قوائم CSV و Excel (XLSX) محليًا',
+      intro:
+        'أداة سريعة للموظفين والمسوقين لتنظيف قوائم العملاء والبريد الإلكتروني وأرقام الهواتف وإزالة التكرارات والصفوف الفارغة وتصدير جدول نظيف جاهز فورًا.',
+      steps: [
+        'ارفع ملف CSV أو TSV أو XLSX أو الصق القائمة مباشرة في مساحة الإدخال.',
+        'اختر العمود المرجعي لإزالة التكرار (مثل البريد أو الهاتف أو الصف بالكامل) وفعل خيارات حذف الفارغ وتوحيد المسافات.',
+        'راجع تقرير عدد السجلات المحذوفة ثم حمل القائمة النظيفة بصيغة CSV (UTF-8 BOM) أو Excel (.xlsx).',
+      ],
+      faqs: [
+        {
+          question: 'هل تتعرف الأداة على الأرقام العربية واللاتينية أثناء كشف التكرار؟',
+          answer:
+            'نعم، يمكنك تفعيل خيار توحيد الأرقام العربية الهندية (٠١٢) مع اللاتينية (012) لاكتشاف أرقام الهواتف المكررة بدقة.',
+        },
+        {
+          question: 'هل يعمل ملف CSV الناتج مع Excel باللغة العربية؟',
+          answer:
+            'نعم، يُضاف وسم UTF-8 BOM تلقائيًا حتى تفتح جميع الحروف العربية في Excel بدون رموز مشوهة.',
+        },
+        {
+          question: 'هل تُرفع قوائم عملائي أو بياناتي إلى أي خادم؟',
+          answer:
+            'لا مطلقًا؛ تتم قراءة الملف وتنظيفه وتصديره محليًا 100% داخل متصفحك.',
+        },
+      ],
+    },
+    en: {
+      name: 'CSV & Excel List Cleaner & Deduplicator',
+      title: 'Free CSV & Excel Duplicate Remover & List Cleaner | File Solutions',
+      description:
+        'Upload CSV/XLSX files or paste lists to remove duplicates by any column, drop blank rows, trim extra spaces, view removal stats, and export clean CSV or XLSX.',
+      keywords: [
+        'csv duplicate remover',
+        'excel list cleaner online',
+        'deduplicate spreadsheet rows',
+        'trim whitespace csv tool',
+        'remove blank rows xlsx',
+      ],
+      h1: 'CSV & Excel List Cleaner & Duplicate Row Remover',
+      intro:
+        'Clean marketing lists, CRM exports, and spreadsheets locally by removing duplicate rows on any chosen column, stripping blank lines, and exporting crisp CSV or XLSX files.',
+      steps: [
+        'Upload a CSV, TSV, or XLSX file or paste your delimited rows directly into the input box.',
+        'Pick the deduplication key column (or full row), choose keep-first or keep-last, and toggle blank-row and whitespace cleanup.',
+        'Review the live cleanup report and download your clean list as UTF-8 BOM CSV or Excel (.xlsx).',
+      ],
+      faqs: [
+        {
+          question: 'Can I deduplicate strictly by email or phone column?',
+          answer:
+            'Yes—select any specific column header from the dropdown, or compare the entire row across all columns.',
+        },
+        {
+          question: 'Does it preserve Arabic text when opening in Microsoft Excel?',
+          answer:
+            'Yes—CSV exports include a UTF-8 BOM and XLSX exports automatically set right-to-left sheet layout for Arabic data.',
+        },
+        {
+          question: 'Are uploaded spreadsheets sent to a remote server?',
+          answer:
+            'Never—parsing, deduplication, and exporting run strictly client-side in your browser.',
+        },
+      ],
+    },
+  },
 };

@@ -75,7 +75,7 @@ export function ConvertWorkbench({
   initialTargetFormat,
   sourceFormatHint,
 }: ConvertWorkbenchProps = {}) {
-  const { t } = useApp();
+  const { lang, t } = useApp();
   const dropRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const origCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -1164,7 +1164,7 @@ export function ConvertWorkbench({
                   {t('ملاحظات التحويل التلقائية:', 'Conversion Notices:')}
                 </div>
                 <ul className="space-y-1 ps-4 list-disc text-[11px]">
-                  {(t('ar', 'en') === 'ar' ? activeResult.warningsAr : activeResult.warningsEn).map(
+                  {(lang === 'ar' ? activeResult.warningsAr : activeResult.warningsEn).map(
                     (w, idx) => (
                       <li key={idx}>{w}</li>
                     )

@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:unit": "node --experimental-strip-types --test tests/searchAndImage.test.ts tests/urlSecurity.test.ts tests/transformMath.test.ts tests/pixelFilters.test.ts tests/compareMath.test.ts tests/drawAndSelection.test.ts tests/designAndCollage.test.ts tests/universalConverter.test.ts tests/batchEngine.test.ts tests/madyProject.test.ts tests/toolsSeoIntegrity.test.ts tests/aiGovernance.test.ts tests/pdfPagesEngine.test.ts tests/pdfImagesEngine.test.ts tests/pdfOptimizeEngine.test.ts tests/pdfEditorEngine.test.ts tests/pdfExtractEngine.test.ts tests/pdfSecurityEngine.test.ts tests/pdfOfficeEngine.test.ts tests/fileSimpleEngine.test.ts tests/fileOfficeEngine.test.ts tests/multilingualTextEngine.test.ts tests/fileStage3Engine.test.ts tests/fileStage4Engine.test.ts tests/exifAndColorEngines.test.ts tests/faviconAndSolidBgEngines.test.ts tests/shadowAndGridEngines.test.ts tests/sketchAndQrEngines.test.ts tests/compareAndBase64Engines.test.ts"
+    "test:unit": "node --experimental-strip-types --test tests/searchAndImage.test.ts tests/urlSecurity.test.ts tests/transformMath.test.ts tests/pixelFilters.test.ts tests/compareMath.test.ts tests/drawAndSelection.test.ts tests/designAndCollage.test.ts tests/universalConverter.test.ts tests/batchEngine.test.ts tests/madyProject.test.ts tests/toolsSeoIntegrity.test.ts tests/aiGovernance.test.ts tests/pdfPagesEngine.test.ts tests/pdfImagesEngine.test.ts tests/pdfOptimizeEngine.test.ts tests/pdfEditorEngine.test.ts tests/pdfExtractEngine.test.ts tests/pdfSecurityEngine.test.ts tests/pdfOfficeEngine.test.ts tests/fileSimpleEngine.test.ts tests/fileOfficeEngine.test.ts tests/multilingualTextEngine.test.ts tests/fileStage3Engine.test.ts tests/fileStage4Engine.test.ts tests/exifAndColorEngines.test.ts tests/faviconAndSolidBgEngines.test.ts tests/shadowAndGridEngines.test.ts tests/sketchAndQrEngines.test.ts tests/compareAndBase64Engines.test.ts tests/siteImageAuditEngine.test.ts tests/imageToLinkEngine.test.ts tests/textSolutionsEngine.test.ts tests/textStage2Engine.test.ts tests/jsonToolAndFlatten.test.ts tests/passwordEngine.test.ts tests/fourGlobalTools.test.ts tests/fourDailyTools.test.ts tests/productionAudit.test.ts"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
@@ -21,6 +21,8 @@
     "@tesseract.js-data/eng": "^1.0.0",
     "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-react": "^6.1.1",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "jszip": "^3.10.2",

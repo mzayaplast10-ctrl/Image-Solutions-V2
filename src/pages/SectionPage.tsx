@@ -80,11 +80,18 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
   const upcomingTools = tools.filter((tool) => tool.status !== 'available');
 
   const categories = Array.from(
-    new Map(tools.map((tool) => [tool.categoryEn, { ar: tool.categoryAr, en: tool.categoryEn }])).values()
+    new Map(
+      tools.map((tool) => {
+        const key = lang === 'ar' ? tool.categoryAr : tool.categoryEn;
+        return [key, { key, ar: tool.categoryAr, en: tool.categoryEn }];
+      })
+    ).values()
   );
 
   const filterList = (list: typeof tools) =>
-    categoryFilter === 'all' ? list : list.filter((tool) => tool.categoryEn === categoryFilter);
+    categoryFilter === 'all'
+      ? list
+      : list.filter((tool) => (lang === 'ar' ? tool.categoryAr : tool.categoryEn) === categoryFilter);
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 md:px-8">
@@ -130,11 +137,11 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
           </button>
           {categories.map((c) => (
             <button
-              key={c.en}
+              key={c.key}
               type="button"
-              onClick={() => setCategoryFilter(c.en)}
+              onClick={() => setCategoryFilter(c.key)}
               className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold ${
-                categoryFilter === c.en
+                categoryFilter === c.key
                   ? 'bg-[var(--btn-primary)] text-white'
                   : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
               }`}
@@ -153,7 +160,7 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filterList(availableTools).map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
+              <ToolCard key={tool.id} tool={tool} langPrefix={forcedLang} />
             ))}
           </div>
         </section>
@@ -186,7 +193,7 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
             </div>
             <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filterList(upcomingTools).map((tool) => (
-                <ToolCard key={tool.id} tool={tool} />
+                <ToolCard key={tool.id} tool={tool} langPrefix={forcedLang} />
               ))}
             </div>
           </div>
