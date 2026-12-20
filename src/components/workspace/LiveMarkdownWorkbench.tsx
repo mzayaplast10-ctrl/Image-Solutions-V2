@@ -26,6 +26,8 @@ import {
   type InlineToken,
   type MdBlock,
 } from '../../lib/markdownEditorEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 
 function renderInlineReact(tokens: InlineToken[], keyPrefix: string): React.ReactNode {
   return tokens.map((tok, i) => {
@@ -147,7 +149,14 @@ function renderBlockReact(block: MdBlock, key: string): React.ReactNode {
 export function LiveMarkdownWorkbench() {
   const { lang, t } = useApp();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const [markdown, setMarkdown] = useState<string>(lang === 'ar' ? DEFAULT_MARKDOWN_AR : DEFAULT_MARKDOWN_EN);
+  const initialMd = lang === 'ar' ? DEFAULT_MARKDOWN_AR : DEFAULT_MARKDOWN_EN;
+  const mdHistory = useHistory<string>(initialMd, {
+    maxSteps: 20,
+    debounceMs: 280,
+    allowInTextInputs: true,
+  });
+  const markdown = mdHistory.state;
+  const setMarkdown = mdHistory.set;
   const [docDir, setDocDir] = useState<'rtl' | 'ltr'>(lang === 'ar' ? 'rtl' : 'ltr');
   const [copiedHtml, setCopiedHtml] = useState(false);
 
@@ -161,7 +170,7 @@ export function LiveMarkdownWorkbench() {
     const end = el.selectionEnd ?? markdown.length;
     const selected = markdown.slice(start, end) || fallback;
     const next = `${markdown.slice(0, start)}${before}${selected}${after}${markdown.slice(end)}`;
-    setMarkdown(next);
+    setMarkdown(next, { immediate: true });
     window.requestAnimationFrame(() => {
       el.focus();
       const cursor = start + before.length + selected.length;
@@ -230,7 +239,7 @@ export function LiveMarkdownWorkbench() {
             type="button"
             title={t('مسح المحتوى', 'Clear')}
             aria-label={t('مسح المحتوى', 'Clear')}
-            onClick={() => setMarkdown('')}
+            onClick={() => setMarkdown('', { immediate: true })}
             className="inline-flex h-9 min-w-[36px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2 text-[var(--text-secondary)] hover:text-rose-500"
           >
             <Trash2 className="h-4 w-4" />
@@ -312,6 +321,22 @@ export function LiveMarkdownWorkbench() {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5">
+        <span className="text-xs text-[var(--text-secondary)]">
+          {t('يدعم حتى 20 خطوة تراجع وإعادة (Ctrl+Z / Ctrl+Y)', 'Supports up to 20 Undo/Redo steps (Ctrl+Z / Ctrl+Y)')}
+        </span>
+        <HistoryControls
+          canUndo={mdHistory.canUndo}
+          canRedo={mdHistory.canRedo}
+          onUndo={mdHistory.undo}
+          onRedo={mdHistory.redo}
+          historyCount={mdHistory.historyCount}
+          futureCount={mdHistory.futureCount}
+          onReset={() => setMarkdown(initialMd, { immediate: true })}
+          compact
+        />
       </div>
     </div>
   );

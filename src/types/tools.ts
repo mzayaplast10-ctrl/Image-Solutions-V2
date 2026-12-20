@@ -1,4 +1,4 @@
-export type SectionId = 'image' | 'pdf' | 'file' | 'text';
+export type SectionId = 'image' | 'pdf' | 'file' | 'text' | 'excel';
 
 export type ToolStatus = 'available' | 'beta' | 'upcoming';
 
@@ -114,7 +114,17 @@ export interface ToolDefinition {
     | 'pdf-invoice-quote'
     | 'pdf-cv-builder'
     | 'file-csv-list-cleaner'
-    | 'text-live-markdown';
+    | 'text-live-markdown'
+    | 'file-video-to-audio'
+    | 'text-url-jwt-inspector'
+    | 'image-whatsapp-sticker'
+    | 'image-photo-colorizer'
+    | 'image-passport-photo'
+    | 'image-gif-maker'
+    | 'image-signature-maker'
+    | 'file-audio-trimmer'
+    | 'image-tear-off-flyer'
+    | 'excel-table-studio';
   stepsAr: string[];
   stepsEn: string[];
   featuresAr: string[];

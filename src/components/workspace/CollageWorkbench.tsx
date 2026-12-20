@@ -40,7 +40,37 @@ import {
 } from '../../lib/projectBrowserBridge.ts';
 import { UploadSourceMenu } from '../upload/UploadSourceMenu.tsx';
 import { ExportResultModal, type AdvancedExportFormat } from './ExportResultModal.tsx';
+import { HistoryControls } from './HistoryControls.tsx';
 import { ProjectSaveOpenBar } from './ProjectSaveOpenBar.tsx';
+import { useHistory } from '../../hooks/useHistory.ts';
+
+interface CollageStyleState {
+  layoutId: CollageLayoutId;
+  canvasW: number;
+  canvasH: number;
+  gap: number;
+  padding: number;
+  cornerRadius: number;
+  bgColor: string;
+  useGradient: boolean;
+  bgGradientEnd: string;
+  exportFormat: ExportFormat;
+  exportQuality: number;
+}
+
+const DEFAULT_COLLAGE_STYLE: CollageStyleState = {
+  layoutId: 'grid-2x2',
+  canvasW: 1200,
+  canvasH: 1200,
+  gap: 16,
+  padding: 20,
+  cornerRadius: 18,
+  bgColor: '#12101A',
+  useGradient: true,
+  bgGradientEnd: '#3C054F',
+  exportFormat: 'image/png',
+  exportQuality: 0.9,
+};
 
 const SAMPLE_SET = [
   { src: '/src/assets/images/sample_architecture_photo_1797357888687.jpg', name: 'Architecture' },
@@ -87,17 +117,40 @@ export function CollageWorkbench() {
     origPanY: number;
   } | null>(null);
 
-  const [layoutId, setLayoutId] = useState<CollageLayoutId>('grid-2x2');
-  const [canvasW, setCanvasW] = useState<number>(1200);
-  const [canvasH, setCanvasH] = useState<number>(1200);
-  const [gap, setGap] = useState<number>(16);
-  const [padding, setPadding] = useState<number>(20);
-  const [cornerRadius, setCornerRadius] = useState<number>(18);
-  const [bgColor, setBgColor] = useState<string>('#12101A');
-  const [useGradient, setUseGradient] = useState<boolean>(true);
-  const [bgGradientEnd, setBgGradientEnd] = useState<string>('#3C054F');
-  const [exportFormat, setExportFormat] = useState<ExportFormat>('image/png');
-  const [exportQuality, setExportQuality] = useState<number>(0.9);
+  const styleHistory = useHistory<CollageStyleState>(DEFAULT_COLLAGE_STYLE, {
+    maxSteps: 20,
+    debounceMs: 220,
+  });
+  const {
+    layoutId,
+    canvasW,
+    canvasH,
+    gap,
+    padding,
+    cornerRadius,
+    bgColor,
+    useGradient,
+    bgGradientEnd,
+    exportFormat,
+    exportQuality,
+  } = styleHistory.state;
+
+  const setLayoutId = (v: CollageLayoutId) =>
+    styleHistory.set((p) => ({ ...p, layoutId: v }), { immediate: true });
+  const setCanvasW = (v: number) =>
+    styleHistory.set((p) => ({ ...p, canvasW: v }), { immediate: true });
+  const setCanvasH = (v: number) =>
+    styleHistory.set((p) => ({ ...p, canvasH: v }), { immediate: true });
+  const setGap = (v: number) => styleHistory.set((p) => ({ ...p, gap: v }));
+  const setPadding = (v: number) => styleHistory.set((p) => ({ ...p, padding: v }));
+  const setCornerRadius = (v: number) => styleHistory.set((p) => ({ ...p, cornerRadius: v }));
+  const setBgColor = (v: string) => styleHistory.set((p) => ({ ...p, bgColor: v }));
+  const setUseGradient = (v: boolean) =>
+    styleHistory.set((p) => ({ ...p, useGradient: v }), { immediate: true });
+  const setBgGradientEnd = (v: string) => styleHistory.set((p) => ({ ...p, bgGradientEnd: v }));
+  const setExportFormat = (v: ExportFormat) =>
+    styleHistory.set((p) => ({ ...p, exportFormat: v }), { immediate: true });
+  const setExportQuality = (v: number) => styleHistory.set((p) => ({ ...p, exportQuality: v }));
 
   const [slots, setSlots] = useState<Array<CollageSlotItem | null>>([null, null, null, null]);
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<number | null>(null);
@@ -455,20 +508,24 @@ export function CollageWorkbench() {
         }
       }
 
-      setLayoutId(payload.layoutId);
-      setCanvasW(payload.canvasW);
-      setCanvasH(payload.canvasH);
-      setGap(payload.gap);
-      setPadding(payload.padding);
-      setCornerRadius(payload.cornerRadius);
-      setBgColor(payload.bgColor);
-      setUseGradient(payload.useGradient);
-      setBgGradientEnd(payload.bgGradientEnd);
+      styleHistory.reset({
+        layoutId: payload.layoutId,
+        canvasW: payload.canvasW,
+        canvasH: payload.canvasH,
+        gap: payload.gap,
+        padding: payload.padding,
+        cornerRadius: payload.cornerRadius,
+        bgColor: payload.bgColor,
+        useGradient: payload.useGradient,
+        bgGradientEnd: payload.bgGradientEnd,
+        exportFormat: 'image/png',
+        exportQuality: 0.9,
+      });
       setSlots(restoredSlots);
       setSelectedSlotIdx(null);
       setSwapSourceIdx(null);
     },
-    []
+    [styleHistory.reset]
   );
 
   useEffect(() => {
@@ -645,15 +702,27 @@ export function CollageWorkbench() {
             </div>
           </div>
 
-          {/* Bottom Metrics Bar */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-secondary)] font-mono-tabular">
-            <span>
-              {t('الخلايا الممتلئة:', 'Filled Slots:')} {filledCount}/{activeLayout.slotCount}
-            </span>
-            <span>
-              {canvasW}×{canvasH} px · {exportFormat.replace('image/', '').toUpperCase()}
-              {estimatedBytes > 0 ? ` · ~${formatBytes(estimatedBytes)}` : ''}
-            </span>
+          {/* Bottom Metrics & Undo/Redo Bar */}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-secondary)]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tabular">
+              <span>
+                {t('الخلايا الممتلئة:', 'Filled Slots:')} {filledCount}/{activeLayout.slotCount}
+              </span>
+              <span>
+                {canvasW}×{canvasH} px · {exportFormat.replace('image/', '').toUpperCase()}
+                {estimatedBytes > 0 ? ` · ~${formatBytes(estimatedBytes)}` : ''}
+              </span>
+            </div>
+            <HistoryControls
+              canUndo={styleHistory.canUndo}
+              canRedo={styleHistory.canRedo}
+              onUndo={styleHistory.undo}
+              onRedo={styleHistory.redo}
+              historyCount={styleHistory.historyCount}
+              futureCount={styleHistory.futureCount}
+              onReset={() => styleHistory.set(DEFAULT_COLLAGE_STYLE, { immediate: true })}
+              compact
+            />
           </div>
         </div>
 

@@ -21,6 +21,8 @@ import {
   type MockupFrameStyle,
   type ShadowMockupSettings,
 } from '../../lib/shadowMockupEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 import { UploadSourceMenu } from '../upload/UploadSourceMenu.tsx';
 
 function createBuiltInScreenshotSampleUrl(): string {
@@ -226,7 +228,12 @@ export function ShadowMockupWorkbench() {
   const [sourceName, setSourceName] = useState('');
   const [sourceDims, setSourceDims] = useState<{ w: number; h: number } | null>(null);
   const [outputDims, setOutputDims] = useState<{ w: number; h: number } | null>(null);
-  const [settings, setSettings] = useState<ShadowMockupSettings>(DEFAULT_SHADOW_MOCKUP_SETTINGS);
+  const settingsHistory = useHistory<ShadowMockupSettings>(DEFAULT_SHADOW_MOCKUP_SETTINGS, {
+    maxSteps: 20,
+    debounceMs: 220,
+  });
+  const settings = settingsHistory.state;
+  const setSettings = settingsHistory.set;
   const [exportFormat, setExportFormat] = useState<'image/png' | 'image/jpeg' | 'image/webp'>('image/png');
   const [exportQuality, setExportQuality] = useState(0.95);
   const [estimatedBytes, setEstimatedBytes] = useState<number | null>(null);
@@ -456,7 +463,7 @@ export function ShadowMockupWorkbench() {
               </div>
               <button
                 type="button"
-                onClick={() => setSettings(DEFAULT_SHADOW_MOCKUP_SETTINGS)}
+                onClick={() => setSettings(DEFAULT_SHADOW_MOCKUP_SETTINGS, { immediate: true })}
                 className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -838,11 +845,25 @@ export function ShadowMockupWorkbench() {
               />
             </div>
 
-            {sourceDims && (
-              <p className="mt-3 font-mono-tabular text-xs text-[var(--text-secondary)]">
-                {sourceName} · {t('أبعاد الأصل:', 'Source:')} {sourceDims.w}×{sourceDims.h} px
-              </p>
-            )}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              {sourceDims ? (
+                <p className="font-mono-tabular text-xs text-[var(--text-secondary)]">
+                  {sourceName} · {t('أبعاد الأصل:', 'Source:')} {sourceDims.w}×{sourceDims.h} px
+                </p>
+              ) : (
+                <span />
+              )}
+              <HistoryControls
+                canUndo={settingsHistory.canUndo}
+                canRedo={settingsHistory.canRedo}
+                onUndo={settingsHistory.undo}
+                onRedo={settingsHistory.redo}
+                historyCount={settingsHistory.historyCount}
+                futureCount={settingsHistory.futureCount}
+                onReset={() => setSettings(DEFAULT_SHADOW_MOCKUP_SETTINGS, { immediate: true })}
+                compact
+              />
+            </div>
           </div>
         </div>
       </div>

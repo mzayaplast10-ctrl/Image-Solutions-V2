@@ -88,3 +88,67 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  body.excel-printing {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.excel-printing * {
+    visibility: hidden !important;
+  }
+
+  body.excel-printing #excel-print-area,
+  body.excel-printing #excel-print-area * {
+    visibility: visible !important;
+  }
+
+  body.excel-printing #excel-print-area {
+    position: absolute !important;
+    inset-inline-start: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  body.excel-printing #excel-print-area .excel-print-scroll {
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body.excel-printing #excel-print-area .excel-no-print {
+    display: none !important;
+  }
+
+  body.excel-printing #excel-print-area table {
+    width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+  }
+
+  body.excel-printing #excel-print-area td {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  body.excel-printing #excel-print-area td::after {
+    display: none !important;
+  }
+
+  body.excel-printing #excel-print-area thead {
+    display: table-header-group;
+  }
+
+  body.excel-printing #excel-print-area tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

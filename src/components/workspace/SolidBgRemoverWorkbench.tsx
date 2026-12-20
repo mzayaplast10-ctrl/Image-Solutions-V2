@@ -18,7 +18,29 @@ import {
   rgbToHex,
   type RgbColor,
 } from '../../lib/solidBgRemoverEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 import { UploadSourceMenu } from '../upload/UploadSourceMenu.tsx';
+
+interface SolidBgParams {
+  targetColor: RgbColor;
+  hexInput: string;
+  tolerance: number;
+  feather: number;
+  defringe: number;
+  contiguousOnly: boolean;
+  seedPoint: { x: number; y: number } | null;
+}
+
+const DEFAULT_SOLID_BG_PARAMS: SolidBgParams = {
+  targetColor: { r: 255, g: 255, b: 255 },
+  hexInput: '#FFFFFF',
+  tolerance: 34,
+  feather: 12,
+  defringe: 35,
+  contiguousOnly: true,
+  seedPoint: null,
+};
 
 function buildStudioWhiteSampleSvg(): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
@@ -52,13 +74,22 @@ export function SolidBgRemoverWorkbench() {
 
   const [imageName, setImageName] = useState('');
   const [imageDims, setImageDims] = useState<{ w: number; h: number } | null>(null);
-  const [targetColor, setTargetColor] = useState<RgbColor>({ r: 255, g: 255, b: 255 });
-  const [hexInput, setHexInput] = useState('#FFFFFF');
-  const [tolerance, setTolerance] = useState(34);
-  const [feather, setFeather] = useState(12);
-  const [defringe, setDefringe] = useState(35);
-  const [contiguousOnly, setContiguousOnly] = useState(true);
-  const [seedPoint, setSeedPoint] = useState<{ x: number; y: number } | null>(null);
+  const bgHistory = useHistory<SolidBgParams>(DEFAULT_SOLID_BG_PARAMS, {
+    maxSteps: 20,
+    debounceMs: 220,
+  });
+  const bgParams = bgHistory.state;
+  const { targetColor, hexInput, tolerance, feather, defringe, contiguousOnly, seedPoint } = bgParams;
+
+  const setTargetColor = (v: RgbColor) => bgHistory.set((p) => ({ ...p, targetColor: v }));
+  const setHexInput = (v: string) => bgHistory.set((p) => ({ ...p, hexInput: v }));
+  const setTolerance = (v: number) => bgHistory.set((p) => ({ ...p, tolerance: v }));
+  const setFeather = (v: number) => bgHistory.set((p) => ({ ...p, feather: v }));
+  const setDefringe = (v: number) => bgHistory.set((p) => ({ ...p, defringe: v }));
+  const setContiguousOnly = (v: boolean) =>
+    bgHistory.set((p) => ({ ...p, contiguousOnly: v }), { immediate: true });
+  const setSeedPoint = (v: { x: number; y: number } | null) =>
+    bgHistory.set((p) => ({ ...p, seedPoint: v }), { immediate: true });
 
   const [viewMode, setViewMode] = useState<'cutout' | 'original'>('cutout');
   const [previewBackdrop, setPreviewBackdrop] = useState<'checker' | 'light' | 'dark'>('checker');
@@ -105,30 +136,36 @@ export function SolidBgRemoverWorkbench() {
     renderCanvas();
   }, [renderCanvas]);
 
-  const loadImageElement = useCallback((img: HTMLImageElement, fileName: string) => {
-    const natW = img.naturalWidth || 800;
-    const natH = img.naturalHeight || 600;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    canvas.width = natW;
-    canvas.height = natH;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) return;
+  const loadImageElement = useCallback(
+    (img: HTMLImageElement, fileName: string, initialContiguous?: boolean) => {
+      const natW = img.naturalWidth || 800;
+      const natH = img.naturalHeight || 600;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      canvas.width = natW;
+      canvas.height = natH;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
 
-    ctx.clearRect(0, 0, natW, natH);
-    ctx.drawImage(img, 0, 0, natW, natH);
-    const fullData = ctx.getImageData(0, 0, natW, natH).data;
-    sourceRgbaRef.current = new Uint8ClampedArray(fullData);
-    sourceImageRef.current = img;
+      ctx.clearRect(0, 0, natW, natH);
+      ctx.drawImage(img, 0, 0, natW, natH);
+      const fullData = ctx.getImageData(0, 0, natW, natH).data;
+      sourceRgbaRef.current = new Uint8ClampedArray(fullData);
+      sourceImageRef.current = img;
 
-    const autoColor = detectCornerBackgroundColor(fullData, natW, natH);
-    setTargetColor(autoColor);
-    setHexInput(rgbToHex(autoColor.r, autoColor.g, autoColor.b));
-    setSeedPoint(null);
-    setViewMode('cutout');
-    setImageName(fileName);
-    setImageDims({ w: natW, h: natH });
-  }, []);
+      const autoColor = detectCornerBackgroundColor(fullData, natW, natH);
+      bgHistory.reset({
+        ...DEFAULT_SOLID_BG_PARAMS,
+        targetColor: autoColor,
+        hexInput: rgbToHex(autoColor.r, autoColor.g, autoColor.b),
+        contiguousOnly: initialContiguous ?? bgParams.contiguousOnly,
+      });
+      setViewMode('cutout');
+      setImageName(fileName);
+      setImageDims({ w: natW, h: natH });
+    },
+    [bgHistory.reset, bgParams.contiguousOnly]
+  );
 
   const handleFilesSelected = useCallback(
     async (files: File[]) => {
@@ -164,10 +201,10 @@ export function SolidBgRemoverWorkbench() {
         }
         const src = kind === 'white' ? buildStudioWhiteSampleSvg() : buildChromaGreenSampleSvg();
         const img = await loadImageFromSrc(src);
-        setContiguousOnly(kind === 'white');
         loadImageElement(
           img,
-          kind === 'white' ? 'white-backdrop-sample.png' : 'green-screen-sample.png'
+          kind === 'white' ? 'white-backdrop-sample.png' : 'green-screen-sample.png',
+          kind === 'white'
         );
       } catch {
         setErrorMsg(t('تعذر تحميل عينة التجربة.', 'Failed to load sample image.'));
@@ -216,21 +253,33 @@ export function SolidBgRemoverWorkbench() {
       if (!pt) return;
       const rgb = readOriginalPixelAt(pt.x, pt.y);
       if (!rgb) return;
-      setTargetColor(rgb);
-      setHexInput(rgbToHex(rgb.r, rgb.g, rgb.b));
-      setSeedPoint(pt);
+      bgHistory.set(
+        (p) => ({
+          ...p,
+          targetColor: rgb,
+          hexInput: rgbToHex(rgb.r, rgb.g, rgb.b),
+          seedPoint: pt,
+        }),
+        { immediate: true }
+      );
     },
-    [getPointerCoords, readOriginalPixelAt]
+    [bgHistory.set, getPointerCoords, readOriginalPixelAt]
   );
 
   const applyAutoCornerColor = useCallback(() => {
     const rgba = sourceRgbaRef.current;
     if (!rgba || !imageDims) return;
     const auto = detectCornerBackgroundColor(rgba, imageDims.w, imageDims.h);
-    setTargetColor(auto);
-    setHexInput(rgbToHex(auto.r, auto.g, auto.b));
-    setSeedPoint(null);
-  }, [imageDims]);
+    bgHistory.set(
+      (p) => ({
+        ...p,
+        targetColor: auto,
+        hexInput: rgbToHex(auto.r, auto.g, auto.b),
+        seedPoint: null,
+      }),
+      { immediate: true }
+    );
+  }, [bgHistory.set, imageDims]);
 
   const exportTransparentImage = useCallback(
     (mimeType: 'image/png' | 'image/webp') => {
@@ -411,34 +460,48 @@ export function SolidBgRemoverWorkbench() {
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              {imageDims && (
+              {imageDims ? (
                 <p className="font-mono-tabular text-xs text-[var(--text-secondary)]">
                   {imageName} · {imageDims.w}×{imageDims.h} px · {t(`مزال: ${removedPercent}%`, `Removed: ${removedPercent}%`)}
                 </p>
+              ) : (
+                <span />
               )}
 
-              <div className="flex items-center gap-1.5 text-xs">
-                <Eye className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
-                {(
-                  [
-                    { id: 'checker', ar: 'شفاف', en: 'Checker' },
-                    { id: 'light', ar: 'أبيض', en: 'White' },
-                    { id: 'dark', ar: 'داكن', en: 'Dark' },
-                  ] as const
-                ).map((bg) => (
-                  <button
-                    key={bg.id}
-                    type="button"
-                    onClick={() => setPreviewBackdrop(bg.id)}
-                    className={`rounded-md px-2 py-1 text-[11px] font-semibold ${
-                      previewBackdrop === bg.id
-                        ? 'bg-[var(--purple-panel)] text-[var(--accent-text)]'
-                        : 'border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    {t(bg.ar, bg.en)}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1.5 text-xs">
+                  <Eye className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
+                  {(
+                    [
+                      { id: 'checker', ar: 'شفاف', en: 'Checker' },
+                      { id: 'light', ar: 'أبيض', en: 'White' },
+                      { id: 'dark', ar: 'داكن', en: 'Dark' },
+                    ] as const
+                  ).map((bg) => (
+                    <button
+                      key={bg.id}
+                      type="button"
+                      onClick={() => setPreviewBackdrop(bg.id)}
+                      className={`rounded-md px-2 py-1 text-[11px] font-semibold ${
+                        previewBackdrop === bg.id
+                          ? 'bg-[var(--purple-panel)] text-[var(--accent-text)]'
+                          : 'border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      {t(bg.ar, bg.en)}
+                    </button>
+                  ))}
+                </div>
+                <HistoryControls
+                  canUndo={bgHistory.canUndo}
+                  canRedo={bgHistory.canRedo}
+                  onUndo={bgHistory.undo}
+                  onRedo={bgHistory.redo}
+                  historyCount={bgHistory.historyCount}
+                  futureCount={bgHistory.futureCount}
+                  onReset={applyAutoCornerColor}
+                  compact
+                />
               </div>
             </div>
           </div>

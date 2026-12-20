@@ -165,6 +165,7 @@ export function SearchBox({
           <option value="pdf">{t('حلول PDF', 'PDF Solutions')}</option>
           <option value="file">{t('حلول الملفات', 'File Solutions')}</option>
           <option value="text">{t('حلول النصوص', 'Text Solutions')}</option>
+          <option value="excel">{t('حلول Excel', 'Excel Solutions')}</option>
         </select>
       </div>
 

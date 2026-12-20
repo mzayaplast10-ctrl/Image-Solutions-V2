@@ -8,7 +8,9 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
+import { useHistory } from '../../hooks/useHistory.ts';
 import { printHtmlViaHiddenIframe } from '../../lib/cvResumeEngine.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 import {
   CURRENCY_META,
   buildInvoicePrintableHtml,
@@ -27,7 +29,23 @@ const ACCENT_PRESETS = ['#7c3aed', '#0f766e', '#1d4ed8', '#be123c', '#0f172a'];
 export function InvoiceQuoteWorkbench() {
   const { lang, t } = useApp();
   const logoInputRef = useRef<HTMLInputElement>(null);
-  const [doc, setDoc] = useState<InvoiceDocument>(() => createDefaultInvoice(lang));
+  const initialDoc = createDefaultInvoice(lang);
+  const {
+    state: doc,
+    set: setDoc,
+    undo: undoDoc,
+    redo: redoDoc,
+    reset: resetDoc,
+    canUndo,
+    canRedo,
+    historyCount,
+    futureCount,
+  } = useHistory<InvoiceDocument>(initialDoc, {
+    maxSteps: 20,
+    debounceMs: 250,
+    enableShortcuts: true,
+    allowInTextInputs: false,
+  });
   const [notice, setNotice] = useState<string | null>(null);
 
   const totals = useMemo(() => calculateInvoiceTotals(doc.items), [doc.items]);
@@ -628,6 +646,20 @@ export function InvoiceQuoteWorkbench() {
                   )}
                 </div>
               )}
+            </div>
+
+            {/* Unified Undo/Redo Bar Directly Beneath Invoice Preview */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+              <HistoryControls
+                canUndo={canUndo}
+                canRedo={canRedo}
+                onUndo={undoDoc}
+                onRedo={redoDoc}
+                onReset={() => resetDoc(createDefaultInvoice(doc.lang))}
+                historyCount={historyCount}
+                futureCount={futureCount}
+                compact
+              />
             </div>
           </div>
         </div>

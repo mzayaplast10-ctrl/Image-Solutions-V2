@@ -26,6 +26,8 @@ import {
   validateAndParseJson,
   type JsonIndentOption,
 } from '../../lib/jsonToolEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 
 function JsonTreeNode({
   name,
@@ -137,7 +139,13 @@ export function JsonToolWorkbench() {
   const { lang, t } = useApp();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [rawInput, setRawInput] = useState<string>(SAMPLE_JSON_DOCUMENT);
+  const jsonHistory = useHistory<string>(SAMPLE_JSON_DOCUMENT, {
+    maxSteps: 20,
+    debounceMs: 280,
+    allowInTextInputs: true,
+  });
+  const rawInput = jsonHistory.state;
+  const setRawInput = jsonHistory.set;
   const [indent, setIndent] = useState<JsonIndentOption>(2);
   const [viewMode, setViewMode] = useState<'editor' | 'tree'>('editor');
   const [copied, setCopied] = useState(false);
@@ -159,14 +167,14 @@ export function JsonToolWorkbench() {
       const res = formatJson(rawInput, nextIndent, sortKeys);
       if (!res.ok) return;
       setLastOriginalBytes(prevBytes);
-      setRawInput(res.output);
+      setRawInput(res.output, { immediate: true });
       showTempStatus(
         sortKeys
           ? t('تم التنسيق وترتيب المفاتيح أبجديًا.', 'Formatted and sorted keys alphabetically.')
           : t('تم تنسيق JSON بنجاح.', 'JSON formatted cleanly.')
       );
     },
-    [indent, rawInput, showTempStatus, t]
+    [indent, rawInput, setRawInput, showTempStatus, t]
   );
 
   const handleMinify = useCallback(() => {
@@ -174,9 +182,9 @@ export function JsonToolWorkbench() {
     const res = minifyJson(rawInput);
     if (!res.ok) return;
     setLastOriginalBytes(prevBytes);
-    setRawInput(res.output);
+    setRawInput(res.output, { immediate: true });
     showTempStatus(t('تم ضغط JSON في سطر واحد.', 'JSON minified to a single line.'));
-  }, [rawInput, showTempStatus, t]);
+  }, [rawInput, setRawInput, showTempStatus, t]);
 
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(rawInput).catch(() => {});
@@ -201,7 +209,7 @@ export function JsonToolWorkbench() {
       try {
         const text = await file.text();
         setLastOriginalBytes(new TextEncoder().encode(text).length);
-        setRawInput(text);
+        setRawInput(text, { immediate: true });
         showTempStatus(
           t(`تم تحميل الملف: ${file.name}`, `Loaded file: ${file.name}`)
         );
@@ -209,7 +217,7 @@ export function JsonToolWorkbench() {
         showTempStatus(t('تعذر قراءة الملف.', 'Could not read file.'));
       }
     },
-    [showTempStatus, t]
+    [setRawInput, showTempStatus, t]
   );
 
   const savingsPct =
@@ -247,7 +255,7 @@ export function JsonToolWorkbench() {
               type="button"
               onClick={() => {
                 setLastOriginalBytes(null);
-                setRawInput(SAMPLE_JSON_DOCUMENT);
+                setRawInput(SAMPLE_JSON_DOCUMENT, { immediate: true });
               }}
               className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
             >
@@ -259,7 +267,7 @@ export function JsonToolWorkbench() {
               type="button"
               onClick={() => {
                 setLastOriginalBytes(null);
-                setRawInput('');
+                setRawInput('', { immediate: true });
               }}
               className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-rose-400"
             >
@@ -489,6 +497,25 @@ export function JsonToolWorkbench() {
           )}
         </div>
       )}
+
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5">
+        <span className="text-xs text-[var(--text-secondary)]">
+          {t('سجل تعديلات JSON (حتى 20 خطوة — Ctrl+Z / Ctrl+Y)', 'JSON Edit History (up to 20 steps — Ctrl+Z / Ctrl+Y)')}
+        </span>
+        <HistoryControls
+          canUndo={jsonHistory.canUndo}
+          canRedo={jsonHistory.canRedo}
+          onUndo={jsonHistory.undo}
+          onRedo={jsonHistory.redo}
+          historyCount={jsonHistory.historyCount}
+          futureCount={jsonHistory.futureCount}
+          onReset={() => {
+            setLastOriginalBytes(null);
+            setRawInput(SAMPLE_JSON_DOCUMENT, { immediate: true });
+          }}
+          compact
+        />
+      </div>
     </div>
   );
 }

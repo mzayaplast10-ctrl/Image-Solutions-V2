@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, FileText, FolderKanban, Image, Type } from 'lucide-react';
+import { ArrowLeft, ArrowRight, FileSpreadsheet, FileText, FolderKanban, Image, Type } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
@@ -13,6 +13,7 @@ const SECTION_ICONS = {
   pdf: FileText,
   file: FolderKanban,
   text: Type,
+  excel: FileSpreadsheet,
 };
 
 const INITIAL_VISIBLE_COUNT = 12;
@@ -81,6 +82,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
   const pdfCount = useMemo(() => activeTools.filter((t) => t.section === 'pdf').length, [activeTools]);
   const fileCount = useMemo(() => activeTools.filter((t) => t.section === 'file').length, [activeTools]);
   const textCount = useMemo(() => activeTools.filter((t) => t.section === 'text').length, [activeTools]);
+  const excelCount = useMemo(() => activeTools.filter((t) => t.section === 'excel').length, [activeTools]);
 
   const divisionTools = useMemo(() => {
     if (activeDivision === 'all') {
@@ -136,8 +138,8 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                 style={{ fontSize: 'clamp(2.1rem, 4vw, 3.5rem)', lineHeight: 1.15, textWrap: 'balance' }}
               >
                 {t(
-                  'كل حلول الصور والمستندات والملفات في مساحة عمل واحدة',
-                  'Every Image, PDF, File & Text Solution in One Workspace'
+                  'كل حلول الصور والمستندات والملفات وExcel في مساحة عمل واحدة',
+                  'Every Image, PDF, File, Text & Excel Solution in One Workspace'
                 )}
               </h1>
               <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-[var(--text-secondary)]">
@@ -191,12 +193,12 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         </div>
       </section>
 
-      {/* Four Main Platform Sections */}
+      {/* Five Main Platform Sections */}
       <section className="mx-auto max-w-[1280px] px-4 pt-14 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-              {t('الأقسام الأربعة الرئيسية للمنصة', 'Four Core Platform Divisions')}
+              {t('الأقسام الخمسة الرئيسية للمنصة', 'Five Core Platform Divisions')}
             </h2>
             <p className="mt-2 text-base text-[var(--text-secondary)]">
               {t(
@@ -207,7 +209,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {SECTIONS.map((sec, index) => {
             const Icon = SECTION_ICONS[sec.id];
             const isActiveDivision = true;
@@ -284,6 +286,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                 { id: 'pdf', ar: `PDF (${pdfCount})`, en: `PDF (${pdfCount})` },
                 { id: 'file', ar: `الملفات (${fileCount})`, en: `Files (${fileCount})` },
                 { id: 'text', ar: `النصوص (${textCount})`, en: `Text (${textCount})` },
+                { id: 'excel', ar: `Excel (${excelCount})`, en: `Excel (${excelCount})` },
               ] as const
             ).map((div) => (
               <button

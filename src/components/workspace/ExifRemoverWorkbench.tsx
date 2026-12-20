@@ -14,6 +14,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
+import { useHistory } from '../../hooks/useHistory.ts';
 import { formatBytes } from '../../lib/imageEngine.ts';
 import {
   inspectImageExifMetadata,
@@ -22,6 +23,7 @@ import {
 } from '../../lib/exifRemoverEngine.ts';
 import { buildZipArchive, type ZipEntryInput } from '../../lib/zipArchive.ts';
 import { UploadSourceMenu } from '../upload/UploadSourceMenu.tsx';
+import { HistoryControls } from './HistoryControls.tsx';
 
 interface ProcessedExifItem {
   id: string;
@@ -133,7 +135,22 @@ export function ExifRemoverWorkbench() {
   const { t } = useApp();
   const [items, setItems] = useState<ProcessedExifItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [stripIccProfile, setStripIccProfile] = useState(false);
+  const {
+    state: scrubOptions,
+    set: setScrubOptions,
+    undo: undoScrubOptions,
+    redo: redoScrubOptions,
+    reset: resetScrubOptions,
+    canUndo: canUndoScrub,
+    canRedo: canRedoScrub,
+    historyCount: scrubHistoryCount,
+    futureCount: scrubFutureCount,
+  } = useHistory<{ stripIccProfile: boolean }>({ stripIccProfile: false }, { maxSteps: 20, debounceMs: 0 });
+  const stripIccProfile = scrubOptions.stripIccProfile;
+  const setStripIccProfile = useCallback(
+    (checked: boolean) => setScrubOptions({ stripIccProfile: checked }, { immediate: true }),
+    [setScrubOptions]
+  );
   const [isDragging, setIsDragging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -566,6 +583,18 @@ export function ExifRemoverWorkbench() {
                       </span>
                     </div>
                   )}
+                  <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
+                    <HistoryControls
+                      canUndo={canUndoScrub}
+                      canRedo={canRedoScrub}
+                      onUndo={undoScrubOptions}
+                      onRedo={redoScrubOptions}
+                      onReset={() => resetScrubOptions({ stripIccProfile: false })}
+                      historyCount={scrubHistoryCount}
+                      futureCount={scrubFutureCount}
+                      compact
+                    />
+                  </div>
                 </div>
 
                 <div className="md:col-span-7">

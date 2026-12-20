@@ -9,6 +9,25 @@ import {
   parseListPastedText,
   type CleanListOptions,
 } from '../../lib/csvListCleanerEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
+
+interface CsvHistoryState {
+  rawRows: string[][];
+  pastedText: string;
+  opts: CleanListOptions;
+}
+
+const DEFAULT_CSV_OPTS: CleanListOptions = {
+  hasHeader: true,
+  keyColumn: 1,
+  removeDuplicates: true,
+  caseInsensitive: true,
+  keepStrategy: 'first',
+  removeEmptyRows: true,
+  trimAndCollapseWhitespace: true,
+  normalizeArabicDigits: true,
+};
 
 const SAMPLE_AR = `الاسم,البريد الإلكتروني,الهاتف,المدينة
 أحمد محمد,ahmed@example.com,0501112233,الرياض
@@ -29,24 +48,22 @@ Sara Hassan,sara@example.com,+15552223344,Riyadh`;
 export function CsvListCleanerWorkbench() {
   const { lang, t } = useApp();
   const fileRef = useRef<HTMLInputElement>(null);
-  const [rawRows, setRawRows] = useState<string[][]>(() =>
-    parseListPastedText(lang === 'ar' ? SAMPLE_AR : SAMPLE_EN)
+  const initialText = lang === 'ar' ? SAMPLE_AR : SAMPLE_EN;
+  const csvHistory = useHistory<CsvHistoryState>(
+    {
+      rawRows: parseListPastedText(initialText),
+      pastedText: initialText,
+      opts: DEFAULT_CSV_OPTS,
+    },
+    { maxSteps: 20, debounceMs: 250 }
   );
-  const [pastedText, setPastedText] = useState<string>(lang === 'ar' ? SAMPLE_AR : SAMPLE_EN);
+  const { rawRows, pastedText, opts } = csvHistory.state;
+  const setOpts = (updater: (prev: CleanListOptions) => CleanListOptions) =>
+    csvHistory.set((p) => ({ ...p, opts: updater(p.opts) }), { immediate: true });
+
   const [sheetName, setSheetName] = useState<string>('cleaned_list');
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-
-  const [opts, setOpts] = useState<CleanListOptions>({
-    hasHeader: true,
-    keyColumn: 1,
-    removeDuplicates: true,
-    caseInsensitive: true,
-    keepStrategy: 'first',
-    removeEmptyRows: true,
-    trimAndCollapseWhitespace: true,
-    normalizeArabicDigits: true,
-  });
 
   const result = useMemo(() => cleanAndDeduplicateRows(rawRows, opts), [rawRows, opts]);
 
@@ -63,21 +80,33 @@ export function CsvListCleanerWorkbench() {
         setError(t('الملف لا يحتوي على صفوف بيانات صالحة.', 'The uploaded file contains no valid rows.'));
         return;
       }
-      setRawRows(parsed.rows);
       setSheetName(parsed.sheetName || 'cleaned_list');
-      setOpts((prev) => ({
-        ...prev,
-        keyColumn: prev.keyColumn === 'all' ? 'all' : Math.min(prev.keyColumn, Math.max(0, (parsed.rows[0]?.length ?? 1) - 1)),
-      }));
+      csvHistory.set(
+        (prev) => ({
+          ...prev,
+          rawRows: parsed.rows,
+          opts: {
+            ...prev.opts,
+            keyColumn:
+              prev.opts.keyColumn === 'all'
+                ? 'all'
+                : Math.min(prev.opts.keyColumn, Math.max(0, (parsed.rows[0]?.length ?? 1) - 1)),
+          },
+        }),
+        { immediate: true }
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : t('تعذر قراءة الملف.', 'Failed to parse file.'));
     }
   };
 
   const handlePasteChange = (val: string) => {
-    setPastedText(val);
     setError(null);
-    setRawRows(parseListPastedText(val));
+    csvHistory.set((p) => ({
+      ...p,
+      pastedText: val,
+      rawRows: parseListPastedText(val),
+    }));
   };
 
   const triggerDownload = (blob: Blob, filename: string) => {
@@ -142,10 +171,9 @@ export function CsvListCleanerWorkbench() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setPastedText('');
-                  setRawRows([]);
-                }}
+                onClick={() =>
+                  csvHistory.set((p) => ({ ...p, pastedText: '', rawRows: [] }), { immediate: true })
+                }
                 className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:text-rose-500"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -289,6 +317,25 @@ export function CsvListCleanerWorkbench() {
             <FileSpreadsheet className="h-4 w-4" />
             <span>{t('تحميل Excel (.xlsx)', 'Download Excel (.xlsx)')}</span>
           </button>
+          <HistoryControls
+            canUndo={csvHistory.canUndo}
+            canRedo={csvHistory.canRedo}
+            onUndo={csvHistory.undo}
+            onRedo={csvHistory.redo}
+            historyCount={csvHistory.historyCount}
+            futureCount={csvHistory.futureCount}
+            onReset={() =>
+              csvHistory.set(
+                {
+                  rawRows: parseListPastedText(initialText),
+                  pastedText: initialText,
+                  opts: DEFAULT_CSV_OPTS,
+                },
+                { immediate: true }
+              )
+            }
+            compact
+          />
         </div>
       </div>
 

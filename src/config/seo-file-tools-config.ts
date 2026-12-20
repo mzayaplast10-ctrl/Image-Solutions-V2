@@ -1501,4 +1501,170 @@ export const SEO_FILE_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
       ],
     },
   },
+
+  'video-to-audio': {
+    slug: 'video-to-audio',
+    category: 'files',
+    toolId: 'video-to-audio',
+    relatedSlugs: ['subtitle-sync-editor', 'file-metadata-inspector', 'archive-extractor-compressor'],
+    ar: {
+      name: 'مستخرج الصوت من الفيديو (MP3 / WAV)',
+      title: 'استخراج الصوت من الفيديو MP4 و WebM إلى MP3 أو WAV مجانًا محليًا | حلول الملفات',
+      description:
+        'استخرج المسار الصوتي من ملفات الفيديو MP4 وWebM وMOV مباشرة داخل المتصفح مع معاينة الموجة الصوتية والقص وتحميل MP3 أو WAV دون رفع أي ملف.',
+      keywords: [
+        'استخراج الصوت من الفيديو',
+        'تحويل MP4 إلى MP3',
+        'تحويل فيديو إلى WAV',
+        'فصل الصوت عن الفيديو أونلاين',
+        'video to audio extractor',
+      ],
+      h1: 'مستخرج الصوت من الفيديو MP4 و WebM إلى MP3 أو WAV محليًا',
+      intro:
+        'حوّل أي مقطع فيديو إلى ملف صوتي نقي بصيغة MP3 مضغوطة أو WAV غير مضغوطة داخل متصفحك مباشرة، مع إمكانية قص المقطع والتحويل إلى Mono وموازنة الصوت.',
+      steps: [
+        'اسحب ملف الفيديو (MP4 أو WebM أو MOV) أو اختره من جهازك ليُحلَّل المسار الصوتي فورًا.',
+        'اختر صيغة الإخراج (MP3 أو WAV)، واضبط معدل العينة ومعدل البت وحدد نطاق القص الاختياري.',
+        'اضغط «استخراج الصوت» واستمع للنتيجة مباشرة ثم حمّل الملف الصوتي على جهازك.',
+      ],
+      faqs: [
+        {
+          question: 'هل يتم رفع ملف الفيديو إلى أي خادم خارجي؟',
+          answer:
+            'لا إطلاقًا — تتم عملية فك الترميز والتحويل إلى MP3 أو WAV بالكامل محليًا داخل متصفحك عبر Web Audio API ومشفر مدمج.',
+        },
+        {
+          question: 'ما الفرق بين التصدير بصيغة MP3 وصيغة WAV؟',
+          answer:
+            'صيغة MP3 أصغر حجمًا ومناسبة للمشاركة والبودكاست، بينما صيغة WAV تقدم جودة PCM أصلية غير مضغوطة مناسبة للمونتاج الاحترافي.',
+        },
+        {
+          question: 'هل يمكنني استخراج جزء محدد فقط من الفيديو؟',
+          answer:
+            'نعم، يمكنك تحديد وقت البداية والنهاية بالثواني مع معاينة بصرية مباشرة للمنطقة المختارة على شكل الموجة الصوتية.',
+        },
+      ],
+    },
+    en: {
+      name: 'Video to Audio Extractor (MP3 / WAV)',
+      title: 'Extract Audio from Video (MP4/WebM to MP3 & WAV) Locally | File Solutions',
+      description:
+        'Extract audio tracks from MP4, WebM, and MOV videos 100% locally in your browser with waveform preview, trim controls, mono mix, and MP3 or WAV download.',
+      keywords: [
+        'video to audio extractor',
+        'convert mp4 to mp3 locally',
+        'webm to wav converter',
+        'extract audio from video browser',
+        'free offline audio ripper',
+      ],
+      h1: 'Extract Audio from MP4 & WebM Video to MP3 or WAV Locally',
+      intro:
+        'Rip clean audio tracks directly from video files inside your browser with waveform visualization, optional trimming, mono downmixing, peak normalization, and MP3 or WAV export.',
+      steps: [
+        'Drop an MP4, WebM, MOV, or audio file to inspect its duration, sample rate, and waveform.',
+        'Choose MP3 or WAV output, pick sample rate and bitrate, and set optional start/end trim timestamps.',
+        'Click Extract Audio, preview playback right inside the page, and download your file.',
+      ],
+      faqs: [
+        {
+          question: 'Are my videos uploaded to a server during conversion?',
+          answer:
+            'Never—decoding and MP3/WAV encoding run strictly client-side in your browser using Web Audio API and a built-in encoder.',
+        },
+        {
+          question: 'Should I choose MP3 or WAV output?',
+          answer:
+            'Choose MP3 for compact, shareable audio and podcasts; choose WAV for uncompressed 16-bit PCM editing quality.',
+        },
+        {
+          question: 'Can I extract only a segment of the video?',
+          answer:
+            'Yes—enter start and end seconds to trim the waveform and export only the selected audio clip.',
+        },
+      ],
+    },
+  },
+
+  'audio-trimmer-ringtone-maker': {
+    slug: 'audio-trimmer-ringtone-maker',
+    category: 'files',
+    toolId: 'audio-trimmer-ringtone-maker',
+    relatedSlugs: ['video-to-audio', 'subtitle-sync-editor', 'file-metadata-inspector'],
+    ar: {
+      name: 'قاصّ وصانع المقاطع الصوتية والنغمات',
+      title: 'قص الصوت وصناعة النغمات MP3 و WAV بالموجة الصوتية مجاناً | حلول الملفات',
+      description:
+        'استعرض الموجة الصوتية التفاعلية لأي ملف صوتي وحدد بداية ونهاية المقطع بدقة مع التلاشي التدريجي (Fade In/Out) والتراجع والإعادة وتصدير MP3 أو WAV محلياً.',
+      keywords: [
+        'قص الصوت أونلاين',
+        'صانع نغمات الجوال',
+        'تقطيع ملفات MP3',
+        'تلاشي الصوت Fade In Out',
+        'audio trimmer waveform',
+      ],
+      h1: 'قاصّ وصانع المقاطع الصوتية والنغمات بالموجة التفاعلية محلياً 100%',
+      intro:
+        'حوّل أي ملف MP3 أو WAV أو OGG أو M4A إلى نغمة رنين أو مقطع صوتي نظيف داخل متصفحك دون رفع الملفات: موجة صوتية تفاعلية، مقابض سحب دقيقة، قوالب 15/30/40/60 ثانية، تلاشي Fade In/Out، وتصدير MP3 أو WAV.',
+      steps: [
+        'ارفع ملفك الصوتي أو جرّب النغمة النموذجية المدمجة لعرض الموجة الصوتية التفاعلية.',
+        'اسحب مقبضي البداية والنهاية واضبط مدة التلاشي Fade In/Out ومستوى الصوت مع المعاينة المباشرة.',
+        'اختر MP3 أو WAV وجودة الترميز ثم صدّر المقطع النظيف فوراً على جهازك.',
+      ],
+      faqs: [
+        {
+          question: 'هل تُرفع ملفاتي الصوتية لأي خادم خارجي؟',
+          answer:
+            'لا إطلاقاً — تتم قراءة الموجة الصوتية والقص وتطبيق Fade In/Out وترميز MP3/WAV محلياً 100% داخل متصفحك.',
+        },
+        {
+          question: 'هل يمكنني تجربة المقطع قبل تنزيله؟',
+          answer:
+            'نعم، يوفر المشغّل المدمج تشغيل المقطع المحدد مع خيار التكرار (Loop) وسماع تأثير التلاشي مباشرة.',
+        },
+        {
+          question: 'ما هي أفضل صيغة لتصدير نغمات الهاتف؟',
+          answer:
+            'صيغة MP3 بجودة 192 kbps تعطي حجماً صغيراً ونقاءً ممتازاً للنغمات والمشاركة السريعة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Audio Trimmer & Ringtone Maker',
+      title: 'Free Audio Trimmer & Ringtone Maker (Waveform MP3/WAV) | File Solutions',
+      description:
+        'Visualize the interactive waveform of any audio file, drag precise start/end trim handles, apply smooth Fade In/Out, undo/redo edits, and export MP3 or WAV locally.',
+      keywords: [
+        'audio trimmer online free',
+        'ringtone maker mp3 wav',
+        'waveform audio cutter',
+        'fade in fade out audio',
+        'trim mp3 locally browser',
+      ],
+      h1: 'Interactive Waveform Audio Trimmer & Ringtone Maker (100% Local)',
+      intro:
+        'Cut songs, voice notes, and podcasts into clean ringtones or clips strictly inside your browser with zero uploads. Drag waveform handles, pick 15/30/40/60s presets, preview live Fade In/Out envelopes, and export MP3 or lossless WAV.',
+      steps: [
+        'Upload an audio file (MP3, WAV, OGG, M4A, FLAC) or launch the built-in demo chime clip.',
+        'Drag the start and end trim handles or use duration presets, adjust Fade In/Out and volume, and audition live.',
+        'Select MP3 (up to 320 kbps) or lossless WAV and download your trimmed clip immediately.',
+      ],
+      faqs: [
+        {
+          question: 'Are my audio tracks uploaded to a server?',
+          answer:
+            'Never. Decoding, waveform rendering, Fade In/Out DSP, and MP3/WAV encoding run 100% client-side in your browser.',
+        },
+        {
+          question: 'Can I undo trim handle adjustments?',
+          answer:
+            'Yes—use the Undo and Redo controls directly under the waveform or press Ctrl+Z and Ctrl+Y / Ctrl+Shift+Z.',
+        },
+        {
+          question: 'Should I export as MP3 or WAV?',
+          answer:
+            'Choose MP3 for compact ringtones and fast sharing, or WAV for uncompressed 16-bit PCM editing quality.',
+        },
+      ],
+    },
+  },
 };

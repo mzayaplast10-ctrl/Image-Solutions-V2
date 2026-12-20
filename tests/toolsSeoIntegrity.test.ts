@@ -142,10 +142,10 @@ describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
     assert.equal(howToNode.step[0].text, wordToPdfSeo.en.steps[0]);
   });
 
-  it('verifies unified bilingual SEO registry covers all 76 active tools + 9 sub-routes cleanly', () => {
+  it('verifies unified bilingual SEO registry covers all 86 active tools + 9 sub-routes cleanly', () => {
     const activeTools = TOOLS.filter((t) => t.status === 'available');
-    assert.equal(activeTools.length, 76, `Expected 76 active tools, found ${activeTools.length}`);
-    assert.equal(SEO_TOOLS_LIST.length, 85, `Expected 85 SEO routes (76 tools + 9 sub-routes), found ${SEO_TOOLS_LIST.length}`);
+    assert.equal(activeTools.length, 86, `Expected 86 active tools, found ${activeTools.length}`);
+    assert.equal(SEO_TOOLS_LIST.length, 95, `Expected 95 SEO routes (86 tools + 9 sub-routes), found ${SEO_TOOLS_LIST.length}`);
 
     const seenSlugs = new Set<string>();
     const seenPrimaryToolIds = new Set<string>();
@@ -244,6 +244,17 @@ describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
     assert.ok(locs.includes(`${origin}/en/cv-resume-builder`));
     assert.ok(locs.includes(`${origin}/ar/csv-list-cleaner`));
     assert.ok(locs.includes(`${origin}/en/live-markdown-editor`));
+    assert.ok(locs.includes(`${origin}/ar/video-to-audio`));
+    assert.ok(locs.includes(`${origin}/en/url-jwt-inspector`));
+    assert.ok(locs.includes(`${origin}/ar/whatsapp-sticker-maker`));
+    assert.ok(locs.includes(`${origin}/en/photo-colorizer-restorer`));
+    assert.ok(locs.includes(`${origin}/ar/passport-id-photo-maker`));
+    assert.ok(locs.includes(`${origin}/en/images-to-gif-maker`));
+    assert.ok(locs.includes(`${origin}/ar/electronic-signature-maker`));
+    assert.ok(locs.includes(`${origin}/en/audio-trimmer-ringtone-maker`));
+    assert.ok(locs.includes(`${origin}/ar/printable-tear-off-flyer-maker`));
+    assert.ok(locs.includes(`${origin}/sections/excel`));
+    assert.ok(locs.includes(`${origin}/ar/excel-table-studio`));
     assert.ok(locs.includes(`${origin}/split-merge-files`));
 
     for (const seoEntry of SEO_TOOLS_LIST) {

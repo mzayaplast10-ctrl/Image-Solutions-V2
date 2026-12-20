@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Globe, Moon, Sun } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import type { Language } from '../../types/tools.ts';
+import { BrandLogoMark } from './BrandLogoMark.tsx';
 
 export function Header() {
   const { lang, toggleLang, theme, toggleTheme, t } = useApp();
@@ -38,18 +39,20 @@ export function Header() {
     { to: '/sections/pdf', labelAr: 'حلول PDF', labelEn: 'PDF' },
     { to: '/sections/file', labelAr: 'حلول الملفات', labelEn: 'Files' },
     { to: '/sections/text', labelAr: 'حلول النصوص', labelEn: 'Text' },
+    { to: '/sections/excel', labelAr: 'حلول Excel', labelEn: 'Excel' },
     { to: '/search', labelAr: 'البحث', labelEn: 'Search' },
   ];
 
   return (
     <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-nav)]">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="mx-auto flex max-w-[1280px] items-center justify-between gap-8 px-4 py-4 md:px-8">
+      <header className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 md:gap-8 px-4 py-4 md:px-8">
         <Link
           to={prefixHref('/')}
-          className="text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 sm:gap-2.5 text-sm sm:text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
         >
-          {t('Image Solutions – حلول الصور', 'Image Solutions')}
+          <BrandLogoMark className="h-[50px] w-auto shrink-0 text-black dark:text-white" />
+          <span>{t('Image Solutions – حلول الصور', 'Image Solutions')}</span>
         </Link>
 
         <nav
@@ -102,7 +105,7 @@ export function Header() {
           </nav>
 
           <div className="hidden md:block text-xs text-[var(--text-secondary)]">
-            {t('منصة أدوات الصور والمستندات والملفات والنصوص', 'Image, PDF, File & Text Solutions Platform')}
+            {t('منصة أدوات الصور والمستندات والملفات والنصوص وExcel', 'Image, PDF, File, Text & Excel Solutions Platform')}
           </div>
 
           <div className="flex items-center gap-2 ms-auto">

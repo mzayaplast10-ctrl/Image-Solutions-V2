@@ -6,6 +6,20 @@ import {
   runRegexTester,
   type RegexFlagKey,
 } from '../../lib/regexTesterEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
+
+interface RegexState {
+  pattern: string;
+  flags: Record<RegexFlagKey, boolean>;
+  sampleText: string;
+}
+
+const DEFAULT_REGEX_STATE: RegexState = {
+  pattern: REGEX_PRESETS[0].pattern,
+  flags: { ...REGEX_PRESETS[0].flags },
+  sampleText: REGEX_PRESETS[0].sampleText,
+};
 
 const MATCH_COLORS = [
   'bg-violet-500/25 text-violet-200 border-b-2 border-violet-400',
@@ -23,9 +37,15 @@ const FLAG_META: Array<{ key: RegexFlagKey; labelAr: string; labelEn: string }> 
 
 export function RegexTesterWorkbench() {
   const { lang, t } = useApp();
-  const [pattern, setPattern] = useState(REGEX_PRESETS[0].pattern);
-  const [flags, setFlags] = useState<Record<RegexFlagKey, boolean>>(REGEX_PRESETS[0].flags);
-  const [sampleText, setSampleText] = useState(REGEX_PRESETS[0].sampleText);
+  const regexHistory = useHistory<RegexState>(DEFAULT_REGEX_STATE, {
+    maxSteps: 20,
+    debounceMs: 260,
+    allowInTextInputs: true,
+  });
+  const { pattern, flags, sampleText } = regexHistory.state;
+  const setPattern = (v: string) => regexHistory.set((p) => ({ ...p, pattern: v }));
+  const setSampleText = (v: string, immediate = false) =>
+    regexHistory.set((p) => ({ ...p, sampleText: v }), immediate ? { immediate: true } : undefined);
   const [copied, setCopied] = useState(false);
 
   const result = useMemo(
@@ -34,15 +54,23 @@ export function RegexTesterWorkbench() {
   );
 
   const toggleFlag = (key: RegexFlagKey) => {
-    setFlags((prev) => ({ ...prev, [key]: !prev[key] }));
+    regexHistory.set(
+      (prev) => ({ ...prev, flags: { ...prev.flags, [key]: !prev.flags[key] } }),
+      { immediate: true }
+    );
   };
 
   const applyPreset = (presetId: string) => {
     const preset = REGEX_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
-    setPattern(preset.pattern);
-    setFlags({ ...preset.flags });
-    setSampleText(preset.sampleText);
+    regexHistory.set(
+      {
+        pattern: preset.pattern,
+        flags: { ...preset.flags },
+        sampleText: preset.sampleText,
+      },
+      { immediate: true }
+    );
   };
 
   const copyPattern = () => {
@@ -141,7 +169,7 @@ export function RegexTesterWorkbench() {
             </span>
             <button
               type="button"
-              onClick={() => setSampleText('')}
+              onClick={() => setSampleText('', true)}
               className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)] hover:text-rose-400"
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -194,6 +222,19 @@ export function RegexTesterWorkbench() {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <HistoryControls
+          canUndo={regexHistory.canUndo}
+          canRedo={regexHistory.canRedo}
+          onUndo={regexHistory.undo}
+          onRedo={regexHistory.redo}
+          historyCount={regexHistory.historyCount}
+          futureCount={regexHistory.futureCount}
+          onReset={() => regexHistory.set(DEFAULT_REGEX_STATE, { immediate: true })}
+          compact
+        />
       </div>
 
       {/* Matches & Capture Groups Breakdown */}

@@ -28,6 +28,8 @@ import {
   type TextCleanAction,
 } from '../../lib/textSolutionsEngine.ts';
 import { TEXT_HANDOFF_KEY } from '../../lib/textStage2Engine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 
 export type TextWorkbenchMode = 'word-counter' | 'text-cleaner' | 'text-diff' | 'text-case';
 
@@ -283,42 +285,37 @@ function WordCounterView({ copiedKey, onCopy, lang, t }: SharedViewProps & { lan
 /* ---------- 2. Text Cleaner & Formatter ---------- */
 
 function TextCleanerView({ copiedKey, onCopy, t }: SharedViewProps) {
-  const [text, setText] = useState('');
-  const [history, setHistory] = useState<string[]>([]);
+  const cleanerHistory = useHistory<string>('', {
+    maxSteps: 20,
+    debounceMs: 280,
+    allowInTextInputs: true,
+  });
+  const text = cleanerHistory.state;
+  const setText = cleanerHistory.set;
   const [lastStats, setLastStats] = useState<{ beforeChars: number; afterChars: number } | null>(null);
 
   useEffect(() => {
     try {
       const handedOff = sessionStorage.getItem(TEXT_HANDOFF_KEY);
       if (handedOff) {
-        setText(handedOff);
+        cleanerHistory.reset(handedOff);
         sessionStorage.removeItem(TEXT_HANDOFF_KEY);
       }
     } catch {
       // Ignore storage access errors
     }
-  }, []);
+  }, [cleanerHistory.reset]);
 
   const runAction = useCallback(
     (action: TextCleanAction) => {
       if (!text) return;
       const beforeChars = text.length;
       const next = applyTextCleanAction(text, action);
-      setHistory((prev) => [text, ...prev.slice(0, 9)]);
-      setText(next);
+      setText(next, { immediate: true });
       setLastStats({ beforeChars, afterChars: next.length });
     },
-    [text]
+    [setText, text]
   );
-
-  const undo = useCallback(() => {
-    setHistory((prev) => {
-      if (prev.length === 0) return prev;
-      setText(prev[0]);
-      setLastStats(null);
-      return prev.slice(1);
-    });
-  }, []);
 
   const actions: Array<{ id: TextCleanAction; ar: string; en: string; primary?: boolean }> = [
     { id: 'clean-all', ar: 'تنظيف شامل دفعة واحدة', en: 'Clean All at Once', primary: true },
@@ -388,22 +385,13 @@ function TextCleanerView({ copiedKey, onCopy, t }: SharedViewProps) {
             <button
               type="button"
               onClick={() => {
-                setText(SAMPLE_AR_TEXT);
+                setText(SAMPLE_AR_TEXT, { immediate: true });
                 setLastStats(null);
               }}
               className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
             >
               <Sparkles className="h-3.5 w-3.5 text-[var(--accent-text)]" />
               <span>{t('نص تجريبي', 'Sample')}</span>
-            </button>
-            <button
-              type="button"
-              disabled={history.length === 0}
-              onClick={undo}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] disabled:opacity-40"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>{t('تراجع', 'Undo')}</span>
             </button>
             <button
               type="button"
@@ -425,8 +413,7 @@ function TextCleanerView({ copiedKey, onCopy, t }: SharedViewProps) {
             <button
               type="button"
               onClick={() => {
-                setText('');
-                setHistory([]);
+                setText('', { immediate: true });
                 setLastStats(null);
               }}
               className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:text-rose-400"
@@ -448,6 +435,29 @@ function TextCleanerView({ copiedKey, onCopy, t }: SharedViewProps) {
           placeholder={t('الصق النص هنا ثم اضغط على أي زر تنظيف بالأعلى...', 'Paste your text here and click any cleanup button above...')}
           className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 text-sm leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--btn-primary)] focus:outline-none"
         />
+        <div className="flex flex-wrap items-center justify-end">
+          <HistoryControls
+            canUndo={cleanerHistory.canUndo}
+            canRedo={cleanerHistory.canRedo}
+            onUndo={() => {
+              cleanerHistory.undo();
+              setLastStats(null);
+            }}
+            onRedo={() => {
+              cleanerHistory.redo();
+              setLastStats(null);
+            }}
+            historyCount={cleanerHistory.historyCount}
+            futureCount={cleanerHistory.futureCount}
+            onReset={() => {
+              setText('', { immediate: true });
+              setLastStats(null);
+            }}
+            resetLabelAr="تفريغ"
+            resetLabelEn="Clear"
+            compact
+          />
+        </div>
       </div>
     </div>
   );
@@ -682,25 +692,21 @@ function TextDiffView({ copiedKey, onCopy, t }: SharedViewProps) {
 /* ---------- 4. Text Case Converter ---------- */
 
 function TextCaseView({ copiedKey, onCopy, t }: SharedViewProps) {
-  const [text, setText] = useState('');
-  const [history, setHistory] = useState<string[]>([]);
+  const caseHistory = useHistory<string>('', {
+    maxSteps: 20,
+    debounceMs: 280,
+    allowInTextInputs: true,
+  });
+  const text = caseHistory.state;
+  const setText = caseHistory.set;
 
   const runTransform = useCallback(
     (action: TextCaseAction) => {
       if (!text) return;
-      setHistory((prev) => [text, ...prev.slice(0, 9)]);
-      setText(convertTextCase(text, action));
+      setText(convertTextCase(text, action), { immediate: true });
     },
-    [text]
+    [setText, text]
   );
-
-  const undo = useCallback(() => {
-    setHistory((prev) => {
-      if (prev.length === 0) return prev;
-      setText(prev[0]);
-      return prev.slice(1);
-    });
-  }, []);
 
   const caseButtons: Array<{ id: TextCaseAction; label: string; arHint?: string; icon?: 'asc' | 'desc' }> = [
     { id: 'uppercase', label: 'UPPERCASE' },
@@ -762,20 +768,11 @@ function TextCaseView({ copiedKey, onCopy, t }: SharedViewProps) {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setText(SAMPLE_CASE_TEXT)}
+              onClick={() => setText(SAMPLE_CASE_TEXT, { immediate: true })}
               className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
             >
               <Sparkles className="h-3.5 w-3.5 text-[var(--accent-text)]" />
               <span>{t('نص تجريبي', 'Sample')}</span>
-            </button>
-            <button
-              type="button"
-              disabled={history.length === 0}
-              onClick={undo}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] disabled:opacity-40"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>{t('تراجع', 'Undo')}</span>
             </button>
             <button
               type="button"
@@ -796,10 +793,7 @@ function TextCaseView({ copiedKey, onCopy, t }: SharedViewProps) {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setText('');
-                setHistory([]);
-              }}
+              onClick={() => setText('', { immediate: true })}
               className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:text-rose-400"
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -816,6 +810,20 @@ function TextCaseView({ copiedKey, onCopy, t }: SharedViewProps) {
           placeholder={t('الصق النص هنا ثم اختر حالة الأحرف أو الترتيب المطلوب...', 'Paste text here and choose a case or line-ordering button above...')}
           className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 text-sm leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--btn-primary)] focus:outline-none"
         />
+        <div className="flex flex-wrap items-center justify-end">
+          <HistoryControls
+            canUndo={caseHistory.canUndo}
+            canRedo={caseHistory.canRedo}
+            onUndo={caseHistory.undo}
+            onRedo={caseHistory.redo}
+            historyCount={caseHistory.historyCount}
+            futureCount={caseHistory.futureCount}
+            onReset={() => setText('', { immediate: true })}
+            resetLabelAr="تفريغ"
+            resetLabelEn="Clear"
+            compact
+          />
+        </div>
       </div>
     </div>
   );

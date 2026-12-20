@@ -17,9 +17,35 @@ import {
   type PixelPaletteId,
   type SketchStylePreset,
 } from '../../lib/sketchAndPixelEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 import { UploadSourceMenu } from '../upload/UploadSourceMenu.tsx';
 
 type ArtMode = 'sketch' | 'pixel';
+
+interface SketchPixelState {
+  mode: ArtMode;
+  sketchStyle: SketchStylePreset;
+  sketchDetail: number;
+  sketchContrast: number;
+  pixelSize: number;
+  paletteId: PixelPaletteId;
+  saturationBoost: number;
+  showGrid: boolean;
+  exportFormat: 'image/png' | 'image/jpeg' | 'image/webp';
+}
+
+const DEFAULT_SKETCH_PIXEL_STATE: SketchPixelState = {
+  mode: 'sketch',
+  sketchStyle: 'graphite',
+  sketchDetail: 55,
+  sketchContrast: 52,
+  pixelSize: 12,
+  paletteId: 'pico8-16',
+  saturationBoost: 25,
+  showGrid: false,
+  exportFormat: 'image/png',
+};
 
 export function SketchAndPixelWorkbench() {
   const { t } = useApp();
@@ -28,23 +54,40 @@ export function SketchAndPixelWorkbench() {
   const previewPixelsRef = useRef<{ rgba: Uint8ClampedArray; w: number; h: number } | null>(null);
   const currentObjectUrlRef = useRef<string | null>(null);
 
-  const [mode, setMode] = useState<ArtMode>('sketch');
+  const artHistory = useHistory<SketchPixelState>(DEFAULT_SKETCH_PIXEL_STATE, {
+    maxSteps: 20,
+    debounceMs: 220,
+  });
+  const art = artHistory.state;
+  const {
+    mode,
+    sketchStyle,
+    sketchDetail,
+    sketchContrast,
+    pixelSize,
+    paletteId,
+    saturationBoost,
+    showGrid,
+    exportFormat,
+  } = art;
+
+  const setMode = (v: ArtMode) => artHistory.set((p) => ({ ...p, mode: v }), { immediate: true });
+  const setSketchStyle = (v: SketchStylePreset) =>
+    artHistory.set((p) => ({ ...p, sketchStyle: v }), { immediate: true });
+  const setSketchDetail = (v: number) => artHistory.set((p) => ({ ...p, sketchDetail: v }));
+  const setSketchContrast = (v: number) => artHistory.set((p) => ({ ...p, sketchContrast: v }));
+  const setPixelSize = (v: number) => artHistory.set((p) => ({ ...p, pixelSize: v }));
+  const setPaletteId = (v: PixelPaletteId) =>
+    artHistory.set((p) => ({ ...p, paletteId: v }), { immediate: true });
+  const setSaturationBoost = (v: number) => artHistory.set((p) => ({ ...p, saturationBoost: v }));
+  const setShowGrid = (v: boolean) =>
+    artHistory.set((p) => ({ ...p, showGrid: v }), { immediate: true });
+  const setExportFormat = (v: 'image/png' | 'image/jpeg' | 'image/webp') =>
+    artHistory.set((p) => ({ ...p, exportFormat: v }), { immediate: true });
+
   const [sourceName, setSourceName] = useState('');
   const [sourceDims, setSourceDims] = useState<{ w: number; h: number } | null>(null);
   const [viewMode, setViewMode] = useState<'effect' | 'original'>('effect');
-
-  // Sketch options
-  const [sketchStyle, setSketchStyle] = useState<SketchStylePreset>('graphite');
-  const [sketchDetail, setSketchDetail] = useState(55);
-  const [sketchContrast, setSketchContrast] = useState(52);
-
-  // Pixel art options
-  const [pixelSize, setPixelSize] = useState(12);
-  const [paletteId, setPaletteId] = useState<PixelPaletteId>('pico8-16');
-  const [saturationBoost, setSaturationBoost] = useState(25);
-  const [showGrid, setShowGrid] = useState(false);
-
-  const [exportFormat, setExportFormat] = useState<'image/png' | 'image/jpeg' | 'image/webp'>('image/png');
   const [isDragging, setIsDragging] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -362,15 +405,15 @@ export function SketchAndPixelWorkbench() {
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  setSketchDetail(55);
-                  setSketchContrast(52);
-                  setSketchStyle('graphite');
-                  setPixelSize(12);
-                  setPaletteId('pico8-16');
-                  setSaturationBoost(25);
-                  setShowGrid(false);
-                }}
+                onClick={() =>
+                  artHistory.set(
+                    (p) => ({
+                      ...DEFAULT_SKETCH_PIXEL_STATE,
+                      mode: p.mode,
+                    }),
+                    { immediate: true }
+                  )
+                }
                 className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -621,11 +664,33 @@ export function SketchAndPixelWorkbench() {
               />
             </div>
 
-            {sourceDims && (
-              <p className="mt-3 font-mono-tabular text-xs text-[var(--text-secondary)]">
-                {sourceName} · {sourceDims.w}×{sourceDims.h} px
-              </p>
-            )}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              {sourceDims ? (
+                <p className="font-mono-tabular text-xs text-[var(--text-secondary)]">
+                  {sourceName} · {sourceDims.w}×{sourceDims.h} px
+                </p>
+              ) : (
+                <span />
+              )}
+              <HistoryControls
+                canUndo={artHistory.canUndo}
+                canRedo={artHistory.canRedo}
+                onUndo={artHistory.undo}
+                onRedo={artHistory.redo}
+                historyCount={artHistory.historyCount}
+                futureCount={artHistory.futureCount}
+                onReset={() =>
+                  artHistory.set(
+                    (p) => ({
+                      ...DEFAULT_SKETCH_PIXEL_STATE,
+                      mode: p.mode,
+                    }),
+                    { immediate: true }
+                  )
+                }
+                compact
+              />
+            </div>
           </div>
         </div>
       </div>

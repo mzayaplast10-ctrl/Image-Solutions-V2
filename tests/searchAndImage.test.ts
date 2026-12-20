@@ -49,7 +49,7 @@ test('searchTools respects section filter and returns nearby suggestions', () =>
 
 test('every available tool has 10 unique FAQs', () => {
   const available = TOOLS.filter((t) => t.status === 'available');
-  assert.equal(available.length, 76);
+  assert.equal(available.length, 82);
   for (const tool of available) {
     assert.equal(tool.faqs.length, 10, `Tool ${tool.id} should have 10 FAQs`);
     const uniqueQ = new Set(tool.faqs.map((f) => f.questionAr));

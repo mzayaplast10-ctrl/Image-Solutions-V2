@@ -789,4 +789,87 @@ export const SEO_TEXT_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
       ],
     },
   },
+
+  'url-jwt-inspector': {
+    slug: 'url-jwt-inspector',
+    category: 'text',
+    toolId: 'url-jwt-inspector',
+    relatedSlugs: ['text-data-extractor', 'text-encoder-decoder', 'regex-tester'],
+    ar: {
+      name: 'مُحلل الروابط ومعاملات UTM ومُفكّك رموز JWT',
+      title: 'تحليل الروابط وتعديل UTM وفك تشفير JWT محليًا مجانًا | حلول النصوص',
+      description:
+        'فكّك الروابط الطويلة وعرض معاملات UTM وتعديلها أو حذفها بضغطة واحدة، وفك ترميز رموز JWT (Header وPayload والتوقيتات) محليًا بأمان داخل المتصفح.',
+      keywords: [
+        'محلل روابط UTM',
+        'فك تشفير JWT أونلاين',
+        'تعديل معاملات الرابط',
+        'jwt decoder local',
+        'utm url parser builder',
+      ],
+      h1: 'مُحلل الروابط ومعاملات UTM ومُفكّك رموز JWT محليًا',
+      intro:
+        'أداة مزدوجة للمطورين والمسوقين: تفكيك الروابط الطويلة وإدارة معاملات التتبع UTM بسهولة، مع فك ترميز رموز JWT وعرض الرأس والحمولة وحالة الصلاحية بأمان تام.',
+      steps: [
+        'اختر تبويب «محلل الروابط ومعاملات UTM» أو «مُفكّك رموز JWT».',
+        'الصق الرابط أو رمز JWT لعرض جميع الأجزاء والمعاملات والطوابع الزمنية تلقائيًا.',
+        'عدّل معاملات UTM أو انسخ الرابط المُحدّث أو انسخ كائنات Header وPayload بصيغة JSON.',
+      ],
+      faqs: [
+        {
+          question: 'هل يتم إرسال رموز JWT أو الروابط الخاصة إلى أي خادم؟',
+          answer:
+            'لا إطلاقًا — تتم جميع عمليات التحليل وفك ترميز Base64URL محليًا بالكامل داخل متصفحك دون أي طلب شبكي.',
+        },
+        {
+          question: 'هل تتحقق الأداة من صحة التوقيع السري لرمز JWT؟',
+          answer:
+            'لا، هذه الأداة مخصصة للفحص والعرض فقط (Decode) ولا تطلب منك أبدًا إدخال أي مفتاح سري.',
+        },
+        {
+          question: 'هل يمكنني حذف جميع معاملات التتبع UTM من رابط بضغطة واحدة؟',
+          answer:
+            'نعم، استخدم زر «حذف كل UTM» لإزالة معاملات التتبع فورًا مع الحفاظ على بقية معاملات الرابط.',
+        },
+      ],
+    },
+    en: {
+      name: 'URL/UTM Inspector & JWT Decoder',
+      title: 'URL & UTM Parameter Inspector + Local JWT Decoder | Text Solutions',
+      description:
+        'Parse long URLs, inspect/edit or strip UTM tracking parameters, and safely decode JWT headers, payloads, and expiration claims 100% locally in your browser.',
+      keywords: [
+        'url utm inspector',
+        'jwt decoder offline',
+        'parse query parameters',
+        'remove utm tracking params',
+        'decode jwt token locally',
+      ],
+      h1: 'URL & UTM Parameter Inspector and Safe Local JWT Decoder',
+      intro:
+        'A dual developer and marketer utility: break down long URLs, edit or strip UTM parameters in one click, and decode JWT headers, payloads, and exp/iat timestamps completely offline.',
+      steps: [
+        'Switch between the URL & UTM Inspector tab and the JWT Token Decoder tab.',
+        'Paste any URL or JWT (with or without Bearer prefix) to inspect structured fields immediately.',
+        'Edit or strip UTM parameters and copy the rebuilt URL, or copy decoded JWT Header/Payload JSON.',
+      ],
+      faqs: [
+        {
+          question: 'Are my JWT tokens or URLs ever transmitted over the network?',
+          answer:
+            'Never—all URL parsing and Base64URL JWT decoding execute strictly client-side in your browser.',
+        },
+        {
+          question: 'Does the JWT decoder verify the cryptographic signature?',
+          answer:
+            'No—it performs read-only decoding for safe inspection so you never need to enter secret keys.',
+        },
+        {
+          question: 'Can I remove all UTM tracking parameters in one click?',
+          answer:
+            'Yes—click Strip All UTM to clean marketing tracking parameters while preserving functional query params.',
+        },
+      ],
+    },
+  },
 };

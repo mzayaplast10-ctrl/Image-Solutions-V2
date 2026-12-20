@@ -85,6 +85,7 @@ export function SearchPage({ forcedLang }: SearchPageProps = {}) {
             { id: 'pdf', ar: 'حلول PDF', en: 'PDF' },
             { id: 'file', ar: 'حلول الملفات', en: 'Files' },
             { id: 'text', ar: 'حلول النصوص', en: 'Text' },
+            { id: 'excel', ar: 'حلول Excel', en: 'Excel' },
           ] as Array<{ id: SectionId | 'all'; ar: string; en: string }>
         ).map((sec) => (
           <button

@@ -52,6 +52,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import { useEditHistory } from '../../hooks/useEditHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 import {
   BACKGROUND_PRESETS,
   DESIGN_TEMPLATES,
@@ -1718,18 +1719,27 @@ export function ImageWorkbench({ initialTab = 'resize' }: ImageWorkbenchProps) {
               </div>
             </div>
 
-            {/* Bottom Metrics Bar */}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-secondary)] font-mono-tabular">
-              <div>
-                {t('الأصل:', 'Original:')} {originalDims.w}×{originalDims.h} px
-                {originalBytes > 0 ? ` · ${formatBytes(originalBytes)}` : ''}
+            {/* Bottom Metrics & Undo/Redo Controls Bar */}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-secondary)]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tabular">
+                <span>
+                  {t('الأصل:', 'Original:')} {originalDims.w}×{originalDims.h} px
+                  {originalBytes > 0 ? ` · ${formatBytes(originalBytes)}` : ''}
+                </span>
+                <span>
+                  {t('الناتج:', 'Output:')} {contentW}×{contentH} px ·{' '}
+                  {state.exportFormat.replace('image/', '').toUpperCase()}
+                  {estimatedBytes > 0 ? ` · ~${formatBytes(estimatedBytes)}` : ''}
+                  {savingsPct !== null && savingsPct > 0 ? ` (-${savingsPct}%)` : ''}
+                </span>
               </div>
-              <div>
-                {t('الناتج:', 'Output:')} {contentW}×{contentH} px ·{' '}
-                {state.exportFormat.replace('image/', '').toUpperCase()}
-                {estimatedBytes > 0 ? ` · ~${formatBytes(estimatedBytes)}` : ''}
-                {savingsPct !== null && savingsPct > 0 ? ` (-${savingsPct}%)` : ''}
-              </div>
+              <HistoryControls
+                canUndo={canUndo}
+                canRedo={canRedo}
+                onUndo={undo}
+                onRedo={redo}
+                compact
+              />
             </div>
           </div>
 

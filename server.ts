@@ -14,6 +14,7 @@ import {
   saveHostedImage,
 } from './src/lib/imageToLinkServer.ts';
 import { buildRobotsTxt, buildSitemapXml } from './src/lib/seo.ts';
+import { parseOcrTableJson } from './src/lib/excelTableOcrEngine.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -279,6 +280,192 @@ async function startServer() {
       res.status(500).json({
         error:
           'حدث خطأ أثناء معالجة الصورة عبر الذكاء الاصطناعي. يمكنك المحاولة مجدداً أو التبديل إلى الوضع المحلي السريع. / Failed to process image with AI Vision OCR. Please retry or use Fast Local OCR.',
+      });
+    }
+  });
+
+  // Dedicated AI Table Structure OCR endpoint for Excel Table Studio (structured JSON with merges & RTL/LTR)
+  app.post('/api/excel/ocr-table', express.json({ limit: '10mb' }), async (req, res) => {
+    const clientIp = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'local')
+      .split(',')[0]
+      .trim();
+    if (!checkVisionRateLimit(clientIp)) {
+      res.status(429).json({
+        error:
+          'تجاوزت الحد المؤقت لطلبات الذكاء الاصطناعي. يرجى الانتظار دقيقة والمحاولة مجدداً. / Too many AI Table OCR requests. Please wait a minute and try again.',
+      });
+      return;
+    }
+
+    try {
+      const { imageDataUrl, preferredDirection = 'auto' } = req.body ?? {};
+      if (typeof imageDataUrl !== 'string' || !/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(imageDataUrl)) {
+        res.status(400).json({
+          error: 'يرجى إرسال صورة جدول صالحة (PNG / JPG / WebP). / Please upload a valid PNG, JPG, or WebP table image.',
+        });
+        return;
+      }
+
+      const safeDir =
+        preferredDirection === 'rtl' || preferredDirection === 'ltr' ? preferredDirection : 'auto';
+
+      const commaIdx = imageDataUrl.indexOf(',');
+      const base64Payload = imageDataUrl.slice(commaIdx + 1).trim();
+      const buffer = Buffer.from(base64Payload, 'base64');
+      if (buffer.byteLength < 32 || buffer.byteLength > 6 * 1024 * 1024) {
+        res.status(400).json({
+          error: 'حجم الصورة يجب أن يكون أقل من 6 ميجابايت. / Image size must be under 6 MB.',
+        });
+        return;
+      }
+
+      const detectedMime = detectImageMimeFromBytes(new Uint8Array(buffer));
+      if (!detectedMime) {
+        res.status(400).json({
+          error: 'محتوى الملف ليس صورة صالحة مدعومة. / File content is not a supported raster image.',
+        });
+        return;
+      }
+
+      const ai = getGeminiClient();
+      if (!ai) {
+        res.status(503).json({
+          error:
+            'مفتاح GEMINI_API_KEY غير متوفر حالياً في إعدادات الخادم (Settings > Secrets). / GEMINI_API_KEY is not configured in Settings > Secrets.',
+        });
+        return;
+      }
+
+      const directionHint =
+        safeDir === 'rtl'
+          ? 'Treat the table as RTL (Arabic/Hebrew/Persian): column c=0 MUST be the RIGHTMOST column.'
+          : safeDir === 'ltr'
+          ? 'Treat the table as LTR: column c=0 MUST be the LEFTMOST column.'
+          : 'Auto-detect direction: if the table is predominantly Arabic/Hebrew/Persian, set direction="rtl" and make column c=0 the RIGHTMOST column; otherwise set direction="ltr" and make column c=0 the LEFTMOST column.';
+
+      const tableSchema = {
+        type: 'object',
+        properties: {
+          title: {
+            type: 'string',
+            description: 'Short concise worksheet title (max 30 chars) describing the table.',
+          },
+          direction: {
+            type: 'string',
+            enum: ['rtl', 'ltr'],
+            description: 'Detected reading direction of the table.',
+          },
+          headerText: {
+            type: 'string',
+            description: 'Any document header text above the main table (e.g. school/company name, date, exam title). Empty string if none.',
+          },
+          footerText: {
+            type: 'string',
+            description: 'Any document footer text below the main table (e.g. signatures, notes, approval lines). Empty string if none.',
+          },
+          rowCount: {
+            type: 'integer',
+            description: 'Total number of grid rows (1 to 60).',
+          },
+          colCount: {
+            type: 'integer',
+            description: 'Total number of grid columns (1 to 26).',
+          },
+          cells: {
+            type: 'array',
+            description: 'All non-empty or merged/styled cells using 0-based row (r) and column (c) coordinates. Merged cells are specified ONLY at their top-left (in LTR) or top-right (in RTL) origin with rowSpan and/or colSpan > 1; do not emit covered cells.',
+            items: {
+              type: 'object',
+              properties: {
+                r: { type: 'integer' },
+                c: { type: 'integer' },
+                text: { type: 'string' },
+                rowSpan: { type: 'integer' },
+                colSpan: { type: 'integer' },
+                bold: { type: 'boolean' },
+                align: { type: 'string', enum: ['left', 'center', 'right'] },
+                bgColor: { type: 'string', description: 'Optional 6-digit hex fill color like #E2E8F0 only if clearly shaded.' },
+                color: { type: 'string', description: 'Optional 6-digit hex text color like #FFFFFF only if light text on dark background.' },
+              },
+              required: ['r', 'c', 'text'],
+            },
+          },
+        },
+        required: ['direction', 'rowCount', 'colCount', 'cells'],
+      };
+
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        system_instruction:
+          'You are a world-class spreadsheet and table-structure OCR engine. Analyze the provided image of a printed, scanned, photographed, or digital table (including Arabic school transcripts, invoices, attendance sheets, schedules, and multi-header reports). Extract EVERY row, column, merged cell (rowSpan / colSpan), and verbatim text value accurately in its original language without translating or summarizing. Never invent missing text. Preserve exact numbers, grades, dates, and codes. For merged cells, emit only the origin cell with rowSpan/colSpan and skip covered coordinates so merges never overlap. In RTL tables, column index c=0 is the RIGHTMOST column and increases leftward. Capture separate document titles/banners/metadata above the table in headerText and signatures/footnotes below the table in footerText. Return ONLY valid JSON matching the schema.',
+        input: [
+          {
+            type: 'image',
+            mime_type: detectedMime,
+            data: buffer.toString('base64'),
+          },
+          {
+            type: 'text',
+            text: `Extract the full table structure, merged cells, text verbatim, headerText, and footerText into the JSON schema. ${directionHint} Keep rowCount <= 60 and colCount <= 26.`,
+          },
+        ],
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: tableSchema,
+        },
+        generation_config: {
+          thinking_level: 'medium',
+        },
+        store: false,
+      });
+
+      const rawOutput = (interaction.output_text ?? '').trim();
+      if (!rawOutput) {
+        res.status(502).json({
+          error:
+            'لم يُرجع محرك الذكاء الاصطناعي بيانات جدول من هذه الصورة. تأكد من وضوح الصورة وأعد المحاولة. / The AI engine returned no table data for this image. Please try a clearer image.',
+        });
+        return;
+      }
+
+      const tablePayload = parseOcrTableJson(rawOutput);
+      if (tablePayload.cells.length === 0) {
+        res.status(422).json({
+          error:
+            'لم يتم اكتشاف جدول واضح داخل هذه الصورة. جرّب قص الصورة حول حدود الجدول أو رفع صورة أوضح. / No clear table structure was detected in this image. Try cropping closer to the table borders or using a sharper photo.',
+        });
+        return;
+      }
+
+      res.json({
+        table: tablePayload,
+        mode: 'ai-table-ocr',
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'AI Table OCR failed';
+      const isQuota =
+        msg.includes('RESOURCE_EXHAUSTED') ||
+        msg.includes('429') ||
+        msg.includes('Rate limit exceeded');
+      if (isQuota) {
+        res.status(429).json({
+          error:
+            'تم الوصول لحد الاستخدام المؤقت لخدمة الذكاء الاصطناعي. يرجى المحاولة بعد قليل. / AI Table OCR rate limit reached. Please retry shortly.',
+        });
+        return;
+      }
+      if (msg.includes('PERMISSION_DENIED') || msg.includes('403') || msg.includes('API_KEY_INVALID')) {
+        res.status(403).json({
+          error:
+            'مفتاح API الحالي لا يملك صلاحية استخدام خدمة الرؤية الذكية. تحقق من Settings > Secrets. / API key lacks permission for AI Table OCR. Check Settings > Secrets.',
+        });
+        return;
+      }
+      console.error('[/api/excel/ocr-table] Unexpected error:', msg);
+      res.status(500).json({
+        error:
+          'حدث خطأ أثناء تحليل الجدول بالذكاء الاصطناعي. يرجى المحاولة مجدداً بصورة أوضح. / Failed to analyze table image with AI. Please retry with a clearer image.',
       });
     }
   });

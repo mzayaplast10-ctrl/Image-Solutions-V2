@@ -42,6 +42,7 @@ import {
   type SplitPdfOutputFile,
 } from '../../lib/pdfPagesEngine.ts';
 import { renderPdfThumbnails } from '../../lib/pdfThumbnails.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 
 export type PdfWorkbenchTab = 'merge' | 'split' | 'organize';
 
@@ -175,6 +176,7 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
   const [sources, setSources] = useState<PdfSourceDoc[]>([]);
   const [plan, setPlan] = useState<PdfPagePlanItem[]>([]);
   const [history, setHistory] = useState<PdfPagePlanItem[][]>([]);
+  const [future, setFuture] = useState<PdfPagePlanItem[][]>([]);
   const [thumbnails, setThumbnails] = useState<Record<string, string>>({});
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
@@ -229,23 +231,42 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
 
   const selectedCount = selectedIds.size;
 
+  const planRef = useRef(plan);
+  planRef.current = plan;
+  const historyRef = useRef(history);
+  historyRef.current = history;
+  const futureRef = useRef(future);
+  futureRef.current = future;
+
   const pushPlanUpdate = useCallback(
     (updater: (prev: PdfPagePlanItem[]) => PdfPagePlanItem[]) => {
-      setPlan((prev) => {
-        const next = updater(prev);
-        if (next === prev) return prev;
-        setHistory((h) => [...h.slice(-24), prev]);
-        return next;
-      });
+      const prev = planRef.current;
+      const next = updater(prev);
+      if (next === prev) return;
+      planRef.current = next;
+      const nextHistory = [...historyRef.current.slice(-19), prev];
+      historyRef.current = nextHistory;
+      futureRef.current = [];
+      setPlan(next);
+      setHistory(nextHistory);
+      setFuture([]);
       setSplitOutputs([]);
     },
     []
   );
 
-  const handleUndo = () => {
-    if (history.length === 0) return;
-    const prevSnapshot = history[history.length - 1];
-    setHistory((h) => h.slice(0, -1));
+  const handleUndo = useCallback(() => {
+    const h = historyRef.current;
+    if (h.length === 0) return;
+    const prevSnapshot = h[h.length - 1];
+    const curr = planRef.current;
+    const nextHistory = h.slice(0, -1);
+    const nextFuture = [curr, ...futureRef.current].slice(0, 20);
+    historyRef.current = nextHistory;
+    futureRef.current = nextFuture;
+    planRef.current = prevSnapshot;
+    setHistory(nextHistory);
+    setFuture(nextFuture);
     setPlan(prevSnapshot);
     setSelectedIds((old) => {
       const valid = new Set(prevSnapshot.map((p) => p.id));
@@ -253,7 +274,48 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
     });
     setSplitOutputs([]);
     setErrorMsg(null);
-  };
+  }, []);
+
+  const handleRedo = useCallback(() => {
+    const f = futureRef.current;
+    if (f.length === 0) return;
+    const nextSnapshot = f[0];
+    const curr = planRef.current;
+    const nextFuture = f.slice(1);
+    const nextHistory = [...historyRef.current.slice(-19), curr];
+    historyRef.current = nextHistory;
+    futureRef.current = nextFuture;
+    planRef.current = nextSnapshot;
+    setHistory(nextHistory);
+    setFuture(nextFuture);
+    setPlan(nextSnapshot);
+    setSelectedIds((old) => {
+      const valid = new Set(nextSnapshot.map((p) => p.id));
+      return new Set(Array.from(old).filter((id) => valid.has(id)));
+    });
+    setSplitOutputs([]);
+    setErrorMsg(null);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const hasMod = e.ctrlKey || e.metaKey;
+      if (!hasMod || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName.toLowerCase();
+      if (target?.isContentEditable || tag === 'input' || tag === 'textarea') return;
+      const key = e.key.toLowerCase();
+      if (key === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        handleUndo();
+      } else if ((key === 'z' && e.shiftKey) || key === 'y') {
+        e.preventDefault();
+        handleRedo();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleRedo, handleUndo]);
 
   const ingestPdfFiles = useCallback(
     async (
@@ -447,6 +509,7 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
     setSources([]);
     setPlan([]);
     setHistory([]);
+    setFuture([]);
     setThumbnails({});
     setSelectedIds(new Set());
     setSplitOutputs([]);
@@ -1172,6 +1235,17 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
                   </div>
                 );
               })}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-end border-t border-[var(--border-subtle)] pt-3">
+              <HistoryControls
+                canUndo={history.length > 0}
+                canRedo={future.length > 0}
+                onUndo={handleUndo}
+                onRedo={handleRedo}
+                historyCount={history.length}
+                futureCount={future.length}
+                compact
+              />
             </div>
           </div>
 

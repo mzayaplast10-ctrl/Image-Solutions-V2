@@ -3,7 +3,7 @@ import { SEO_PDF_TOOLS_CONFIG } from './seo-pdf-tools-config.ts';
 import { SEO_FILE_TOOLS_CONFIG } from './seo-file-tools-config.ts';
 import { SEO_TEXT_TOOLS_CONFIG } from './seo-text-tools-config.ts';
 
-export type SeoToolCategory = 'images' | 'pdf' | 'files' | 'text';
+export type SeoToolCategory = 'images' | 'pdf' | 'files' | 'text' | 'excel';
 
 export interface SeoFaqEntry {
   question: string;
@@ -2882,6 +2882,587 @@ export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
           question: 'Are uploaded photos or camera frames sent to a server?',
           answer:
             'Never. All image decoding and camera scanning execute 100% locally in your browser.',
+        },
+      ],
+    },
+  },
+
+  'whatsapp-sticker-maker': {
+    slug: 'whatsapp-sticker-maker',
+    category: 'images',
+    toolId: 'whatsapp-sticker-maker',
+    relatedSlugs: ['remove-solid-background', 'favicon-generator', 'add-text-to-image'],
+    ar: {
+      name: 'صانع ملصقات واتساب وتيليجرام',
+      title: 'صانع ملصقات واتساب وتيليجرام 512×512 مجاناً – محلي بالمتصفح | حلول الصور',
+      description:
+        'حوّل أي صورة إلى ملصق واتساب أو تيليجرام جاهز بمقاس 512×512 بصيغة WebP أو PNG مع حدود بيضاء وعزل الخلفية ونص مخصص محلياً داخل المتصفح.',
+      keywords: [
+        'صانع ملصقات واتساب',
+        'تحويل صورة إلى ملصق تيليجرام',
+        'ملصقات WebP مقاس 512×512',
+        'ملصق واتساب بحدود بيضاء',
+        'إنشاء ستيكرات واتساب مجاناً',
+      ],
+      h1: 'صانع ملصقات واتساب وتيليجرام بمقاس 512×512 مع حدود ونصوص مخصصة',
+      intro:
+        'صمّم ملصقات واتساب وتيليجرام جاهزة للنشر فوراً داخل متصفحك: قصّ ذكي بالأشكال (مربع/دائرة/قلب/نجمة)، عزل تلقائي للخلفية الصلبة، حدود بيضاء أو ملونة (Outline)، ونص عربي أو إنجليزي مع مراقبة فورية لحدود الحجم.',
+      steps: [
+        'ارفع صورة أو الصقها مباشرة (Ctrl+V) أو اختر قالب الملصق التجريبي.',
+        'فعّل إزالة الخلفية الصلبة عند الحاجة، واختر الشكل ولون وسُمك الحد الخارجي وأضف نصك المخصص.',
+        'اختر صيغة WebP أو PNG واضبط الجودة لتحقيق حجم أقل من 100 KB لواتساب أو 512 KB لتيليجرام ثم حمّل الملصق.',
+      ],
+      faqs: [
+        {
+          question: 'ما هي أبعاد وحجم الملصق المناسب لواتساب وتيليجرام؟',
+          answer:
+            'يتطلب كل من واتساب وتيليجرام مقاس 512×512 بكسل بخلفية شفافة. يوصي واتساب بحجم أقل من 100 KB بصيغة WebP، وتيليجرام بأقل من 512 KB بصيغة WebP أو PNG.',
+        },
+        {
+          question: 'هل يمكنني إضافة حدود بيضاء خارجية (Die-Cut Outline) حول الملصق؟',
+          answer:
+            'نعم، يمكنك ضبط سُمك ولون الحد الخارجي والظل الخفيف فورياً لإبراز الملصق على الخلفيات الفاتحة والداكنة في المحادثات.',
+        },
+        {
+          question: 'هل تُرفع صوري الشخصية إلى أي خادم أثناء إنشاء الملصق؟',
+          answer:
+            'لا مطلقاً، جميع خطوات عزل الخلفية والرسم والتصدير تعمل محلياً 100% داخل متصفحك دون رفع أي ملف.',
+        },
+      ],
+    },
+    en: {
+      name: 'WhatsApp & Telegram Sticker Maker',
+      title: 'Free WhatsApp & Telegram Sticker Maker (512×512 WebP/PNG) | Image Solutions',
+      description:
+        'Convert any photo into a ready 512×512 WebP or PNG sticker for WhatsApp and Telegram with white die-cut outline, background removal, and custom text locally.',
+      keywords: [
+        'whatsapp sticker maker',
+        'telegram sticker creator',
+        '512x512 webp sticker converter',
+        'white outline sticker maker',
+        'free custom sticker maker online',
+      ],
+      h1: 'Create 512×512 WhatsApp & Telegram Stickers with Outlines & Text',
+      intro:
+        'Turn any photo or illustration into a chat-ready 512×512 sticker 100% locally in your browser. Remove solid edges, pick shapes, add crisp white or colored die-cut outlines, layer bilingual captions, and monitor WhatsApp (100 KB) and Telegram (512 KB) size limits live.',
+      steps: [
+        'Upload an image, paste from clipboard (Ctrl+V), or load the built-in sample icon.',
+        'Toggle edge background removal, choose a frame shape, tune outline width/color, and add optional caption text.',
+        'Export as WebP or PNG while checking the live WhatsApp and Telegram file-size indicators.',
+      ],
+      faqs: [
+        {
+          question: 'What dimensions and file size do WhatsApp and Telegram require?',
+          answer:
+            'Both platforms expect transparent 512×512 px stickers. WhatsApp recommends WebP under 100 KB, while Telegram accepts WebP or PNG under 512 KB.',
+        },
+        {
+          question: 'Can I add a classic white die-cut border around my sticker?',
+          answer:
+            'Yes, adjust the outline thickness, color, and optional drop shadow in real time so your sticker stands out in dark and light chats.',
+        },
+        {
+          question: 'Are my photos uploaded to a server when making stickers?',
+          answer:
+            'Never. Background removal, outline rendering, captioning, and WebP/PNG encoding execute 100% locally inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'photo-colorizer-restorer': {
+    slug: 'photo-colorizer-restorer',
+    category: 'images',
+    toolId: 'photo-colorizer-restorer',
+    relatedSlugs: ['adjust-image-colors', 'image-filters', 'image-compare-slider'],
+    ar: {
+      name: 'تلوين وترميم الصور القديمة',
+      title: 'تلوين الصور القديمة بالأبيض والأسود وترميمها محلياً مجاناً | حلول الصور',
+      description:
+        'رمّم الصور القديمة والباهتة ولوّن صور الأبيض والأسود وضبط التباين والسطوع والحدة وتقليل الضوضاء محلياً داخل المتصفح مع مقارنة قبل وبعد.',
+      keywords: [
+        'تلوين الصور القديمة',
+        'ترميم صور الأبيض والأسود',
+        'تحسين الصور الباهتة محلياً',
+        'ضبط تباين ووضوح الصورة',
+        'مقارنة قبل وبعد للصور',
+      ],
+      h1: 'تلوين الصور القديمة بالأبيض والأسود وترميم التباين والوضوح محلياً',
+      intro:
+        'أعِد الحياة للصور العائلية القديمة واللقطات الباهتة مباشرة داخل متصفحك: استعادة تلقائية للتباين والمدى الديناميكي (Auto-Levels)، تلوين لوني متدرج حسب الإضاءة (Split-Tone Colorization)، زيادة الحدة، تقليل التحبب، ومقارنة فورية قبل وبعد.',
+      steps: [
+        'ارفع صورة قديمة أو بالأبيض والأسود، أو الصقها، أو جرّب الصورة التراثية النموذجية.',
+        'اختر أحد قوالب التلوين والترميم الستة أو عدّل السطوع والتباين والدفء والتشبع والحدة يدوياً.',
+        'اسحب شريط المقارنة قبل وبعد للتأكد من النتيجة ثم نزّل الصورة بصيغة JPG أو PNG أو WebP.',
+      ],
+      faqs: [
+        {
+          question: 'كيف تعمل ميزة تلوين الصور بالأبيض والأسود محلياً بدون خادم؟',
+          answer:
+            'تستخدم الأداة خوارزمية معالجة بكسلات محلية تعتمد على تحليل الإضاءة (Luminance-Guided Split-Tone) لمزج تدرجات الظلال والدرجات المتوسطة والإضاءات العالية بأسلوب دافئ أو سينمائي أو كلاسيكي مع حفظ خصوصية صورك 100%.',
+        },
+        {
+          question: 'هل تستطيع الأداة تحسين الصور الباهتة أو منخفضة التباين؟',
+          answer:
+            'نعم، يفعل خيار استعادة التباين التلقائي (Auto-Levels) تمديد المدى الديناميكي للظلال والإضاءات لإزالة طبقة البهتان واستعادة عمق الصورة.',
+        },
+        {
+          question: 'هل يتم إرسال الصور العائلية القديمة إلى الإنترنت؟',
+          answer:
+            'لا إطلاقاً، تتم كامل عمليات الترميم والتلوين والتصدير داخل جهازك مباشرة ولا تُحفظ أي نسخة على أي خادم.',
+        },
+      ],
+    },
+    en: {
+      name: 'Old Photo Colorizer & Restorer',
+      title: 'Free B&W Photo Colorizer & Fade Restorer – 100% Local | Image Solutions',
+      description:
+        'Restore faded old photos, colorize black-and-white images, boost contrast and sharpness, reduce grain, and compare Before/After 100% locally in your browser.',
+      keywords: [
+        'old photo colorizer',
+        'black and white photo restorer',
+        'fix faded vintage photos',
+        'photo contrast sharpness tool',
+        'before after photo restore',
+      ],
+      h1: 'Restore Faded Photos & Colorize Black-and-White Pictures Locally',
+      intro:
+        'Revive vintage family snapshots and washed-out scans directly in your browser using auto-levels fade recovery, edge-friendly mild denoising, luminance-guided split-tone colorization presets, fine sharpness controls, and an interactive Before/After comparison slider.',
+      steps: [
+        'Upload an old or black-and-white image, paste from clipboard, or try the built-in vintage sample.',
+        'Pick one of 6 restoration/colorization presets or fine-tune contrast, brightness, warmth, saturation, and sharpen sliders.',
+        'Drag the Before/After divider to review the restoration and export as JPG, PNG, or WebP.',
+      ],
+      faqs: [
+        {
+          question: 'How does browser-local B&W photo colorization work?',
+          answer:
+            'It uses fast luminance-guided three-stop split-tone pixel mapping to blend rich shadows, natural midtones, and warm highlights—delivering artistic vintage colorization completely offline with zero AI server uploads.',
+        },
+        {
+          question: 'Can it fix washed-out or foggy old scans?',
+          answer:
+            'Yes, enabling Auto-Levels stretches the image dynamic range across the full 0–255 spectrum to lift haze and restore crisp blacks and highlights.',
+        },
+        {
+          question: 'Are my private family photos ever uploaded anywhere?',
+          answer:
+            'Never. Every pixel calculation and download runs 100% inside your browser memory.',
+        },
+      ],
+    },
+  },
+
+  'passport-id-photo-maker': {
+    slug: 'passport-id-photo-maker',
+    category: 'images',
+    toolId: 'passport-id-photo-maker',
+    relatedSlugs: ['crop-image', 'resize-image', 'remove-solid-background'],
+    ar: {
+      name: 'صانع صور الجواز والهوية الشخصية',
+      title: 'صانع صور الجواز والهوية 35×45 مم وورقة طباعة 300 DPI مجاناً | حلول الصور',
+      description:
+        'جهّز صور الجواز والتأشيرة والهوية بالمقاسات الرسمية (سعودي، شنغن، أمريكي، إماراتي، كندي) مع دليل حيوي وتبديل الخلفية وتصدير ورقة طباعة 4×6 أو A4 محلياً.',
+      keywords: [
+        'صانع صور الجواز',
+        'مقاس صورة الجواز 35x45',
+        'صورة هوية خلفية بيضاء',
+        'ورقة طباعة صور شخصية 4x6',
+        'تعديل صورة الفيزا الأمريكية 2x2',
+      ],
+      h1: 'صانع صور الجواز والهوية الشخصية بدقة 300 DPI وورقة طباعة جاهزة',
+      intro:
+        'حوّل صورتك الشخصية إلى صورة رسمية مطابقة لمقاسات الجوازات والتأشيرات (35×45 مم للسعودية وشنغن، 2×2 إنش لأمريكا، 40×60 مم للهوية الإماراتية) محلياً داخل متصفحك مع دليل محاذاة حيوي للوجه والعيون، تبديل لون الخلفية الصلبة، وتوليد ورقة طباعة جاهزة بمقاسات 4×6 أو 5×7 أو A4 مع خطوط قص.',
+      steps: [
+        'ارفع صورة شخصية بإضاءة متوازنة أو الصقها مباشرة أو جرّب النموذج الجاهز.',
+        'اختر المقاس الرسمي للدولة وضبط التكبير وموضع الوجه بمحاذاة الدليل الحيوي للرأس والعيون والذقن.',
+        'بدّل لون الخلفية عند الحاجة ثم حمّل الصورة المفردة (300 DPI) أو ورقة الطباعة المجمعة بضغطة واحدة.',
+      ],
+      faqs: [
+        {
+          question: 'ما المقاسات الرسمية المدعومة في صانع صور الجواز والهوية؟',
+          answer:
+            'يدعم صانع الصور مقاسات 35×45 مم (السعودية، شنغن، بريطانيا)، 51×51 مم / 2×2 إنش (الجواز والتأشيرة الأمريكية)، 40×60 مم (الهوية الإماراتية)، 50×70 مم (كندا)، ومقاس السيرة الذاتية المربع بدقة 300 DPI.',
+        },
+        {
+          question: 'كيف أطبع عدة نسخ من الصورة الشخصية بتكلفة منخفضة؟',
+          answer:
+            'اختر تبويب «ورقة طباعة» ثم حدّد مقاس الورق (4×6 إنش أو 5×7 أو A4)، وستوزّع الأداة النسخ تلقائياً مع خطوط قص متقطعة جاهزة للطباعة المباشرة في أي مطبعة أو استوديو.',
+        },
+        {
+          question: 'هل تُرفع صوري الشخصية أو الرسمية إلى أي خادم خارجي؟',
+          answer:
+            'لا إطلاقاً، تتم كامل عمليات القص والمحاذاة واستبدال الخلفية وتوليد ورقة الطباعة محلياً 100% داخل متصفحك.',
+        },
+      ],
+    },
+    en: {
+      name: 'ID & Passport Photo Maker',
+      title: 'Free Passport & ID Photo Maker (35×45 mm, 2×2 in, 300 DPI Print Sheet) | Image Solutions',
+      description:
+        'Create compliant passport, visa, and ID photos (35×45 mm EU/Saudi, 2×2 in US, 40×60 mm UAE) with biometric guides, solid backdrop switch, and 4×6/A4 print sheets locally.',
+      keywords: [
+        'passport photo maker',
+        'id photo 35x45 mm online',
+        'us visa 2x2 photo tool',
+        'passport print sheet 4x6',
+        'white background id photo maker',
+      ],
+      h1: 'Create Compliant 300 DPI Passport & ID Photos with Print Sheets',
+      intro:
+        'Frame, align, and export official passport, visa, and ID photos directly in your browser. Includes presets for Saudi/Schengen/EU (35×45 mm), US (2×2 in), UAE ID (40×60 mm), UK, Canada (50×70 mm), biometric crown/eye/chin guides, optional solid background replacement, and automatic multi-copy 4×6, 5×7, or A4 print sheets with cut lines.',
+      steps: [
+        'Upload a clear portrait photo, paste from clipboard, or preview using the built-in sample portrait.',
+        'Pick your official country standard and align your head using the biometric crown, eye, and chin guides.',
+        'Optionally replace a plain backdrop color, then download either the single 300 DPI photo or a tiled print sheet.',
+      ],
+      faqs: [
+        {
+          question: 'Which passport and visa photo sizes are supported?',
+          answer:
+            'Includes 35×45 mm (Saudi/Schengen/EU/UK), 2×2 in / 51×51 mm (US Passport & Visa), 40×60 mm (UAE ID), 50×70 mm (Canada), and 50×50 mm CV square—all rendered at crisp 300 DPI.',
+        },
+        {
+          question: 'How does the multi-copy print sheet export work?',
+          answer:
+            'Switch to Print Sheet mode and choose 4×6 in, 5×7 in, or A4 paper. The tool tiles maximum copies automatically with optional dashed cut guides ready for local printing.',
+        },
+        {
+          question: 'Are my personal ID or passport photos uploaded to any server?',
+          answer:
+            'Never. Every crop, color adjustment, backdrop replacement, and print-sheet export runs 100% locally in your browser.',
+        },
+      ],
+    },
+  },
+
+  'images-to-gif-maker': {
+    slug: 'images-to-gif-maker',
+    category: 'images',
+    toolId: 'images-to-gif-maker',
+    relatedSlugs: ['image-converter', 'compress-image', 'photo-collage-maker'],
+    ar: {
+      name: 'صانع الصور المتحركة GIF',
+      title: 'تحويل الصور إلى GIF متحرك أونلاين مجاناً – محلي بدون علامة مائية | حلول الصور',
+      description:
+        'اجمع عدة صور لتحويلها إلى ملف GIF89a متحرك محلياً داخل المتصفح مع التحكم بالسرعة والأبعاد وعدد الألوان وتأثير الذهاب والإياب (Boomerang) بدون علامة مائية.',
+      keywords: [
+        'تحويل الصور إلى GIF',
+        'صانع صور متحركة GIF',
+        'دمج صور في صورة متحركة',
+        'إنشاء GIF بدون علامة مائية',
+        'تعديل سرعة حركة GIF',
+      ],
+      h1: 'تحويل الصور المتعددة إلى GIF متحرك محلياً بدون علامة مائية',
+      intro:
+        'حوّل سلسلة من الصور الثابتة إلى ملف GIF89a متحرك عالي الجودة مباشرة داخل متصفحك: ترتيب مرن للإطارات، تحكم دقيق بسرعة الحركة (FPS)، اختيار الأبعاد وطريقة الملاءمة، عدد التكرارات، وضع الذهاب والإياب (Boomerang)، وضبط لوحة الألوان التكيفية لموازنة الجودة والحجم.',
+      steps: [
+        'أضف صورتين أو أكثر من جهازك (PNG/JPG/WebP) أو جرّب الإطارات النموذجية الجاهزة.',
+        'رتّب تسلسل الإطارات واضبط الأبعاد وسرعة كل إطار وعدد الألوان وتأثير Boomerang عند الرغبة.',
+        'اضغط «إنشاء ملف GIF المتحرك» لمعاينة الحركة الحقيقية وحجم الملف ثم حمّل ملف .gif فوراً.',
+      ],
+      faqs: [
+        {
+          question: 'هل تعمل أداة تحويل الصور إلى GIF دون رفع ملفاتي للإنترنت؟',
+          answer:
+            'نعم، يبني محرك GIF89a المدمج في المتصفح لوحة الألوان التكيفية وضغط LZW محلياً 100% ولا تغادر صورك جهازك أبدًا.',
+        },
+        {
+          question: 'كيف أقلل حجم ملف GIF الناتج لسهولة مشاركته؟',
+          answer:
+            'خفّض أبعاد العرض والارتفاع قليلًا أو قلّل عدد ألوان اللوحة من 256 إلى 64 أو 128 لونًا لتحصل على حجم ملف أصغر مع حركة سلسة.',
+        },
+        {
+          question: 'هل يضيف صانع GIF أي علامة مائية على الملف المتحرك؟',
+          answer:
+            'لا إطلاقًا، جميع ملفات GIF المصدّرة مجانية ونظيفة تمامًا دون أي شعار أو علامة مائية.',
+        },
+      ],
+    },
+    en: {
+      name: 'Images to Animated GIF Maker',
+      title: 'Free Images to Animated GIF Maker (GIF89a, No Watermark) | Image Solutions',
+      description:
+        'Combine multiple photos into an animated GIF89a locally in your browser. Reorder frames, set speed/FPS, loop count, Boomerang mode, and adaptive color palette with zero watermarks.',
+      keywords: [
+        'images to gif maker',
+        'create animated gif online',
+        'combine photos into gif',
+        'free gif creator no watermark',
+        'boomerang gif generator',
+      ],
+      h1: 'Combine Images into Animated GIFs 100% Locally with No Watermark',
+      intro:
+        'Assemble PNG, JPG, or WebP frames into crisp GIF89a animations entirely in your browser using an adaptive median-cut color palette and pure LZW encoding. Reorder frames, tune frame delay/FPS, resize output dimensions, toggle Boomerang reverse looping, and download clean watermark-free GIFs.',
+      steps: [
+        'Upload two or more images from your device or start with the built-in sample frames.',
+        'Arrange frame order and configure output width/height, frame delay (ms), color palette size, loop count, and optional Boomerang mode.',
+        'Click Generate Animated GIF to encode locally, preview the live animation and file size, and download your .gif file.',
+      ],
+      faqs: [
+        {
+          question: 'Are my photos uploaded to a server to encode the animated GIF?',
+          answer:
+            'Never. Color quantization, LZW compression, and GIF89a binary assembly execute 100% client-side inside your browser.',
+        },
+        {
+          question: 'How do I shrink the final GIF file size?',
+          answer:
+            'Reduce the output pixel dimensions slightly or lower the Color Palette slider from 256 down to 128 or 64 colors to trim bytes while keeping motion smooth.',
+        },
+        {
+          question: 'What does Boomerang Reverse Loop do?',
+          answer:
+            'It appends your middle frames in reverse order so the animation plays smoothly forward and backward instead of jumping abruptly from the last frame to the first.',
+        },
+      ],
+    },
+  },
+
+  'electronic-signature-maker': {
+    slug: 'electronic-signature-maker',
+    category: 'images',
+    toolId: 'electronic-signature-maker',
+    relatedSlugs: ['sign-pdf', 'design-studio', 'watermark-image'],
+    ar: {
+      name: 'صانع التوقيع الإلكتروني الاحترافي',
+      title: 'صانع التوقيع الإلكتروني شفاف PNG مجاناً – رسم أو كتابة محلياً | حلول الصور',
+      description:
+        'أنشئ توقيعاً إلكترونياً احترافياً بالرسم الانسيابي بالماوس أو اللمس أو بالكتابة بخطوط عربية وإنجليزية أنيقة، وصدّره بصيغة PNG شفافة أو SVG محلياً 100% مع التراجع والإعادة.',
+      keywords: [
+        'صانع التوقيع الإلكتروني',
+        'إنشاء توقيع شفاف PNG',
+        'رسم توقيع بالماوس أونلاين',
+        'توقيع إلكتروني بخط عربي',
+        'تصميم توقيع رقمي مجاني',
+      ],
+      h1: 'أنشئ توقيعك الإلكتروني الشفاف بالرسم أو الخط اليدوي محلياً 100%',
+      intro:
+        'لوحة توقيع إلكتروني ناعمة تعمل بالكامل داخل متصفحك دون رفع أي بيانات: ارسم بالماوس أو اللمس أو القلم مع تنعيم المنحنيات تلقائياً، أو اكتب اسمك وحوّله إلى توقيع بخطوط عربية وإنجليزية أنيقة، مع شريط التراجع والإعادة وتصدير PNG شفاف جاهز للمستندات والعقود.',
+      steps: [
+        'اختر وضع الرسم الحر بالماوس واللمس أو وضع الكتابة بالاسم وحدد لون الحبر وسُمك الخط أو نوع الخط اليدوي.',
+        'راجع التوقيع واستخدم زرّي التراجع والإعادة (Undo/Redo) أسفل اللوحة لضبط الميلان وقوس التسطير.',
+        'صدّر التوقيع بصيغة PNG شفافة عالية الوضوح (2x DPI) أو SVG متجهة أو انسخه مباشرة للحافظة.',
+      ],
+      faqs: [
+        {
+          question: 'هل يبقى توقيعي خاصاً ولا يُرفع لأي خادم؟',
+          answer:
+            'نعم، تتم جميع عمليات الرسم وتوليد الخطوط وقص الهوامش والتصدير محلياً 100% داخل متصفحك ولا يغادر توقيعك جهازك أبداً.',
+        },
+        {
+          question: 'هل يمكنني تصدير التوقيع بخلفية شفافة لإضافته إلى Word أو PDF؟',
+          answer:
+            'بالتأكيد، ينتج زر «تصدير PNG شفاف» صورة مقصوصة تلقائياً بخلفية شفافة تماماً جاهزة للوضع على العقود والمستندات.',
+        },
+        {
+          question: 'هل يدعم الأداة خطوطاً عربية لكتابة التوقيع؟',
+          answer:
+            'نعم، تتضمن خطوطاً عربية مثل الرقعة (Aref Ruqaa) والأميري إلى جانب خطوط توقيع إنجليزية انسيابية مع خيار قوس التسطير.',
+        },
+      ],
+    },
+    en: {
+      name: 'Electronic Signature Maker',
+      title: 'Free Electronic Signature Maker (Transparent PNG & SVG) | Image Solutions',
+      description:
+        'Draw smooth ink signatures by mouse or touch or type your name in calligraphic script. Export auto-trimmed transparent PNG or vector SVG 100% locally with 20-step Undo/Redo.',
+      keywords: [
+        'electronic signature maker',
+        'transparent png signature',
+        'draw signature online free',
+        'handwritten signature generator',
+        'digital signature creator svg',
+      ],
+      h1: 'Create Crisp Transparent Electronic Signatures 100% Locally',
+      intro:
+        'Design polished electronic signatures entirely inside your browser with zero uploads. Draw silky Bezier-smoothed strokes using mouse, touch, or stylus, or switch to Type mode with Arabic and English calligraphic fonts, then export auto-trimmed 2x transparent PNG, white-paper PNG, or standalone SVG.',
+      steps: [
+        'Choose Draw mode or Type mode and pick your ink color, stroke thickness, or handwritten script font.',
+        'Refine your signature using the Undo/Redo bar directly below the canvas, slant slider, and optional underline flourish.',
+        'Export an auto-trimmed transparent PNG for documents, white-background PNG, clipboard copy, or crisp vector SVG.',
+      ],
+      faqs: [
+        {
+          question: 'Is my handwritten signature uploaded anywhere?',
+          answer:
+            'No. Every stroke, font render, margin trim, and PNG/SVG export executes 100% client-side in your browser memory.',
+        },
+        {
+          question: 'Can I download a transparent PNG ready for contracts?',
+          answer:
+            'Yes—Export Transparent PNG automatically removes blank edges around your strokes and outputs crisp 2x DPI alpha transparency.',
+        },
+        {
+          question: 'How do Undo and Redo shortcuts work?',
+          answer:
+            'Click the Undo/Redo buttons directly under the canvas or press Ctrl+Z to undo and Ctrl+Y or Ctrl+Shift+Z to redo up to 20 steps.',
+        },
+      ],
+    },
+  },
+
+  'printable-tear-off-flyer-maker': {
+    slug: 'printable-tear-off-flyer-maker',
+    category: 'images',
+    toolId: 'printable-tear-off-flyer-maker',
+    relatedSlugs: ['design-studio', 'photo-collage-maker', 'electronic-signature-maker'],
+    ar: {
+      name: 'صانع إعلانات الورق بأشرطة أرقام قابلة للقص',
+      title: 'صانع إعلانات الورق A4 بأشرطة أرقام للقص PDF و PNG مجاناً | حلول الصور',
+      description:
+        'أنشئ ملصقاً إعلانياً جاهزاً للطباعة بمقاس A4 للبيع أو الإيجار أو المفقودات أو الخدمات مع أشرطة سفلية عمودية بأرقام الهاتف وخطوط قص بالمقص وتصدير PDF أو PNG محلياً.',
+      keywords: [
+        'صانع إعلانات ورقية A4',
+        'ملصق بأشرطة أرقام للقص',
+        'تصميم إعلان للبيع للطباعة',
+        'إعلان مفقودات جاهز للطباعة',
+        'tear off flyer maker',
+      ],
+      h1: 'صمم إعلانات ورقية A4 بأشرطة أرقام قابلة للقص والطباعة محلياً 100%',
+      intro:
+        'أداة عملية لتصميم ملصقات إعلانية ورقية جاهزة للطباعة فوراً على ورق A4: اختر نوع الإعلان (للبيع، للإيجار، مفقودات، خدمات، مطلوب)، أضف صورة وعنواناً وتفاصيل، وولّد تلقائياً أشرطة أرقام عمودية قابلة للقص باليد مع تصدير PDF أو PNG بدون أي علامة مائية.',
+      steps: [
+        'اختر قالب الإعلان المناسب (للبيع، للإيجار، مفقودات، خدمات) وحدد اتجاه اللغة عربي أو إنجليزي.',
+        'أدخل العنوان والسعر والتفاصيل والموقع وارفع صورة اختيارية ثم حدد رقم الهاتف وعدد الأشرطة السفلية.',
+        'اضبط المعاينة باستخدام التراجع والإعادة ثم حمّل ملف PDF جاهز للطباعة بمقاس A4 أو صورة PNG بدقة 2x.',
+      ],
+      faqs: [
+        {
+          question: 'هل ملف PDF الناتج جاهز للطباعة المباشرة على ورق A4؟',
+          answer:
+            'نعم، تُبنى الصفحة بمقاس A4 القياسي (210×297 ملم) مع هوامش واضحة وخطوط قص منقطة مناسبة لجميع الطابعات المنزلية والمكتبية.',
+        },
+        {
+          question: 'هل يمكنني التحكم بعدد أشرطة الأرقام في أسفل الورقة؟',
+          answer:
+            'نعم، اختر من 4 إلى 10 أشرطة عمودية متساوية العرض مع إمكانية تدوير النص لأعلى أو لأسفل وإظهار رموز المقص.',
+        },
+        {
+          question: 'هل تبقى صوري ورقم هاتفي داخل جهازي؟',
+          answer:
+            'نعم، تتم كافة خطوات التصميم والتوليد وتصدير PDF وPNG محلياً 100% داخل متصفحك ولا يُرفع أي ملف.',
+        },
+      ],
+    },
+    en: {
+      name: 'Printable Tear-Off Flyer Maker',
+      title: 'Free Printable Tear-Off Flyer Maker (A4 PDF & PNG Strips) | Image Solutions',
+      description:
+        'Design print-ready A4 flyers for sales, rentals, lost pets, or services with vertical tear-off phone strips and dashed cut guides. Export clean PDF or 2x PNG locally.',
+      keywords: [
+        'printable tear off flyer maker',
+        'flyer with phone tabs pdf',
+        'for sale poster a4 template',
+        'lost pet flyer pull tabs',
+        'local bulletin board flyer',
+      ],
+      h1: 'Create Print-Ready A4 Tear-Off Flyers with Phone Strips 100% Locally',
+      intro:
+        'Build crisp A4 flyers ready for neighborhood bulletin boards in minutes: pick a preset (For Sale, For Rent, Lost & Found, Services, Wanted, Notice), add an optional photo and bullet details, generate 4–10 rotated tear-off phone strips with dashed cut guides, and download clean A4 PDF or 2x PNG with zero watermarks.',
+      steps: [
+        'Select a flyer preset (For Sale, For Rent, Lost & Found, Services) and toggle Arabic RTL or English LTR layout.',
+        'Fill in your headline, price/reward tag, details, location, optional photo, and tear-off phone strip settings.',
+        'Refine using the Undo/Redo bar directly below the A4 preview, then export a printable PDF or 2x PNG.',
+      ],
+      faqs: [
+        {
+          question: 'Is the exported PDF sized accurately for A4 printing?',
+          answer:
+            'Yes—every flyer renders at exact A4 dimensions (210×297 mm) and packs directly into a crisp printable PDF using pdf-lib.',
+        },
+        {
+          question: 'How many vertical phone strips can I add at the bottom?',
+          answer:
+            'Use the slider to generate between 4 and 10 evenly spaced tear-off tabs with optional scissors icons and dashed cut lines.',
+        },
+        {
+          question: 'Are my photos and contact details uploaded anywhere?',
+          answer:
+            'Never. Layout rendering, PDF creation, and PNG exports run 100% client-side inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'excel-table-studio': {
+    slug: 'excel-table-studio',
+    category: 'excel',
+    toolId: 'excel-table-studio',
+    relatedSlugs: ['csv-to-excel', 'csv-list-cleaner', 'pdf-to-excel'],
+    ar: {
+      name: 'استوديو تصميم وتنسيق جداول Excel',
+      title: 'استوديو تصميم جداول Excel أونلاين عربي (RTL) وتصدير XLSX | حلول Excel',
+      description:
+        'أنشئ جداول Excel احترافية مباشرة في المتصفح مع دعم RTL/LTR وسحب مقاسات الأعمدة والصفوف ودمج الخلايا وتصدير ملف XLSX حقيقي قابل للتعديل.',
+      keywords: [
+        'تصميم جدول اكسل',
+        'محرر excel اونلاين',
+        'تصدير xlsx عربي',
+        'جداول rtl',
+        'استوديو جداول excel',
+      ],
+      h1: 'استوديو تصميم وتنسيق جداول Excel الاحترافية',
+      intro:
+        'محرر جداول تفاعلي شبيه بـ Excel يعمل محلياً 100%: يدعم العربية والإنجليزية واتجاه RTL/LTR وتغيير المقاسات بالسحب ودمج الخلايا ورأس وتذييل الصفحة وتصدير XLSX حقيقي.',
+      steps: [
+        'اكتب القيم أو الصيغ مباشرة في الخلايا وحدد اتجاه الجدول RTL أو LTR.',
+        'اسحب حدود الأعمدة والصفوف لتغيير المقاس لحظياً، وادمج الخلايا وأضف رأس وتذييل الصفحة.',
+        'اضغط «تصدير Excel (.xlsx)» لتنزيل ملف إكسيل حقيقي يحفظ كافة التنسيقات.',
+      ],
+      faqs: [
+        {
+          question: 'هل ملف Excel الناتج حقيقي وقابل للتعديل؟',
+          answer:
+            'نعم، يتم توليده عبر مكتبة ExcelJS بصيغة XLSX أصلية تحفظ المقاسات والدمج والألوان والحدود والصيغ واتجاه الورقة.',
+        },
+        {
+          question: 'هل يدعم الأداة اللغة العربية من اليمين لليسار (RTL)؟',
+          answer:
+            'نعم، يمكنك التبديل الفوري بين RTL وLTR ويُحفظ هذا الإعداد مباشرة داخل ورقة Excel المصدّرة.',
+        },
+        {
+          question: 'هل تُرفع بياناتي أو جداولي لأي خادم؟',
+          answer:
+            'لا إطلاقاً؛ كافة عمليات التحرير والتنسيق وتوليد ملف XLSX تعمل محلياً 100% داخل متصفحك.',
+        },
+      ],
+    },
+    en: {
+      name: 'Excel Table Studio',
+      title: 'Excel Table Studio — Free Online RTL/LTR Spreadsheet Designer & XLSX Export',
+      description:
+        'Design editable Excel tables locally with RTL/LTR support, drag-to-resize columns and rows, cell merging, styling, headers/footers, and real .xlsx export.',
+      keywords: [
+        'excel table studio',
+        'online xlsx editor',
+        'spreadsheet designer',
+        'rtl excel table maker',
+        'export formatted xlsx',
+      ],
+      h1: 'Interactive Excel Table Studio & XLSX Designer',
+      intro:
+        'Build polished spreadsheets 100% locally in your browser with RTL/LTR toggling, live drag resizing, cell merging, print headers and footers, Undo/Redo, and genuine ExcelJS .xlsx export.',
+      steps: [
+        'Type values or native Excel formulas directly in cells and choose RTL or LTR direction.',
+        'Drag column and row borders to resize live, merge cells, apply styles, and set header/footer text.',
+        'Click Export Excel (.xlsx) to download a real editable workbook preserving every setting.',
+      ],
+      faqs: [
+        {
+          question: 'Is the downloaded file a genuine editable .xlsx workbook?',
+          answer:
+            'Yes. It is generated via ExcelJS preserving column widths, row heights, merged cells, colors, borders, formulas, and RTL/LTR sheet views.',
+        },
+        {
+          question: 'Does the editor preserve print headers and footers?',
+          answer:
+            'Yes. Text entered in the Page Header and Page Footer boxes appears live above/below the grid and exports directly into Excel headerFooter settings.',
+        },
+        {
+          question: 'Are my tables uploaded to any external server?',
+          answer:
+            'Never. Editing, formatting, Undo/Redo, and .xlsx generation all execute 100% client-side in your browser.',
         },
       ],
     },

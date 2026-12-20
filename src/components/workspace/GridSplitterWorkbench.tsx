@@ -20,7 +20,29 @@ import {
   type GridTileSpec,
 } from '../../lib/gridSplitterEngine.ts';
 import { formatBytes, loadImageFromFile, loadImageFromSrc } from '../../lib/imageEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 import { UploadSourceMenu } from '../upload/UploadSourceMenu.tsx';
+
+interface GridSplitConfig {
+  presetId: GridSplitPreset['id'];
+  cols: number;
+  rows: number;
+  fitMode: GridFitMode;
+  orderMode: GridOrderMode;
+  exportFormat: 'png' | 'jpg' | 'webp';
+  prefix: string;
+}
+
+const DEFAULT_GRID_SPLIT_CONFIG: GridSplitConfig = {
+  presetId: '3x3',
+  cols: 3,
+  rows: 3,
+  fitMode: 'center-crop-square',
+  orderMode: 'instagram-upload',
+  exportFormat: 'png',
+  prefix: 'ig-grid',
+};
 
 interface RenderedGridTile extends GridTileSpec {
   bytes: Uint8Array;
@@ -147,13 +169,23 @@ export function GridSplitterWorkbench() {
 
   const [sourceName, setSourceName] = useState('');
   const [sourceDims, setSourceDims] = useState<{ w: number; h: number } | null>(null);
-  const [presetId, setPresetId] = useState<GridSplitPreset['id']>('3x3');
-  const [cols, setCols] = useState(3);
-  const [rows, setRows] = useState(3);
-  const [fitMode, setFitMode] = useState<GridFitMode>('center-crop-square');
-  const [orderMode, setOrderMode] = useState<GridOrderMode>('instagram-upload');
-  const [exportFormat, setExportFormat] = useState<'png' | 'jpg' | 'webp'>('png');
-  const [prefix, setPrefix] = useState('ig-grid');
+  const gridHistory = useHistory<GridSplitConfig>(DEFAULT_GRID_SPLIT_CONFIG, {
+    maxSteps: 20,
+    debounceMs: 220,
+  });
+  const { presetId, cols, rows, fitMode, orderMode, exportFormat, prefix } = gridHistory.state;
+
+  const setPresetId = (v: GridSplitPreset['id']) =>
+    gridHistory.set((p) => ({ ...p, presetId: v }), { immediate: true });
+  const setCols = (v: number) => gridHistory.set((p) => ({ ...p, cols: v }), { immediate: true });
+  const setRows = (v: number) => gridHistory.set((p) => ({ ...p, rows: v }), { immediate: true });
+  const setFitMode = (v: GridFitMode) =>
+    gridHistory.set((p) => ({ ...p, fitMode: v }), { immediate: true });
+  const setOrderMode = (v: GridOrderMode) =>
+    gridHistory.set((p) => ({ ...p, orderMode: v }), { immediate: true });
+  const setExportFormat = (v: 'png' | 'jpg' | 'webp') =>
+    gridHistory.set((p) => ({ ...p, exportFormat: v }), { immediate: true });
+  const setPrefix = (v: string) => gridHistory.set((p) => ({ ...p, prefix: v }));
 
   const [tiles, setTiles] = useState<RenderedGridTile[]>([]);
   const [busy, setBusy] = useState(false);
@@ -310,13 +342,20 @@ export function GridSplitterWorkbench() {
     [t]
   );
 
-  const applyPreset = useCallback((preset: GridSplitPreset) => {
-    setPresetId(preset.id);
-    if (preset.id !== 'custom') {
-      setCols(preset.cols);
-      setRows(preset.rows);
-    }
-  }, []);
+  const applyPreset = useCallback(
+    (preset: GridSplitPreset) => {
+      gridHistory.set(
+        (p) => ({
+          ...p,
+          presetId: preset.id,
+          cols: preset.id !== 'custom' ? preset.cols : p.cols,
+          rows: preset.id !== 'custom' ? preset.rows : p.rows,
+        }),
+        { immediate: true }
+      );
+    },
+    [gridHistory.set]
+  );
 
   const orderedTilesForList = useMemo(
     () => [...tiles].sort((a, b) => a.postOrder - b.postOrder),
@@ -652,17 +691,29 @@ export function GridSplitterWorkbench() {
               />
             </div>
 
-            <p className="mt-2.5 text-xs text-[var(--text-secondary)]">
-              {orderMode === 'instagram-upload'
-                ? t(
-                    'ملاحظة النشر: انشر القطعة رقم 1 أولاً، ثم 2، وصولاً إلى آخر قطعة لتظهر الشبكة مكتملة ومتصلة في حسابك.',
-                    'Posting tip: Upload tile #1 first, then #2 sequentially so your final Instagram profile grid aligns seamlessly.'
-                  )
-                : t(
-                    'تم ترقيم القطع بالترتيب القرائي من الأعلى يساراً إلى الأسفل يميناً.',
-                    'Tiles are numbered sequentially in top-left to bottom-right reading order.'
-                  )}
-            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-[var(--text-secondary)]">
+                {orderMode === 'instagram-upload'
+                  ? t(
+                      'ملاحظة النشر: انشر القطعة رقم 1 أولاً، ثم 2، وصولاً إلى آخر قطعة لتظهر الشبكة مكتملة ومتصلة في حسابك.',
+                      'Posting tip: Upload tile #1 first, then #2 sequentially so your final Instagram profile grid aligns seamlessly.'
+                    )
+                  : t(
+                      'تم ترقيم القطع بالترتيب القرائي من الأعلى يساراً إلى الأسفل يميناً.',
+                      'Tiles are numbered sequentially in top-left to bottom-right reading order.'
+                    )}
+              </p>
+              <HistoryControls
+                canUndo={gridHistory.canUndo}
+                canRedo={gridHistory.canRedo}
+                onUndo={gridHistory.undo}
+                onRedo={gridHistory.redo}
+                historyCount={gridHistory.historyCount}
+                futureCount={gridHistory.futureCount}
+                onReset={() => gridHistory.set(DEFAULT_GRID_SPLIT_CONFIG, { immediate: true })}
+                compact
+              />
+            </div>
           </div>
 
           {/* Individual Tiles Grid */}

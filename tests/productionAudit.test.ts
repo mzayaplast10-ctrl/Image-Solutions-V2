@@ -15,19 +15,19 @@ import { searchTools } from '../src/lib/search.ts';
 const ROOT = process.cwd();
 
 describe('Production Technical SEO, Bilingual Parity & Performance Audit', () => {
-  it('matches active registry counts (76) with seo-tools-config.ts (85) and sitemap.xml (276)', () => {
+  it('matches active registry counts (86) with seo-tools-config.ts (95) and sitemap.xml (309)', () => {
     const active = TOOLS.filter((t) => t.status === 'available');
     const upcoming = TOOLS.filter((t) => t.status !== 'available');
-    assert.equal(active.length, 76);
+    assert.equal(active.length, 86);
     assert.equal(upcoming.length, 3);
-    assert.equal(SEO_TOOLS_LIST.length, 85);
+    assert.equal(SEO_TOOLS_LIST.length, 95);
     assert.equal(SEO_TOOLS_LIST.filter((e) => e.isSubRoute).length, 9);
 
     const bySection = active.reduce<Record<string, number>>((acc, t) => {
       acc[t.section] = (acc[t.section] ?? 0) + 1;
       return acc;
     }, {});
-    assert.deepEqual(bySection, { image: 29, pdf: 20, file: 17, text: 10 });
+    assert.deepEqual(bySection, { image: 35, pdf: 20, file: 19, text: 11, excel: 1 });
 
     for (const tool of active) {
       assert.ok(getSeoToolByToolId(tool.id), `Missing SEO entry for active tool: ${tool.id}`);
@@ -57,7 +57,7 @@ describe('Production Technical SEO, Bilingual Parity & Performance Audit', () =>
       const rel = loc.replace(origin, '') || '/';
       if (rel === '/' || rel === '/ar' || rel === '/en') {
         assert.equal(priority, '1.0', `Home priority should be 1.0 for ${loc}`);
-      } else if (/^\/(?:(ar|en)\/)?sections\/(image|pdf|file|text)$/.test(rel)) {
+      } else if (/^\/(?:(ar|en)\/)?sections\/(image|pdf|file|text|excel)$/.test(rel)) {
         assert.equal(priority, '0.9', `Section priority should be 0.9 for ${loc}`);
       } else if (rel.includes('/ai-governance')) {
         assert.equal(priority, '0.7', `AI governance priority should be 0.7 for ${loc}`);
@@ -125,7 +125,7 @@ describe('Production Technical SEO, Bilingual Parity & Performance Audit', () =>
     }
   });
 
-  it('retrieves all 76 active tools via Arabic name, English name, and alternative keywords', () => {
+  it('retrieves all 86 active tools via Arabic name, English name, and alternative keywords', () => {
     for (const tool of TOOLS.filter((t) => t.status === 'available')) {
       assert.ok(
         searchTools(tool.nameAr, { limit: 5 }).some((r) => r.tool.id === tool.id),
@@ -145,9 +145,9 @@ describe('Production Technical SEO, Bilingual Parity & Performance Audit', () =>
     }
   });
 
-  it('verifies navbar lists all 4 sections, OG hero asset exists, and routes/workbenches are lazy-loaded', () => {
+  it('verifies navbar lists all 5 sections, OG hero asset exists, and routes/workbenches are lazy-loaded', () => {
     const header = fs.readFileSync(path.join(ROOT, 'src/components/layout/Header.tsx'), 'utf8');
-    for (const route of ['/sections/image', '/sections/pdf', '/sections/file', '/sections/text', '/search']) {
+    for (const route of ['/sections/image', '/sections/pdf', '/sections/file', '/sections/text', '/sections/excel', '/search']) {
       assert.ok(header.includes(`'${route}'`), `Navbar missing link to ${route}`);
     }
 

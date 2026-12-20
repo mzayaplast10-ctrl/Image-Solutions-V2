@@ -51,6 +51,7 @@ import {
   type PdfExtractedTextSpan,
   type RenderedPdfEditorPage,
 } from '../../lib/pdfEditorBrowser.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 
 export type PdfEditorInitialTab = 'edit' | 'sign';
 
@@ -102,6 +103,7 @@ export function PdfEditorWorkbench({ initialTab = 'edit' }: PdfEditorWorkbenchPr
 
   const [items, setItems] = useState<PdfPageOverlayItem[]>([]);
   const [history, setHistory] = useState<PdfPageOverlayItem[][]>([]);
+  const [future, setFuture] = useState<PdfPageOverlayItem[][]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const [formFields, setFormFields] = useState<PdfAcroFieldEntry[]>([]);
@@ -175,23 +177,77 @@ export function PdfEditorWorkbench({ initialTab = 'edit' }: PdfEditorWorkbenchPr
     };
   }, [exportResult]);
 
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
+  const historyRef = useRef(history);
+  historyRef.current = history;
+  const futureRef = useRef(future);
+  futureRef.current = future;
+
   const commitItems = useCallback((updater: (prev: PdfPageOverlayItem[]) => PdfPageOverlayItem[]) => {
-    setItems((prev) => {
-      const next = updater(prev);
-      setHistory((h) => [...h.slice(-24), prev]);
-      return next;
-    });
+    const prev = itemsRef.current;
+    const next = updater(prev);
+    if (next === prev) return;
+    itemsRef.current = next;
+    setItems(next);
+    const nextHistory = [...historyRef.current.slice(-19), prev];
+    historyRef.current = nextHistory;
+    setHistory(nextHistory);
+    futureRef.current = [];
+    setFuture([]);
   }, []);
 
   const handleUndo = useCallback(() => {
-    setHistory((h) => {
-      if (h.length === 0) return h;
-      const previous = h[h.length - 1];
-      setItems(previous);
-      setSelectedId(null);
-      return h.slice(0, -1);
-    });
+    const h = historyRef.current;
+    if (h.length === 0) return;
+    const previous = h[h.length - 1];
+    const curr = itemsRef.current;
+    const nextHistory = h.slice(0, -1);
+    const nextFuture = [curr, ...futureRef.current].slice(0, 20);
+    historyRef.current = nextHistory;
+    futureRef.current = nextFuture;
+    itemsRef.current = previous;
+    setHistory(nextHistory);
+    setFuture(nextFuture);
+    setItems(previous);
+    setSelectedId(null);
   }, []);
+
+  const handleRedo = useCallback(() => {
+    const f = futureRef.current;
+    if (f.length === 0) return;
+    const next = f[0];
+    const curr = itemsRef.current;
+    const nextFuture = f.slice(1);
+    const nextHistory = [...historyRef.current.slice(-19), curr];
+    historyRef.current = nextHistory;
+    futureRef.current = nextFuture;
+    itemsRef.current = next;
+    setHistory(nextHistory);
+    setFuture(nextFuture);
+    setItems(next);
+    setSelectedId(null);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const hasMod = e.ctrlKey || e.metaKey;
+      if (!hasMod || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName.toLowerCase();
+      if (target?.isContentEditable || tag === 'input' || tag === 'textarea') return;
+      const key = e.key.toLowerCase();
+      if (key === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        handleUndo();
+      } else if ((key === 'z' && e.shiftKey) || key === 'y') {
+        e.preventDefault();
+        handleRedo();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleRedo, handleUndo]);
 
   const loadDocumentBytes = useCallback(async (bytes: Uint8Array, name: string) => {
     setLoadingPdf(true);
@@ -202,6 +258,7 @@ export function PdfEditorWorkbench({ initialTab = 'edit' }: PdfEditorWorkbenchPr
     });
     setItems([]);
     setHistory([]);
+    setFuture([]);
     setSelectedId(null);
     setFormUpdates({});
     setSelectedPdfText('');
@@ -1511,6 +1568,17 @@ export function PdfEditorWorkbench({ initialTab = 'edit' }: PdfEditorWorkbenchPr
                     );
                   })}
                 </div>
+              </div>
+              <div className="mt-3 flex w-full flex-wrap items-center justify-end border-t border-[var(--border-subtle)] pt-3">
+                <HistoryControls
+                  canUndo={history.length > 0}
+                  canRedo={future.length > 0}
+                  onUndo={handleUndo}
+                  onRedo={handleRedo}
+                  historyCount={history.length}
+                  futureCount={future.length}
+                  compact
+                />
               </div>
             </div>
 

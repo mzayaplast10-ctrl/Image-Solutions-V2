@@ -25,6 +25,8 @@ import {
   type QrEyeStyle,
   type QrRenderOptions,
 } from '../../lib/qrCodeLogoEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 
 function createBuiltInLogoDataUrl(): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
@@ -220,7 +222,12 @@ export function QrCodeLogoWorkbench() {
   const [wifiPass, setWifiPass] = useState('secret2026');
   const [wifiEnc, setWifiEnc] = useState<'WPA' | 'WEP' | 'nopass'>('WPA');
 
-  const [options, setOptions] = useState<QrRenderOptions>(DEFAULT_QR_OPTIONS);
+  const optionsHistory = useHistory<QrRenderOptions>(DEFAULT_QR_OPTIONS, {
+    maxSteps: 20,
+    debounceMs: 250,
+  });
+  const options = optionsHistory.state;
+  const setOptions = optionsHistory.set;
   const [logoName, setLogoName] = useState<string | null>(null);
   const [exportPx, setExportPx] = useState<number>(1024);
   const [copiedSvg, setCopiedSvg] = useState(false);
@@ -256,6 +263,30 @@ export function QrCodeLogoWorkbench() {
     refreshCanvas();
   }, [refreshCanvas]);
 
+  useEffect(() => {
+    let cancelled = false;
+    if (!options.logoDataUrl) {
+      if (logoImgRef.current) {
+        logoImgRef.current = null;
+        refreshCanvas();
+      }
+      return;
+    }
+    if (logoImgRef.current?.src === options.logoDataUrl) return;
+    loadImageFromSrc(options.logoDataUrl)
+      .then((img) => {
+        if (cancelled) return;
+        logoImgRef.current = img;
+        refreshCanvas();
+      })
+      .catch(() => {
+        // Ignore broken data URL on undo/redo
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [options.logoDataUrl, refreshCanvas]);
+
   const handleLogoFile = useCallback(
     async (file: File | undefined) => {
       if (!file) return;
@@ -267,11 +298,14 @@ export function QrCodeLogoWorkbench() {
         const img = await loadImageFromSrc(pngDataUrl);
         logoImgRef.current = img;
         setLogoName(file.name);
-        setOptions((prev) => ({
-          ...prev,
-          logoDataUrl: pngDataUrl,
-          eccLevel: 'H',
-        }));
+        setOptions(
+          (prev) => ({
+            ...prev,
+            logoDataUrl: pngDataUrl,
+            eccLevel: 'H',
+          }),
+          { immediate: true }
+        );
       } catch {
         setErrorMsg(t('تعذر قراءة ملف الشعار.', 'Failed to decode uploaded logo image.'));
       }
@@ -288,11 +322,14 @@ export function QrCodeLogoWorkbench() {
       const pngImg = await loadImageFromSrc(pngDataUrl);
       logoImgRef.current = pngImg;
       setLogoName('sample-brand-logo.png');
-      setOptions((prev) => ({
-        ...prev,
-        logoDataUrl: pngDataUrl,
-        eccLevel: 'H',
-      }));
+      setOptions(
+        (prev) => ({
+          ...prev,
+          logoDataUrl: pngDataUrl,
+          eccLevel: 'H',
+        }),
+        { immediate: true }
+      );
     } catch {
       setErrorMsg(t('تعذر تحميل الشعار الافتراضي.', 'Failed to load sample logo.'));
     }
@@ -301,8 +338,8 @@ export function QrCodeLogoWorkbench() {
   const removeLogo = useCallback(() => {
     logoImgRef.current = null;
     setLogoName(null);
-    setOptions((prev) => ({ ...prev, logoDataUrl: null }));
-  }, []);
+    setOptions((prev) => ({ ...prev, logoDataUrl: null }), { immediate: true });
+  }, [setOptions]);
 
   const downloadPng = useCallback(() => {
     const outCanvas = document.createElement('canvas');
@@ -790,7 +827,24 @@ export function QrCodeLogoWorkbench() {
               />
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+              <HistoryControls
+                canUndo={optionsHistory.canUndo}
+                canRedo={optionsHistory.canRedo}
+                onUndo={optionsHistory.undo}
+                onRedo={optionsHistory.redo}
+                historyCount={optionsHistory.historyCount}
+                futureCount={optionsHistory.futureCount}
+                onReset={() => {
+                  logoImgRef.current = null;
+                  setLogoName(null);
+                  setOptions(DEFAULT_QR_OPTIONS, { immediate: true });
+                }}
+                compact
+              />
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <button
                 type="button"
                 disabled={Boolean(errorMsg)}

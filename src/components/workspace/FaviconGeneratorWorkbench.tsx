@@ -20,7 +20,29 @@ import {
   generateFaviconHtmlSnippet,
 } from '../../lib/faviconGeneratorEngine.ts';
 import { formatBytes, loadImageFromFile, loadImageFromSrc } from '../../lib/imageEngine.ts';
+import { useHistory } from '../../hooks/useHistory.ts';
+import { HistoryControls } from './HistoryControls.tsx';
 import { UploadSourceMenu } from '../upload/UploadSourceMenu.tsx';
+
+interface FaviconOptionsState {
+  bgMode: 'transparent' | 'solid';
+  bgColor: string;
+  paddingPercent: number;
+  cornerRadiusPercent: number;
+  appName: string;
+  themeColor: string;
+  basePath: string;
+}
+
+const DEFAULT_FAVICON_OPTIONS: FaviconOptionsState = {
+  bgMode: 'transparent',
+  bgColor: '#0F172A',
+  paddingPercent: 6,
+  cornerRadiusPercent: 14,
+  appName: 'Image Solutions',
+  themeColor: '#7C3AED',
+  basePath: '/',
+};
 
 interface RenderedIconOutput {
   size: number;
@@ -116,13 +138,22 @@ export function FaviconGeneratorWorkbench() {
 
   const [sourceName, setSourceName] = useState('');
   const [sourceDims, setSourceDims] = useState<{ w: number; h: number } | null>(null);
-  const [bgMode, setBgMode] = useState<'transparent' | 'solid'>('transparent');
-  const [bgColor, setBgColor] = useState('#0F172A');
-  const [paddingPercent, setPaddingPercent] = useState(6);
-  const [cornerRadiusPercent, setCornerRadiusPercent] = useState(14);
-  const [appName, setAppName] = useState('Image Solutions');
-  const [themeColor, setThemeColor] = useState('#7C3AED');
-  const [basePath, setBasePath] = useState('/');
+  const optHistory = useHistory<FaviconOptionsState>(DEFAULT_FAVICON_OPTIONS, {
+    maxSteps: 20,
+    debounceMs: 220,
+  });
+  const { bgMode, bgColor, paddingPercent, cornerRadiusPercent, appName, themeColor, basePath } =
+    optHistory.state;
+
+  const setBgMode = (v: 'transparent' | 'solid') =>
+    optHistory.set((p) => ({ ...p, bgMode: v }), { immediate: true });
+  const setBgColor = (v: string) => optHistory.set((p) => ({ ...p, bgColor: v }));
+  const setPaddingPercent = (v: number) => optHistory.set((p) => ({ ...p, paddingPercent: v }));
+  const setCornerRadiusPercent = (v: number) =>
+    optHistory.set((p) => ({ ...p, cornerRadiusPercent: v }));
+  const setAppName = (v: string) => optHistory.set((p) => ({ ...p, appName: v }));
+  const setThemeColor = (v: string) => optHistory.set((p) => ({ ...p, themeColor: v }));
+  const setBasePath = (v: string) => optHistory.set((p) => ({ ...p, basePath: v }));
 
   const [renderedIcons, setRenderedIcons] = useState<RenderedIconOutput[]>([]);
   const [icoSizeBytes, setIcoSizeBytes] = useState(0);
@@ -622,6 +653,18 @@ export function FaviconGeneratorWorkbench() {
                     </button>
                   </div>
                 ))}
+              </div>
+              <div className="mt-4 flex flex-wrap items-center justify-end border-t border-[var(--border-subtle)] pt-3">
+                <HistoryControls
+                  canUndo={optHistory.canUndo}
+                  canRedo={optHistory.canRedo}
+                  onUndo={optHistory.undo}
+                  onRedo={optHistory.redo}
+                  historyCount={optHistory.historyCount}
+                  futureCount={optHistory.futureCount}
+                  onReset={() => optHistory.set(DEFAULT_FAVICON_OPTIONS, { immediate: true })}
+                  compact
+                />
               </div>
             </div>
 

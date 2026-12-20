@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, Clock, FileCheck2, HardDrive, Info, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
+import { ShareToolMenu } from '../components/workspace/ShareToolMenu.tsx';
 import type { WorkbenchTab } from '../components/workspace/ImageWorkbench.tsx';
 
 const AiImageGenerator = lazy(() =>
@@ -126,6 +127,36 @@ const CsvListCleanerWorkbench = lazy(() =>
 );
 const LiveMarkdownWorkbench = lazy(() =>
   import('../components/workspace/LiveMarkdownWorkbench.tsx').then((m) => ({ default: m.LiveMarkdownWorkbench }))
+);
+const VideoToAudioWorkbench = lazy(() =>
+  import('../components/workspace/VideoToAudioWorkbench.tsx').then((m) => ({ default: m.VideoToAudioWorkbench }))
+);
+const UrlJwtInspectorWorkbench = lazy(() =>
+  import('../components/workspace/UrlJwtInspectorWorkbench.tsx').then((m) => ({ default: m.UrlJwtInspectorWorkbench }))
+);
+const WhatsAppStickerWorkbench = lazy(() =>
+  import('../components/workspace/WhatsAppStickerWorkbench.tsx').then((m) => ({ default: m.WhatsAppStickerWorkbench }))
+);
+const PhotoColorizerWorkbench = lazy(() =>
+  import('../components/workspace/PhotoColorizerWorkbench.tsx').then((m) => ({ default: m.PhotoColorizerWorkbench }))
+);
+const PassportPhotoWorkbench = lazy(() =>
+  import('../components/workspace/PassportPhotoWorkbench.tsx').then((m) => ({ default: m.PassportPhotoWorkbench }))
+);
+const ImagesToGifWorkbench = lazy(() =>
+  import('../components/workspace/ImagesToGifWorkbench.tsx').then((m) => ({ default: m.ImagesToGifWorkbench }))
+);
+const SignatureMakerWorkbench = lazy(() =>
+  import('../components/workspace/SignatureMakerWorkbench.tsx').then((m) => ({ default: m.SignatureMakerWorkbench }))
+);
+const AudioTrimmerWorkbench = lazy(() =>
+  import('../components/workspace/AudioTrimmerWorkbench.tsx').then((m) => ({ default: m.AudioTrimmerWorkbench }))
+);
+const TearOffFlyerWorkbench = lazy(() =>
+  import('../components/workspace/TearOffFlyerWorkbench.tsx').then((m) => ({ default: m.TearOffFlyerWorkbench }))
+);
+const ExcelTableStudioWorkbench = lazy(() =>
+  import('../components/workspace/ExcelTableStudioWorkbench.tsx').then((m) => ({ default: m.ExcelTableStudioWorkbench }))
 );
 import { FaqOppositeGrid } from '../components/tools/FaqOppositeGrid.tsx';
 import { ToolBeforeAfterShowcase } from '../components/tools/ToolBeforeAfterShowcase.tsx';
@@ -568,6 +599,46 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       return <LiveMarkdownWorkbench />;
     }
 
+    if (tool.workbenchMode === 'file-video-to-audio') {
+      return <VideoToAudioWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'text-url-jwt-inspector') {
+      return <UrlJwtInspectorWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-whatsapp-sticker') {
+      return <WhatsAppStickerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-photo-colorizer') {
+      return <PhotoColorizerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-passport-photo') {
+      return <PassportPhotoWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-gif-maker') {
+      return <ImagesToGifWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-signature-maker') {
+      return <SignatureMakerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'file-audio-trimmer') {
+      return <AudioTrimmerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-tear-off-flyer') {
+      return <TearOffFlyerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'excel-table-studio') {
+      return <ExcelTableStudioWorkbench />;
+    }
+
     return <ImageWorkbench initialTab={(tool.workbenchMode as WorkbenchTab) ?? 'resize'} />;
   };
 
@@ -609,15 +680,26 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
           </span>
         </div>
 
-        {seoConfig ? (
-          <p className="mt-2.5 text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-            {seoLocale?.name}
-          </p>
-        ) : (
-          <h1 className="mt-2.5 text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
-            {t(tool.nameAr, tool.nameEn)}
-          </h1>
-        )}
+        <div className="mt-2.5 flex flex-wrap items-start justify-between gap-3">
+          {seoConfig ? (
+            <p className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
+              {seoLocale?.name}
+            </p>
+          ) : (
+            <h1 className="text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
+              {t(tool.nameAr, tool.nameEn)}
+            </h1>
+          )}
+          <ShareToolMenu
+            title={seoLocale ? seoLocale.name : t(tool.nameAr, tool.nameEn)}
+            shareText={t(
+              `جرّب أداة «${seoLocale ? seoLocale.name : tool.nameAr}» المجانية محلياً في المتصفح`,
+              `Try "${seoLocale ? seoLocale.name : tool.nameEn}" free directly in your browser`
+            )}
+            compact
+            className="shrink-0"
+          />
+        </div>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           {seoLocale ? seoLocale.intro : t(tool.longDescAr, tool.longDescEn)}
         </p>
