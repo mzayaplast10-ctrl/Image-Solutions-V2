@@ -24,6 +24,8 @@ import {
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { useApp } from '../../context/AppContext.tsx';
 import { formatBytes } from '../../lib/imageEngine.ts';
+import { consumeWorkflowHandoff, uint8ArrayToPdfFile } from '../../lib/workflowHandoff.ts';
+import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
 import {
   buildPdfFromPlan,
   createBlankPagePlanItem,
@@ -188,6 +190,7 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusBanner, setStatusBanner] = useState<{ title: string; detail: string } | null>(null);
+  const [lastOutputPdf, setLastOutputPdf] = useState<File | null>(null);
 
   // Blank page & output file controls
   const [blankPreset, setBlankPreset] = useState<'match' | 'a4-portrait' | 'a4-landscape'>('a4-portrait');
@@ -515,7 +518,16 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
     setSplitOutputs([]);
     setErrorMsg(null);
     setStatusBanner(null);
+    setLastOutputPdf(null);
   };
+
+  useEffect(() => {
+    const workflow = consumeWorkflowHandoff('pdf');
+    if (workflow?.files.length) {
+      void ingestPdfFiles(workflow.files, 'append');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleBuildMergedPdf = async () => {
     if (plan.length === 0 || isExporting) return;
@@ -527,6 +539,7 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
         ? outputFileName.trim()
         : `${outputFileName.trim() || 'image-solutions-merged'}.pdf`;
       triggerBytesDownload(bytes, 'application/pdf', cleanName);
+      setLastOutputPdf(uint8ArrayToPdfFile(bytes, cleanName));
       setStatusBanner({
         title: t('تم تصدير ملف PDF الجديد بنجاح', 'Brand-New PDF Downloaded'),
         detail: t(
@@ -561,6 +574,7 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
       const bytes = await extractPagesSubsetPdf(sourcesMap, plan, indices);
       const outName = `${splitBaseName.trim() || 'extracted'}-selected-pages.pdf`;
       triggerBytesDownload(bytes, 'application/pdf', outName);
+      setLastOutputPdf(uint8ArrayToPdfFile(bytes, outName));
       setStatusBanner({
         title: t('تم استخراج الصفحات إلى ملف PDF جديد', 'Extracted Pages Downloaded'),
         detail: t(
@@ -750,12 +764,21 @@ export function PdfPagesWorkbench({ initialTab = 'organize' }: PdfPagesWorkbench
       )}
 
       {statusBanner && (
-        <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs leading-relaxed text-emerald-400">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-          <div>
-            <p className="font-bold">{statusBanner.title}</p>
-            <p className="mt-0.5 opacity-90">{statusBanner.detail}</p>
+        <div className="mt-4 space-y-2.5">
+          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs leading-relaxed text-emerald-400">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              <p className="font-bold">{statusBanner.title}</p>
+              <p className="mt-0.5 opacity-90">{statusBanner.detail}</p>
+            </div>
           </div>
+          {lastOutputPdf && (
+            <WorkflowHandoffBar
+              kind="pdf"
+              sourceLabel={lastOutputPdf.name}
+              getFiles={() => [lastOutputPdf]}
+            />
+          )}
         </div>
       )}
 

@@ -1,0 +1,55 @@
+{
+  "id": "/",
+  "name": "Image Solutions - حلول الصور",
+  "short_name": "حلول الصور",
+  "description": "منصة Image Solutions – حلول الصور لأدوات الصور وPDF والملفات والنصوص واستوديو Excel محلياً في متصفحك بدون إنترنت. Fast, private local Image, PDF, File, Text & Excel tools.",
+  "lang": "ar",
+  "dir": "auto",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#3b0764",
+  "background_color": "#0A0A0A",
+  "categories": ["utilities", "productivity", "photo"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "تغيير حجم الصورة",
+      "short_name": "حجم الصورة",
+      "url": "/resize-image",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "دمج PDF",
+      "short_name": "دمج PDF",
+      "url": "/merge-pdf",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "استوديو جداول Excel",
+      "short_name": "Excel",
+      "url": "/excel-table-studio",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

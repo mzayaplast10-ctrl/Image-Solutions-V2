@@ -533,6 +533,25 @@ async function startServer() {
     res.sendFile(path.resolve(__dirname, 'node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz'));
   });
 
+  app.get('/sw.js', (_req, res) => {
+    const swProdPath = path.resolve(__dirname, 'dist', 'sw.js');
+    const swPublicPath = path.resolve(__dirname, 'public', 'sw.js');
+    const swPath = process.env.NODE_ENV === 'production' && fs.existsSync(swProdPath) ? swProdPath : swPublicPath;
+    res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Service-Worker-Allowed', '/');
+    res.sendFile(swPath);
+  });
+
+  app.get('/manifest.json', (_req, res) => {
+    const mfProdPath = path.resolve(__dirname, 'dist', 'manifest.json');
+    const mfPublicPath = path.resolve(__dirname, 'public', 'manifest.json');
+    const mfPath = process.env.NODE_ENV === 'production' && fs.existsSync(mfProdPath) ? mfProdPath : mfPublicPath;
+    res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.sendFile(mfPath);
+  });
+
   app.get('/robots.txt', (req, res) => {
     const origin = getPublicOrigin(req);
     res.type('text/plain; charset=utf-8').send(buildRobotsTxt(origin));

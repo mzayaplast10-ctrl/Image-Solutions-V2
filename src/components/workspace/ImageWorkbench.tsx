@@ -53,6 +53,7 @@ import {
 import { useApp } from '../../context/AppContext.tsx';
 import { useEditHistory } from '../../hooks/useEditHistory.ts';
 import { HistoryControls } from './HistoryControls.tsx';
+import { consumeWorkflowHandoff } from '../../lib/workflowHandoff.ts';
 import {
   BACKGROUND_PRESETS,
   DESIGN_TEMPLATES,
@@ -245,8 +246,13 @@ export function ImageWorkbench({ initialTab = 'resize' }: ImageWorkbenchProps) {
     setActiveTab(initialTab);
   }, [initialTab]);
 
-  // Check if an AI generated image was handed off
+  // Check if an AI generated image or workflow file was handed off
   useEffect(() => {
+    const workflow = consumeWorkflowHandoff('image');
+    if (workflow?.files[0]) {
+      void loadFromFile(workflow.files[0]);
+      return;
+    }
     const handoff = window.sessionStorage.getItem('image_solutions_handoff_image');
     if (handoff) {
       window.sessionStorage.removeItem('image_solutions_handoff_image');

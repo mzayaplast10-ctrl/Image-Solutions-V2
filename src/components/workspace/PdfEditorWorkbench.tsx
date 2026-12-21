@@ -31,6 +31,8 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import { formatBytes } from '../../lib/imageEngine.ts';
+import { consumeWorkflowHandoff } from '../../lib/workflowHandoff.ts';
+import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
 import { renderPdfThumbnails } from '../../lib/pdfThumbnails.ts';
 import { renderUnicodeTextStampToPng } from '../../lib/pdfOptimizeBrowser.ts';
 import { computeNormalizedCropResize, type HandleId } from '../../lib/transformMath.ts';
@@ -334,6 +336,14 @@ export function PdfEditorWorkbench({ initialTab = 'edit' }: PdfEditorWorkbenchPr
     },
     [loadDocumentBytes, t]
   );
+
+  useEffect(() => {
+    const workflow = consumeWorkflowHandoff('pdf', 'edit-pdf');
+    if (workflow?.files[0]) {
+      void handlePdfUpload(workflow.files[0]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleLoadSamplePdf = useCallback(async () => {
     setLoadingPdf(true);
@@ -1077,6 +1087,17 @@ export function PdfEditorWorkbench({ initialTab = 'edit' }: PdfEditorWorkbenchPr
                 <Download className="h-4 w-4" />
                 <span>{t('تنزيل الملف الناتج', 'Download Output PDF')}</span>
               </a>
+              <div className="w-full pt-1">
+                <WorkflowHandoffBar
+                  kind="pdf"
+                  sourceLabel={exportResult.fileName}
+                  getFiles={async () => {
+                    const resp = await fetch(exportResult.url);
+                    const blob = await resp.blob();
+                    return [new File([blob], exportResult.fileName, { type: 'application/pdf' })];
+                  }}
+                />
+              </div>
             </div>
           )}
 

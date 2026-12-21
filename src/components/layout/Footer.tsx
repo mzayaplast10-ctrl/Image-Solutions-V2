@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useApp } from '../../context/AppContext.tsx';
 import { SECTIONS } from '../../registry/tools.ts';
+import { PWAInstallButton } from '../pwa/PWAInstallButton.tsx';
 import type { Language } from '../../types/tools.ts';
 
 // Fixed list of 6 core quick links only — do NOT append future new tools here automatically.
@@ -84,7 +85,10 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-secondary)]">
-          <span>© {new Date().getFullYear()} {t('Image Solutions – حلول الصور', 'Image Solutions')}</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>© {new Date().getFullYear()} {t('Image Solutions – حلول الصور', 'Image Solutions')}</span>
+            <PWAInstallButton />
+          </div>
           <span>
             {t(
               'المعالجة المحلية تتم داخل متصفحك دون رفع ملفاتك إلا في الأدوات السحابية الموضحة صراحة.',

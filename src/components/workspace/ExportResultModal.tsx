@@ -5,6 +5,7 @@ import { encodeJpegBytesToPdf } from '../../lib/imageCodecBinary.ts';
 import { canvasToBlob, formatBytes } from '../../lib/imageEngine.ts';
 import { triggerBlobDownload } from '../../lib/projectBrowserBridge.ts';
 import { probeBrowserCodecCapabilities } from '../../lib/universalConverter.ts';
+import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
 
 export type AdvancedExportFormat = 'png' | 'jpg' | 'webp' | 'avif' | 'pdf';
 
@@ -380,6 +381,27 @@ export function ExportResultModal({
             </button>
           </div>
         </div>
+
+        <WorkflowHandoffBar
+          kind={format === 'pdf' ? 'pdf' : 'image'}
+          sourceLabel={sanitizeExportStem(fileName)}
+          onAfterNavigate={onClose}
+          getFiles={async () => {
+            const { blob, ext } = await encodeOutputBlob();
+            const safeStem = sanitizeExportStem(fileName);
+            const mime =
+              ext === 'pdf'
+                ? 'application/pdf'
+                : ext === 'jpg'
+                ? 'image/jpeg'
+                : ext === 'webp'
+                ? 'image/webp'
+                : ext === 'avif'
+                ? 'image/avif'
+                : 'image/png';
+            return [new File([blob], `${safeStem}.${ext}`, { type: mime })];
+          }}
+        />
       </form>
     </div>
   );

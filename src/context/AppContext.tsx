@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { Language, ThemeMode } from '../types/tools.ts';
 
 interface AppContextValue {
@@ -9,12 +9,34 @@ interface AppContextValue {
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
   t: (ar: string, en: string) => string;
+  favoriteToolIds: string[];
+  recentToolIds: string[];
+  toggleFavorite: (toolId: string) => void;
+  isFavorite: (toolId: string) => boolean;
+  recordRecentTool: (toolId: string) => void;
+  clearRecentTools: () => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
 
 const LANG_KEY = 'image_solutions_lang';
 const THEME_KEY = 'image_solutions_theme';
+const FAVORITES_KEY = 'image_solutions_favorites_v1';
+const RECENT_KEY = 'image_solutions_recent_v1';
+const MAX_RECENT_TOOLS = 8;
+
+function readStringArrayStorage(key: string): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is string => typeof item === 'string' && item.length > 0);
+  } catch {
+    return [];
+  }
+}
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
@@ -29,6 +51,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return saved === 'light' ? 'light' : 'dark';
   });
 
+  const [favoriteToolIds, setFavoriteToolIds] = useState<string[]>(() =>
+    readStringArrayStorage(FAVORITES_KEY)
+  );
+
+  const [recentToolIds, setRecentToolIds] = useState<string[]>(() =>
+    readStringArrayStorage(RECENT_KEY).slice(0, MAX_RECENT_TOOLS)
+  );
+
   useEffect(() => {
     const html = document.documentElement;
     html.lang = lang;
@@ -42,16 +72,70 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     window.localStorage.setItem(THEME_KEY, theme);
   }, [theme]);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteToolIds));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [favoriteToolIds]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(RECENT_KEY, JSON.stringify(recentToolIds));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [recentToolIds]);
+
   const setLang = (next: Language) => setLangState(next);
   const toggleLang = () => setLangState((prev) => (prev === 'ar' ? 'en' : 'ar'));
 
   const setTheme = (next: ThemeMode) => setThemeState(next);
   const toggleTheme = () => setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
-  const t = (ar: string, en: string) => (lang === 'ar' ? ar : en);
+  const t = useCallback((ar: string, en: string) => (lang === 'ar' ? ar : en), [lang]);
+
+  const toggleFavorite = useCallback((toolId: string) => {
+    setFavoriteToolIds((prev) =>
+      prev.includes(toolId) ? prev.filter((id) => id !== toolId) : [toolId, ...prev]
+    );
+  }, []);
+
+  const isFavorite = useCallback(
+    (toolId: string) => favoriteToolIds.includes(toolId),
+    [favoriteToolIds]
+  );
+
+  const recordRecentTool = useCallback((toolId: string) => {
+    setRecentToolIds((prev) => {
+      if (prev[0] === toolId) return prev;
+      return [toolId, ...prev.filter((id) => id !== toolId)].slice(0, MAX_RECENT_TOOLS);
+    });
+  }, []);
+
+  const clearRecentTools = useCallback(() => {
+    setRecentToolIds([]);
+  }, []);
 
   return (
-    <AppContext.Provider value={{ lang, setLang, toggleLang, theme, setTheme, toggleTheme, t }}>
+    <AppContext.Provider
+      value={{
+        lang,
+        setLang,
+        toggleLang,
+        theme,
+        setTheme,
+        toggleTheme,
+        t,
+        favoriteToolIds,
+        recentToolIds,
+        toggleFavorite,
+        isFavorite,
+        recordRecentTool,
+        clearRecentTools,
+      }}
+    >
       {children}
     </AppContext.Provider>
   );

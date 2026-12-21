@@ -19,6 +19,8 @@ import {
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { useApp } from '../../context/AppContext.tsx';
 import { formatBytes } from '../../lib/imageEngine.ts';
+import { consumeWorkflowHandoff, uint8ArrayToPdfFile } from '../../lib/workflowHandoff.ts';
+import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
 import { runPdfCompressionAndOrganizeBrowser } from '../../lib/pdfOptimizeBrowser.ts';
 import {
   detectBlankPageNumbers,
@@ -314,6 +316,14 @@ export function PdfOptimizeWorkbench({ initialTab = 'compress' }: PdfOptimizeWor
     },
     [t]
   );
+
+  useEffect(() => {
+    const workflow = consumeWorkflowHandoff('pdf', 'compress-pdf');
+    if (workflow?.files[0]) {
+      void loadPdfFile(workflow.files[0]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleLoadSamplePdf = async () => {
     setErrorMsg(null);
@@ -1226,6 +1236,12 @@ export function PdfOptimizeWorkbench({ initialTab = 'compress' }: PdfOptimizeWor
                   <span>{t('تنزيل ملف PDF المعالج', 'Download Processed PDF')}</span>
                 </button>
               </div>
+
+              <WorkflowHandoffBar
+                kind="pdf"
+                sourceLabel={buildOutputDownloadName()}
+                getFiles={() => [uint8ArrayToPdfFile(outputBytes, buildOutputDownloadName())]}
+              />
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">

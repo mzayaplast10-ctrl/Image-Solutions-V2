@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CheckCircle2, Clock, FileCheck2, HardDrive, Info, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Clock, FileCheck2, HardDrive, Info, ShieldCheck, Star } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { ShareToolMenu } from '../components/workspace/ShareToolMenu.tsx';
 import type { WorkbenchTab } from '../components/workspace/ImageWorkbench.tsx';
@@ -177,7 +177,7 @@ interface ToolPageProps {
 
 export function ToolPage({ forcedLang }: ToolPageProps = {}) {
   const { sectionId, slug } = useParams<{ sectionId?: string; slug: string }>();
-  const { lang, setLang, t } = useApp();
+  const { lang, setLang, t, isFavorite, toggleFavorite, recordRecentTool } = useApp();
 
   useEffect(() => {
     if (forcedLang && forcedLang !== lang) {
@@ -243,6 +243,12 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       });
     }
   }, [tool, section, seoConfig, forcedLang, lang, t, sectionId, slug]);
+
+  useEffect(() => {
+    if (tool && tool.status === 'available') {
+      recordRecentTool(tool.id);
+    }
+  }, [tool, recordRecentTool]);
 
   if (!tool || !section) {
     return (
@@ -690,15 +696,30 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
               {t(tool.nameAr, tool.nameEn)}
             </h1>
           )}
-          <ShareToolMenu
-            title={seoLocale ? seoLocale.name : t(tool.nameAr, tool.nameEn)}
-            shareText={t(
-              `جرّب أداة «${seoLocale ? seoLocale.name : tool.nameAr}» المجانية محلياً في المتصفح`,
-              `Try "${seoLocale ? seoLocale.name : tool.nameEn}" free directly in your browser`
-            )}
-            compact
-            className="shrink-0"
-          />
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => toggleFavorite(tool.id)}
+              aria-pressed={isFavorite(tool.id)}
+              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                isFavorite(tool.id)
+                  ? 'border-amber-400/50 bg-amber-400/15 text-amber-400 hover:bg-amber-400/25'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-amber-400/50 hover:text-amber-400'
+              }`}
+            >
+              <Star className={`h-3.5 w-3.5 ${isFavorite(tool.id) ? 'fill-amber-400' : ''}`} />
+              <span>{isFavorite(tool.id) ? t('في المفضلة', 'Saved') : t('حفظ بالمفضلة', 'Favorite')}</span>
+            </button>
+            <ShareToolMenu
+              title={seoLocale ? seoLocale.name : t(tool.nameAr, tool.nameEn)}
+              shareText={t(
+                `جرّب أداة «${seoLocale ? seoLocale.name : tool.nameAr}» المجانية محلياً في المتصفح`,
+                `Try "${seoLocale ? seoLocale.name : tool.nameEn}" free directly in your browser`
+              )}
+              compact
+              className="shrink-0"
+            />
+          </div>
         </div>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           {seoLocale ? seoLocale.intro : t(tool.longDescAr, tool.longDescEn)}

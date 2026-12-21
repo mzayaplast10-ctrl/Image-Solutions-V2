@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import { formatBytes } from '../../lib/imageEngine.ts';
+import { consumeWorkflowHandoff } from '../../lib/workflowHandoff.ts';
+import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
 import {
   buildFramesZipBlob,
   buildZipBlob,
@@ -305,8 +307,13 @@ export function ConvertWorkbench({
     const pending = consumePendingMadyProject('converter');
     if (pending) {
       restoreConverterProject(pending).catch(() => {});
+      return;
     }
-  }, [restoreConverterProject]);
+    const workflow = consumeWorkflowHandoff('image', 'image-converter');
+    if (workflow?.files.length) {
+      void ingestFiles(workflow.files);
+    }
+  }, [ingestFiles, restoreConverterProject]);
 
   const loadSampleUrl = async (url: string, fileName: string) => {
     setErrorMsg(null);
@@ -618,6 +625,24 @@ export function ConvertWorkbench({
           </div>
         )}
       </div>
+
+      {activeEntry && activeResult && !isConverting && (
+        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5">
+          <WorkflowHandoffBar
+            kind={activeTargetInfo.ext === 'pdf' ? 'pdf' : 'image'}
+            sourceLabel={activeEntry.source.baseName}
+            getFiles={() => {
+              const stem = (customOutputName.trim() || activeEntry.source.baseName).replace(/\.[^.]+$/, '');
+              const outName = `${stem}.${activeTargetInfo.ext}`;
+              return [
+                new File([activeResult.blob], outName, {
+                  type: activeResult.blob.type || activeTargetInfo.mime,
+                }),
+              ];
+            }}
+          />
+        </div>
+      )}
 
       {/* Live Capability Banner */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-2 text-[11px] text-[var(--text-secondary)]">

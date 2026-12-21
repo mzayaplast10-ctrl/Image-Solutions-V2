@@ -61,6 +61,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Stamp,
+  Star,
   Sticker,
   Table2,
   Type,
@@ -139,7 +140,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefix?: Language }) {
-  const { lang, t } = useApp();
+  const { lang, t, isFavorite, toggleFavorite } = useApp();
   const location = useLocation();
   const detectedPrefix: Language | undefined =
     langPrefix ??
@@ -151,6 +152,7 @@ export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefi
   const Icon = ICON_MAP[tool.iconName] ?? Sparkles;
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
   const isAvailable = tool.status === 'available';
+  const starred = isFavorite(tool.id);
 
   return (
     <Link
@@ -162,7 +164,35 @@ export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefi
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--purple-panel)] text-[var(--accent-text)]">
             <Icon className="h-5 w-5" />
           </div>
-          <ArrowIcon className="h-4 w-4 text-[var(--text-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-text)]" />
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleFavorite(tool.id);
+              }}
+              aria-pressed={starred}
+              aria-label={
+                starred
+                  ? t(`إزالة ${tool.nameAr} من المفضلة`, `Remove ${tool.nameEn} from favorites`)
+                  : t(`إضافة ${tool.nameAr} إلى المفضلة`, `Add ${tool.nameEn} to favorites`)
+              }
+              title={
+                starred
+                  ? t('إزالة من المفضلة', 'Remove from favorites')
+                  : t('حفظ في المفضلة', 'Save to favorites')
+              }
+              className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+                starred
+                  ? 'border-amber-400/50 bg-amber-400/15 text-amber-400 hover:bg-amber-400/25'
+                  : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:bg-[var(--bg-page)] hover:text-amber-400'
+              }`}
+            >
+              <Star className={`h-4 w-4 ${starred ? 'fill-amber-400' : ''}`} />
+            </button>
+            <ArrowIcon className="h-4 w-4 text-[var(--text-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-text)]" />
+          </div>
         </div>
 
         {/* Unboxed metadata line per Zero-Pill Discipline */}

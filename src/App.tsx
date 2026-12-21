@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider } from './context/AppContext.tsx';
 import { Header } from './components/layout/Header.tsx';
 import { Footer } from './components/layout/Footer.tsx';
+import { OfflineBanner } from './components/pwa/OfflineBanner.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 
 const SectionPage = lazy(() =>
@@ -60,6 +61,7 @@ export default function App() {
             </Suspense>
           </main>
           <Footer />
+          <OfflineBanner />
         </div>
       </BrowserRouter>
     </AppProvider>

@@ -19,6 +19,7 @@ import {
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { useApp } from '../../context/AppContext.tsx';
 import { formatBytes } from '../../lib/imageEngine.ts';
+import { consumeWorkflowHandoff } from '../../lib/workflowHandoff.ts';
 import {
   buildPdfFromImages,
   computePdfRenderDimensionsForDpi,
@@ -410,6 +411,21 @@ export function PdfImagesWorkbench({ initialTab = 'images-to-pdf' }: PdfImagesWo
     },
     [revokeRenderedResults, t]
   );
+
+  useEffect(() => {
+    if (initialTab === 'images-to-pdf') {
+      const workflow = consumeWorkflowHandoff('image', 'images-to-pdf');
+      if (workflow?.files.length) {
+        void ingestImageFiles(workflow.files);
+      }
+    } else {
+      const workflow = consumeWorkflowHandoff('pdf', 'pdf-to-images');
+      if (workflow?.files[0]) {
+        void ingestPdfForExport(workflow.files[0]);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleLoadSamplePdf = async () => {
     setErrorMsg(null);

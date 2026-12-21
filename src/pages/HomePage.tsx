@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, FileSpreadsheet, FileText, FolderKanban, Image, Type } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, FileSpreadsheet, FileText, FolderKanban, Image, Star, Type, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
+import { getToolSeoHref } from '../config/seo-tools-config.ts';
 import { applyPageSeo, buildHomeStructuredData } from '../lib/seo.ts';
 import { SECTIONS, TOOLS } from '../registry/tools.ts';
 import type { Language, SectionId } from '../types/tools.ts';
@@ -38,7 +39,15 @@ interface HomePageProps {
 }
 
 export function HomePage({ forcedLang }: HomePageProps = {}) {
-  const { lang, setLang, t } = useApp();
+  const {
+    lang,
+    setLang,
+    t,
+    favoriteToolIds,
+    recentToolIds,
+    toggleFavorite,
+    clearRecentTools,
+  } = useApp();
   const [activeDivision, setActiveDivision] = useState<'all' | SectionId>('all');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
@@ -83,6 +92,16 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
   const fileCount = useMemo(() => activeTools.filter((t) => t.section === 'file').length, [activeTools]);
   const textCount = useMemo(() => activeTools.filter((t) => t.section === 'text').length, [activeTools]);
   const excelCount = useMemo(() => activeTools.filter((t) => t.section === 'excel').length, [activeTools]);
+
+  const toolById = useMemo(() => new Map(TOOLS.map((tool) => [tool.id, tool])), []);
+  const favoriteTools = useMemo(
+    () => favoriteToolIds.map((id) => toolById.get(id)).filter((item): item is NonNullable<typeof item> => Boolean(item)),
+    [favoriteToolIds, toolById]
+  );
+  const recentTools = useMemo(
+    () => recentToolIds.map((id) => toolById.get(id)).filter((item): item is NonNullable<typeof item> => Boolean(item)),
+    [recentToolIds, toolById]
+  );
 
   const divisionTools = useMemo(() => {
     if (activeDivision === 'all') {
@@ -192,6 +211,83 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
           </div>
         </div>
       </section>
+
+      {/* Compact Favorites & Recently Used Shelves */}
+      {(favoriteTools.length > 0 || recentTools.length > 0) && (
+        <section className="mx-auto max-w-[1280px] px-4 pt-10 md:px-8">
+          <div
+            className={`grid grid-cols-1 gap-4 ${
+              favoriteTools.length > 0 && recentTools.length > 0 ? 'lg:grid-cols-2' : ''
+            }`}
+          >
+            {favoriteTools.length > 0 && (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+                    <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+                    <span>{t('المفضلة', 'Favorites')}</span>
+                    <span className="font-mono-tabular text-xs font-semibold text-[var(--text-secondary)]">
+                      ({favoriteTools.length})
+                    </span>
+                  </h2>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {favoriteTools.map((tool) => (
+                    <div
+                      key={tool.id}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] ps-2.5 pe-1 py-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--btn-primary)]"
+                    >
+                      <Link
+                        to={getToolSeoHref(tool, forcedLang)}
+                        className="hover:text-[var(--accent-text)]"
+                      >
+                        {t(tool.nameAr, tool.nameEn)}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggleFavorite(tool.id)}
+                        aria-label={t(`إزالة ${tool.nameAr} من المفضلة`, `Remove ${tool.nameEn} from favorites`)}
+                        className="rounded p-0.5 text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-amber-400 cursor-pointer"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {recentTools.length > 0 && (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+                    <Clock className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
+                    <span>{t('المستخدمة مؤخراً', 'Recently Used')}</span>
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={clearRecentTools}
+                    className="text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer"
+                  >
+                    {t('مسح السجل', 'Clear')}
+                  </button>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {recentTools.map((tool) => (
+                    <Link
+                      key={tool.id}
+                      to={getToolSeoHref(tool, forcedLang)}
+                      className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--btn-primary)] hover:text-[var(--accent-text)]"
+                    >
+                      {t(tool.nameAr, tool.nameEn)}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Five Main Platform Sections */}
       <section className="mx-auto max-w-[1280px] px-4 pt-14 md:px-8">
