@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext.tsx';
 import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
+import { ColorDesignSectionIcon } from '../components/icons/ColorDesignIcons.tsx';
 import { applyPageSeo, buildSectionStructuredData } from '../lib/seo.ts';
 import { SECTIONS, getToolsBySection } from '../registry/tools.ts';
 import type { Language, SectionId } from '../types/tools.ts';
@@ -106,12 +107,19 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
 
       {/* Section Header */}
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 md:p-8">
-        <span className="text-xs font-bold text-[var(--accent-text)]">
-          {t(section.stageLabelAr, section.stageLabelEn)}
-        </span>
-        <h1 className="mt-2 text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
-          {t(section.nameAr, section.nameEn)}
-        </h1>
+        <div className="flex flex-wrap items-center gap-4">
+          {section.id === 'color-design' && (
+            <ColorDesignSectionIcon className="h-14 w-14 shrink-0 drop-shadow-md" />
+          )}
+          <div>
+            <span className="text-xs font-bold text-[var(--accent-text)]">
+              {t(section.stageLabelAr, section.stageLabelEn)}
+            </span>
+            <h1 className="mt-1 text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
+              {t(section.nameAr, section.nameEn)}
+            </h1>
+          </div>
+        </div>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           {t(section.descriptionAr, section.descriptionEn)}
         </p>

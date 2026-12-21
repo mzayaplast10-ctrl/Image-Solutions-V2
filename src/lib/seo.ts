@@ -192,7 +192,11 @@ export function buildToolStructuredData(
       url: toolUrl,
       inLanguage: lang === 'ar' ? 'ar' : 'en',
       applicationCategory:
-        section.id === 'image' ? 'MultimediaApplication' : 'UtilitiesApplication',
+        section.id === 'image'
+          ? 'MultimediaApplication'
+          : section.id === 'color-design'
+          ? 'DesignApplication'
+          : 'UtilitiesApplication',
       operatingSystem: 'Web, All',
       browserRequirements:
         tool.engineLocation === 'browser'

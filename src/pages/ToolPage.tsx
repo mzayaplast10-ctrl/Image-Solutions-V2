@@ -158,6 +158,66 @@ const TearOffFlyerWorkbench = lazy(() =>
 const ExcelTableStudioWorkbench = lazy(() =>
   import('../components/workspace/ExcelTableStudioWorkbench.tsx').then((m) => ({ default: m.ExcelTableStudioWorkbench }))
 );
+const ColorContrastWorkbench = lazy(() =>
+  import('../components/workspace/ColorContrastWorkbench.tsx').then((m) => ({ default: m.ColorContrastWorkbench }))
+);
+const ImageColorPickerWorkbench = lazy(() =>
+  import('../components/workspace/ImageColorPickerWorkbench.tsx').then((m) => ({ default: m.ImageColorPickerWorkbench }))
+);
+const ColorPaletteGeneratorWorkbench = lazy(() =>
+  import('../components/workspace/ColorPaletteGeneratorWorkbench.tsx').then((m) => ({ default: m.ColorPaletteGeneratorWorkbench }))
+);
+const CssGradientGeneratorWorkbench = lazy(() =>
+  import('../components/workspace/CssGradientGeneratorWorkbench.tsx').then((m) => ({ default: m.CssGradientGeneratorWorkbench }))
+);
+const ColorWheelMeaningsWorkbench = lazy(() =>
+  import('../components/workspace/ColorWheelMeaningsWorkbench.tsx').then((m) => ({ default: m.ColorWheelMeaningsWorkbench }))
+);
+const ColorConverterShadesWorkbench = lazy(() =>
+  import('../components/workspace/ColorConverterShadesWorkbench.tsx').then((m) => ({ default: m.ColorConverterShadesWorkbench }))
+);
+const MeshGradientGlassWorkbench = lazy(() =>
+  import('../components/workspace/MeshGradientGlassWorkbench.tsx').then((m) => ({ default: m.MeshGradientGlassWorkbench }))
+);
+const ColorMixerMatcherWorkbench = lazy(() =>
+  import('../components/workspace/ColorMixerMatcherWorkbench.tsx').then((m) => ({ default: m.ColorMixerMatcherWorkbench }))
+);
+const UiThemeGeneratorWorkbench = lazy(() =>
+  import('../components/workspace/UiThemeGeneratorWorkbench.tsx').then((m) => ({ default: m.UiThemeGeneratorWorkbench }))
+);
+const ColorReplacerDuotoneWorkbench = lazy(() =>
+  import('../components/workspace/ColorReplacerDuotoneWorkbench.tsx').then((m) => ({ default: m.ColorReplacerDuotoneWorkbench }))
+);
+import {
+  ColorConverterIcon,
+  ColorMixerIcon,
+  ColorReplacerIcon,
+  ColorWheelIcon,
+  ContrastCheckerIcon,
+  GradientGeneratorIcon,
+  ImageColorPickerIcon,
+  MeshGradientIcon,
+  PaletteGeneratorIcon,
+  UiThemeGeneratorIcon,
+} from '../components/icons/ColorDesignIcons.tsx';
+import {
+  AnimatedGifMakerIcon,
+  FaviconGeneratorIcon,
+} from '../components/icons/ImageToolIcons.tsx';
+import {
+  BgPatternIcon,
+  BoxShadowIcon,
+} from '../components/icons/DesignStudioExtraIcons.tsx';
+const BoxShadowNeumorphismWorkbench = lazy(() =>
+  import('../components/workspace/BoxShadowNeumorphismWorkbench.tsx').then((m) => ({
+    default: m.BoxShadowNeumorphismWorkbench,
+  }))
+);
+const BgPatternGeneratorWorkbench = lazy(() =>
+  import('../components/workspace/BgPatternGeneratorWorkbench.tsx').then((m) => ({
+    default: m.BgPatternGeneratorWorkbench,
+  }))
+);
 import { FaqOppositeGrid } from '../components/tools/FaqOppositeGrid.tsx';
 import { ToolBeforeAfterShowcase } from '../components/tools/ToolBeforeAfterShowcase.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
@@ -645,6 +705,54 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       return <ExcelTableStudioWorkbench />;
     }
 
+    if (tool.workbenchMode === 'color-contrast-checker') {
+      return <ColorContrastWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'image-color-picker') {
+      return <ImageColorPickerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'color-palette-generator') {
+      return <ColorPaletteGeneratorWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'css-gradient-generator') {
+      return <CssGradientGeneratorWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'color-wheel-meanings') {
+      return <ColorWheelMeaningsWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'color-converter-shades') {
+      return <ColorConverterShadesWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'mesh-gradient-glass') {
+      return <MeshGradientGlassWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'color-mixer-matcher') {
+      return <ColorMixerMatcherWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'ui-theme-generator') {
+      return <UiThemeGeneratorWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'color-replacer-duotone') {
+      return <ColorReplacerDuotoneWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'box-shadow-neumorphism') {
+      return <BoxShadowNeumorphismWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'svg-background-pattern') {
+      return <BgPatternGeneratorWorkbench />;
+    }
+
     return <ImageWorkbench initialTab={(tool.workbenchMode as WorkbenchTab) ?? 'resize'} />;
   };
 
@@ -687,15 +795,59 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-start justify-between gap-3">
-          {seoConfig ? (
-            <p className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-              {seoLocale?.name}
-            </p>
-          ) : (
-            <h1 className="text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
-              {t(tool.nameAr, tool.nameEn)}
-            </h1>
-          )}
+          <div className="flex items-center gap-3">
+            {tool.iconName === 'ColorContrastCustom' && (
+              <ContrastCheckerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'ImageColorPickerCustom' && (
+              <ImageColorPickerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'PaletteGeneratorCustom' && (
+              <PaletteGeneratorIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'GradientGeneratorCustom' && (
+              <GradientGeneratorIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'ColorWheelCustom' && (
+              <ColorWheelIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'ColorConverterCustom' && (
+              <ColorConverterIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'MeshGradientCustom' && (
+              <MeshGradientIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'ColorMixerCustom' && (
+              <ColorMixerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'UiThemeGeneratorCustom' && (
+              <UiThemeGeneratorIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'ColorReplacerCustom' && (
+              <ColorReplacerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'AnimatedGifCustom' && (
+              <AnimatedGifMakerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'FaviconGeneratorCustom' && (
+              <FaviconGeneratorIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'BoxShadowCustom' && (
+              <BoxShadowIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'BgPatternCustom' && (
+              <BgPatternIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {seoConfig ? (
+              <p className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
+                {seoLocale?.name}
+              </p>
+            ) : (
+              <h1 className="text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
+                {t(tool.nameAr, tool.nameEn)}
+              </h1>
+            )}
+          </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             <button
               type="button"

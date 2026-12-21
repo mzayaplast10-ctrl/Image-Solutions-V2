@@ -40,6 +40,7 @@ export function Header() {
     { to: '/sections/file', labelAr: 'حلول الملفات', labelEn: 'Files' },
     { to: '/sections/text', labelAr: 'حلول النصوص', labelEn: 'Text' },
     { to: '/sections/excel', labelAr: 'حلول Excel', labelEn: 'Excel' },
+    { to: '/sections/color-design', labelAr: 'الألوان', labelEn: 'Colors' },
     { to: '/search', labelAr: 'البحث', labelEn: 'Search' },
   ];
 
@@ -105,7 +106,7 @@ export function Header() {
           </nav>
 
           <div className="hidden md:block text-xs text-[var(--text-secondary)]">
-            {t('منصة أدوات الصور والمستندات والملفات والنصوص وExcel', 'Image, PDF, File, Text & Excel Solutions Platform')}
+            {t('منصة أدوات الصور والمستندات والملفات والنصوص وExcel والألوان', 'Image, PDF, File, Text, Excel & Color Design Platform')}
           </div>
 
           <div className="flex items-center gap-2 ms-auto">

@@ -1,4 +1,4 @@
-export type SectionId = 'image' | 'pdf' | 'file' | 'text' | 'excel';
+export type SectionId = 'image' | 'pdf' | 'file' | 'text' | 'excel' | 'color-design';
 
 export type ToolStatus = 'available' | 'beta' | 'upcoming';
 
@@ -124,7 +124,19 @@ export interface ToolDefinition {
     | 'image-signature-maker'
     | 'file-audio-trimmer'
     | 'image-tear-off-flyer'
-    | 'excel-table-studio';
+    | 'excel-table-studio'
+    | 'color-contrast-checker'
+    | 'image-color-picker'
+    | 'color-palette-generator'
+    | 'css-gradient-generator'
+    | 'color-wheel-meanings'
+    | 'color-converter-shades'
+    | 'mesh-gradient-glass'
+    | 'color-mixer-matcher'
+    | 'ui-theme-generator'
+    | 'color-replacer-duotone'
+    | 'box-shadow-neumorphism'
+    | 'svg-background-pattern';
   stepsAr: string[];
   stepsEn: string[];
   featuresAr: string[];

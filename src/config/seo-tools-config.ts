@@ -3,7 +3,7 @@ import { SEO_PDF_TOOLS_CONFIG } from './seo-pdf-tools-config.ts';
 import { SEO_FILE_TOOLS_CONFIG } from './seo-file-tools-config.ts';
 import { SEO_TEXT_TOOLS_CONFIG } from './seo-text-tools-config.ts';
 
-export type SeoToolCategory = 'images' | 'pdf' | 'files' | 'text' | 'excel';
+export type SeoToolCategory = 'images' | 'pdf' | 'files' | 'text' | 'excel' | 'color-design';
 
 export interface SeoFaqEntry {
   question: string;
@@ -3463,6 +3463,1002 @@ export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
           question: 'Are my tables uploaded to any external server?',
           answer:
             'Never. Editing, formatting, Undo/Redo, and .xlsx generation all execute 100% client-side in your browser.',
+        },
+      ],
+    },
+  },
+
+  'color-contrast-checker': {
+    slug: 'color-contrast-checker',
+    category: 'color-design',
+    toolId: 'color-contrast-checker',
+    relatedSlugs: ['image-color-picker', 'extract-color-palette', 'convert-image'],
+    ar: {
+      name: 'مدقق تباين الألوان الاحترافي',
+      title: 'مدقق تباين الألوان (WCAG 2.1 AA/AAA) مع إصلاح تلقائي | حلول الألوان والتصميم',
+      description:
+        'احسب نسبة التباين بين لون النص والخلفية بصيغ HEX وRGB وHSL وفق معايير WCAG 2.1 مع معاينة حية عربية وإنجليزية وزر إصلاح التباين تلقائياً محلياً.',
+      keywords: [
+        'مدقق تباين الألوان',
+        'فحص تباين wcag 2.1',
+        'تباين النص والخلفية',
+        'اختبار وضوح الألوان aa aaa',
+        'إصلاح التباين تلقائياً',
+      ],
+      h1: 'مدقق تباين الألوان الاحترافي وفق معايير WCAG 2.1',
+      intro:
+        'افحص تباين ألوان تصميمك محلياً 100%: يدعم إدخال HEX وRGB وHSL والتبديل الفوري، مع حساب دقيق لنسبة التباين ونتائج AA وAAA ومعاينة عربية وإنجليزية حية وإصلاح تلقائي.',
+      steps: [
+        'اختر لون النص ولون الخلفية بصيغة HEX أو RGB أو HSL، أو بدّل بينهما فوراً بضغطة واحدة.',
+        'راجع نسبة التباين الدقيقة وحالة اجتياز معايير WCAG 2.1 (AA وAAA) وعاين النصوص العربية والإنجليزية والأزرار مباشرة.',
+        'عند عدم الاجتياز اضغط «إصلاح التباين تلقائياً» لتطبيق أقرب درجة لون ناجحة ثم انسخ كود CSS الجاهز.',
+      ],
+      faqs: [
+        {
+          question: 'ما هي النسبة المطلوبة لاجتياز معايير WCAG 2.1 AA وAAA؟',
+          answer:
+            'يتطلب معيار AA نسبة 4.5:1 للنص العادي و3.0:1 للنص الكبير وعناصر الواجهة، بينما يتطلب معيار AAA نسبة 7.0:1 للنص العادي و4.5:1 للنص الكبير.',
+        },
+        {
+          question: 'كيف يقترح زر «إصلاح التباين تلقائياً» اللون البديل؟',
+          answer:
+            'يقوم المحرك بتعديل درجة الإضاءة فقط في نموذج HSL مع الحفاظ على صبغة اللون الأساسية وتشبعه لاختيار أقرب درجة ناجحة بصرياً.',
+        },
+        {
+          question: 'هل تعمل أداة فحص التباين بدون رفع أي بيانات أو بدون إنترنت؟',
+          answer:
+            'نعم، جميع الحسابات والمعاينات والاقتراحات تنفذ محلياً بالكامل داخل متصفحك بسرعة وخصوصية تامة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Color Contrast Checker',
+      title: 'Color Contrast Checker (WCAG 2.1 AA & AAA) with Auto-Fix | Color & Design',
+      description:
+        'Check WCAG 2.1 AA/AAA color contrast ratios across HEX, RGB, and HSL with live Arabic/English previews, instant swap, and hue-preserving auto-fix suggestions.',
+      keywords: [
+        'color contrast checker',
+        'wcag 2.1 aa aaa',
+        'contrast ratio calculator',
+        'auto fix color contrast',
+        'accessibility color tester',
+      ],
+      h1: 'WCAG 2.1 Color Contrast Checker & Auto-Fix Studio',
+      intro:
+        'Verify accessible text and background combinations 100% locally in HEX, RGB, or HSL with instant color swapping, live Arabic/English previews, and automatic hue-preserving fixes.',
+      steps: [
+        'Choose or type foreground text and background colors in HEX, RGB, or HSL, and swap them anytime.',
+        'Inspect the exact contrast ratio, WCAG 2.1 AA/AAA compliance badges, and live bilingual typography and button previews.',
+        'Click Auto-Fix Contrast on failing combinations to apply the closest passing shade and copy the ready CSS snippet.',
+      ],
+      faqs: [
+        {
+          question: 'What contrast ratios are required for WCAG 2.1 AA and AAA?',
+          answer:
+            'Level AA requires 4.5:1 for normal text and 3.0:1 for large text and UI components. Level AAA requires 7.0:1 for normal text and 4.5:1 for large text.',
+        },
+        {
+          question: 'How does the Auto-Fix Contrast feature choose a passing color?',
+          answer:
+            'It adjusts lightness in HSL space while keeping the original hue and saturation intact to find the closest accessible shade.',
+        },
+        {
+          question: 'Are my colors processed locally inside the browser?',
+          answer:
+            'Yes. Every contrast calculation, preview update, and auto-fix runs 100% client-side with zero uploads.',
+        },
+      ],
+    },
+  },
+
+  'image-color-picker': {
+    slug: 'image-color-picker',
+    category: 'color-design',
+    toolId: 'image-color-picker',
+    relatedSlugs: ['color-contrast-checker', 'extract-color-palette', 'convert-image'],
+    ar: {
+      name: 'منتقي الألوان من الصور',
+      title: 'منتقي الألوان من الصور (قطارة وعدسة مكبرة + باليتة PNG) | حلول الألوان والتصميم',
+      description:
+        'التقط ألوان البكسلات من أي صورة بقطارة وعدسة مكبرة دقيقة، استخرج أبرز 8 ألوان سائدة بصيغ HEX وRGB وHSL وCMYK وصدّر باليتة PNG احترافية محلياً.',
+      keywords: [
+        'منتقي الألوان من الصور',
+        'قطارة الألوان اونلاين',
+        'استخراج 8 ألوان من صورة',
+        'معرفة كود اللون من الصورة',
+        'تصدير باليتة ألوان png',
+      ],
+      h1: 'منتقي الألوان من الصور مع عدسة مكبرة وتصدير باليتة PNG',
+      intro:
+        'ارفع أو اسحب أي صورة والتقط ألوان البكسلات بدقة عبر عدسة مكبرة (11×11)، واستخرج تلقائياً أبرز 8 ألوان سائدة مع نسخ أكواد HEX وRGB وHSL وCMYK وتصدير PNG محلياً.',
+      steps: [
+        'ارفع أو اسحب وأفلت أي صورة (PNG / JPG / WebP / GIF) أو اختر إحدى الصور النموذجية الجاهزة.',
+        'مرّر المؤشر لإظهار العدسة المكبرة الدقيقة واضغط لالتقاط أي بكسل، أو اضغط «استخراج أبرز 8 ألوان» تلقائياً.',
+        'انسخ الأكواد بصيغ HEX وRGB وHSL وCMYK أو متغيرات CSS، ثم اضغط «تصدير باليتة PNG» لحفظ لوحة الألوان.',
+      ],
+      faqs: [
+        {
+          question: 'هل تُرفع صوري إلى خادم خارجي عند استخراج الألوان؟',
+          answer:
+            'لا إطلاقاً؛ قراءة البكسلات وتشغيل خوارزمية استخراج الألوان وتصدير صورة الباليتة PNG تتم محلياً 100% داخل متصفحك.',
+        },
+        {
+          question: 'هل تحتوي القطارة على عدسة مكبرة لرؤية البكسلات بدقة؟',
+          answer:
+            'نعم، تعرض العدسة المكبرة شبكة مكبّرة 11×11 بكسل مع علامة تصويب دقيقة وإحداثيات البكسل وكود HEX لحظياً أثناء حركة الماوس.',
+        },
+        {
+          question: 'ما هي صيغ الأكواد والتصدير المدعومة في الأداة؟',
+          answer:
+            'تدعم الأداة نسخ كل لون بصيغ HEX وRGB وHSL وCMYK بالإضافة لنسخ متغيرات CSS وتصدير باليتة الألوان كصورة PNG بدقة 1280×720.',
+        },
+      ],
+    },
+    en: {
+      name: 'Image Color Picker',
+      title: 'Image Color Picker — Eyedropper Loupe, Top 8 Colors & PNG Export',
+      description:
+        'Pick exact pixel colors from any image with a magnified eyedropper loupe, extract top 8 dominant colors, copy HEX/RGB/HSL/CMYK, and export a PNG palette locally.',
+      keywords: [
+        'image color picker',
+        'eyedropper pixel loupe',
+        'extract dominant colors',
+        'copy hex rgb hsl cmyk',
+        'export color palette png',
+      ],
+      h1: 'Precision Image Color Picker, Eyedropper & Palette Extractor',
+      intro:
+        'Sample exact pixels locally from any image using a zoomed 11×11 pixel loupe, auto-extract the top 8 dominant colors, copy HEX/RGB/HSL/CMYK values, and export a crisp PNG palette card.',
+      steps: [
+        'Upload or drag-and-drop any PNG, JPG, WebP, or GIF image (or pick a built-in sample photo).',
+        'Hover over the canvas to inspect individual pixels with the magnifier loupe and click to capture, or click Extract Top 8 Colors.',
+        'Copy HEX, RGB, HSL, CMYK, or CSS variables in one click, then download your palette via Export Palette as PNG.',
+      ],
+      faqs: [
+        {
+          question: 'Are my photos uploaded anywhere during color sampling?',
+          answer:
+            'Never. Image decoding, pixel sampling, k-means color extraction, and PNG palette rendering all run 100% locally in your browser.',
+        },
+        {
+          question: 'Does the eyedropper include a zoomed pixel magnifier?',
+          answer:
+            'Yes. Moving your cursor displays an 11×11 magnified pixel grid with a crosshair, coordinates, and live HEX readout.',
+        },
+        {
+          question: 'Which color code and export formats are supported?',
+          answer:
+            'Every swatch supports instant copying in HEX, RGB, HSL, and CMYK, plus batch CSS variables and downloadable 1280×720 PNG palette cards.',
+        },
+      ],
+    },
+  },
+
+  'color-palette-generator': {
+    slug: 'color-palette-generator',
+    category: 'color-design',
+    toolId: 'color-palette-generator',
+    relatedSlugs: ['color-contrast-checker', 'image-color-picker', 'extract-color-palette'],
+    ar: {
+      name: 'مولد ومكتبة لوحات الألوان',
+      title: 'مولد ومكتبة لوحات الألوان (40 لوحة + محاكي عمى الألوان) | حلول الألوان والتصميم',
+      description:
+        'ولّد 5 ألوان متناسقة بزر المسطرة مع قفل وتعديل الألوان بصيغ HEX/RGB/HSL ومحاكي عمى الألوان ومكتبة 40 لوحة جاهزة وتصدير PNG وCSS وTailwind وJSON محلياً.',
+      keywords: [
+        'مولد لوحات الألوان',
+        'مكتبة لوحات ألوان جاهزة',
+        'محاكي عمى الألوان',
+        'تصدير ألوان tailwind و css',
+        'توليد باليتة ألوان متناسقة',
+      ],
+      h1: 'مولد ومكتبة لوحات الألوان مع محاكي عمى الألوان',
+      intro:
+        'استوديو مستقل يولّد 5 ألوان متناسقة بضغطة زر أو المسطرة (Spacebar) مع القفل والتعديل الدقيق ومحاكي عمى الألوان ومكتبة من 40 لوحة جاهزة وتصدير PNG وCSS وTailwind وJSON محلياً 100%.',
+      steps: [
+        'اضغط زر المسطرة (Spacebar) أو زر التوليد لإنشاء 5 ألوان متناسقة، واقفل الألوان المفضلة لإبقائها ثابتة.',
+        'عدّل أي درجة لون عبر HEX أو RGB أو HSL، أو تصفح تبويب المكتبة لتطبيق أي لوحة من اللوحات الـ 40 الجاهزة فوراً.',
+        'تحقق من وضوح الألوان بمحاكاة عمى الألوان، ثم صدّر اللوحة كصورة PNG أو انسخ كود CSS Variables أو Tailwind Config أو JSON.',
+      ],
+      faqs: [
+        {
+          question: 'كيف يختلف هذا المولد عن أداة استخراج الألوان من الصور؟',
+          answer:
+            'منتقي الألوان يستخلص الألوان من صورة ترفعها، بينما هذا المولد يبتكر لوحات جديدة بقواعد التناغم اللوني ويوفر مكتبة من 40 لوحة جاهزة ومحاكي عمى الألوان وتصدير Tailwind/CSS/JSON.',
+        },
+        {
+          question: 'ما هي أوضاع محاكي عمى الألوان المتاحة؟',
+          answer:
+            'يتضمن المحاكي 4 أوضاع علمية: Protanopia (عمى الأحمر) وDeuteranopia (عمى الأخضر) وTritanopia (عمى الأزرق) وAchromatopsia (الأحادية الرمادية).',
+        },
+        {
+          question: 'ما صيغ التصدير المدعومة في الأداة؟',
+          answer:
+            'يمكنك تنزيل اللوحة كصورة PNG عالية الدقة (1400×760) أو نسخ الأكواد مباشرة كـ CSS Variables أو Tailwind Config أو JSON.',
+        },
+      ],
+    },
+    en: {
+      name: 'Color Palette Generator & Library',
+      title: 'Color Palette Generator & 40-Palette Library — CVD Simulator & Export',
+      description:
+        'Generate harmonious 5-color palettes via Spacebar with color locking, HEX/RGB/HSL editing, color blindness simulation, 40 curated palettes, and PNG/CSS/Tailwind/JSON export.',
+      keywords: [
+        'color palette generator',
+        'curated color palette library',
+        'color blindness simulator',
+        'tailwind palette export',
+        'css variables color generator',
+      ],
+      h1: 'Interactive Color Palette Generator & 40-Palette Library',
+      intro:
+        'Create harmonious 5-color palettes via Spacebar 100% locally with swatch locking, column editing, 4-mode color blindness simulation, 40 unique curated palettes, and PNG/CSS/Tailwind/JSON export.',
+      steps: [
+        'Press Spacebar or click Generate to craft 5 harmonious colors, and lock favorite columns so they remain fixed.',
+        'Fine-tune any swatch in HEX, RGB, or HSL, add or remove columns (2–8), or load any of the 40 unique library palettes.',
+        'Audit perception with the Color Blindness Simulator, then export as a 1400×760 PNG card or copy CSS Variables, Tailwind Config, or JSON.',
+      ],
+      faqs: [
+        {
+          question: 'How is this different from Image Color Picker?',
+          answer:
+            'Image Color Picker samples pixels from uploaded photos, while this generator creates original harmonious palettes from color theory, includes 40 curated palettes, simulates color blindness, and exports Tailwind/CSS/JSON.',
+        },
+        {
+          question: 'Which color blindness simulation modes are included?',
+          answer:
+            'It simulates Protanopia, Deuteranopia, Tritanopia, and Achromatopsia in real time directly on your palette columns.',
+        },
+        {
+          question: 'What export formats can I use?',
+          answer:
+            'Download a crisp 1400×760 PNG palette poster or copy ready-to-paste CSS Variables, Tailwind Config, and JSON locally.',
+        },
+      ],
+    },
+  },
+
+  'css-gradient-generator': {
+    slug: 'css-gradient-generator',
+    category: 'color-design',
+    toolId: 'css-gradient-generator',
+    relatedSlugs: ['color-palette-generator', 'color-contrast-checker', 'image-color-picker'],
+    ar: {
+      name: 'مولد ومكتبة التدرجات اللونية',
+      title: 'مولد ومكتبة التدرجات اللونية CSS (36 تدرج + تصدير PNG/JPG) | حلول الألوان والتصميم',
+      description:
+        'أنشئ تدرجات Linear وRadial وConic بنقاط ألوان متعددة وتحكم بالزاوية والشفافية، مع مكتبة 36 تدرجاً جاهزاً ونسخ CSS وتنزيل PNG أو JPG بأبعاد مخصصة.',
+      keywords: [
+        'مولد التدرجات اللونية',
+        'تدرجات CSS جاهزة',
+        'مكتبة تدرجات ألوان',
+        'تحميل تدرج لوني PNG JPG',
+        'تدرج خطي ودائري ومخروطي',
+      ],
+      h1: 'مولد ومكتبة التدرجات اللونية CSS مع تصدير PNG وJPG',
+      intro:
+        'استوديو متكامل يعمل محلياً 100% لإنشاء وتعديل تدرجات Linear وRadial وConic بنقاط ألوان متعددة وشفافية دقيقة، مع مكتبة 36 تدرجاً جاهزاً ونسخ CSS وتنزيل صور PNG/JPG بأبعاد مخصصة.',
+      steps: [
+        'اختر نوع التدرج (Linear أو Radial أو Conic)، وأضف نقاط الألوان مع التحكم بالزاوية والموقع والشفافية.',
+        'استخدم زري العكس أو العشوائية، أو اختر أي تدرج من مكتبة الـ 36 تدرجاً جاهزاً للتعديل الفوري بضغطة واحدة.',
+        'انسخ كود CSS الجاهز أو Tailwind، أو حمّل التدرج كصورة PNG أو JPG بالأبعاد التي تحددها.',
+      ],
+      faqs: [
+        {
+          question: 'ما أنواع التدرجات المدعومة في مولد التدرجات اللونية؟',
+          answer:
+            'يدعم الاستوديو التدرجات الخطية (Linear) والدائرية (Radial) والمخروطية (Conic) مع خيار التكرار (Repeating) والتحكم الدقيق في الزاوية والمركز.',
+        },
+        {
+          question: 'كم تدرجاً جاهزاً تضم مكتبة التدرجات؟',
+          answer:
+            'تضم المكتبة 36 تدرجاً لونياً احترافياً وغير مكرر مصنفة في 6 فئات: غروب، محيط، نيون، بنفسجي، باستيل، وداكن.',
+        },
+        {
+          question: 'هل يمكنني تنزيل التدرج كصورة PNG أو JPG بمقاسات مخصصة؟',
+          answer:
+            'نعم، يمكنك التصدير بمقاسات جاهزة مثل 1920×1080 و1080×1080 أو أي أبعاد مخصصة بين 100 و4096 بكسل مع حفظ الشفافية في PNG.',
+        },
+      ],
+    },
+    en: {
+      name: 'CSS Gradient Generator & Library',
+      title: 'CSS Gradient Generator & 36-Gradient Library — PNG/JPG Export',
+      description:
+        'Create Linear, Radial, and Conic CSS gradients with multi-stop opacity controls, 36 curated gradients, one-click CSS copy, and custom-size PNG/JPG export.',
+      keywords: [
+        'css gradient generator',
+        'gradient library',
+        'linear radial conic gradient',
+        'export gradient png jpg',
+        'tailwind gradient generator',
+      ],
+      h1: 'CSS Gradient Generator & 36-Gradient Library',
+      intro:
+        'Design Linear, Radial, and Conic CSS gradients 100% locally with multi-stop opacity editing, 36 unique curated presets, fullscreen preview, one-click CSS copy, and custom-dimension PNG/JPG export.',
+      steps: [
+        'Pick Linear, Radial, or Conic mode, manage color stops, and dial in exact angles, positions, and alpha opacity.',
+        'Click Reverse or Randomize for instant variations, or apply any of the 36 curated library gradients in one click.',
+        'Copy ready CSS or Tailwind code, or download your gradient as a PNG or JPG image at any custom size up to 4096 px.',
+      ],
+      faqs: [
+        {
+          question: 'Which CSS gradient types are supported?',
+          answer:
+            'All three standard CSS gradient modes are supported—Linear, Radial, and Conic—plus an optional Repeating toggle and origin positioning.',
+        },
+        {
+          question: 'How many curated gradients are in the library?',
+          answer:
+            'The library includes 36 unique, categorized gradients across Sunset, Ocean, Neon, Violet, Pastel, and Dark collections.',
+        },
+        {
+          question: 'Can I export gradients as custom-size PNG or JPG files?',
+          answer:
+            'Yes. Export presets like 1920×1080 and 1080×1080 or enter custom widths and heights from 100 to 4096 pixels; PNG preserves full transparency.',
+        },
+      ],
+    },
+  },
+
+  'color-wheel-meanings': {
+    slug: 'color-wheel-meanings',
+    category: 'color-design',
+    toolId: 'color-wheel-meanings',
+    relatedSlugs: ['color-palette-generator', 'css-gradient-generator', 'color-contrast-checker'],
+    ar: {
+      name: 'عجلة الألوان التفاعلية ومعاني الألوان',
+      title: 'عجلة الألوان التفاعلية ومعاني الألوان (تناسق هندسي وسيكولوجية) | حلول الألوان والتصميم',
+      description:
+        'استخرج التناسقات الهندسية الخمسة من عجلة HSL التفاعلية مع معاينة واجهة حية ودليل شامل لمعاني وسيكولوجية الألوان واستخداماتها في العلامات التجارية محلياً.',
+      keywords: [
+        'عجلة الألوان التفاعلية',
+        'معاني الألوان في التصميم',
+        'سيكولوجية الألوان',
+        'التناسق اللوني الهندسي',
+        'دائرة الألوان HSL',
+      ],
+      h1: 'عجلة الألوان التفاعلية ومعاني وسيكولوجية الألوان',
+      intro:
+        'استكشف التناسقات الهندسية الخمسة (Complementary, Analogous, Triadic, Tetradic, Split) عبر عجلة HSL تفاعلية مع معاينة واجهة مصغرة ودليل شامل لمعاني 10 ألوان أساسية و50 درجة جاهزة للنسخ محلياً 100%.',
+      steps: [
+        'انقر أو اسحب داخل عجلة ألوان HSL لاختيار اللون الأساسي وضبط الدرجة والتشبع والإضاءة بدقة.',
+        'اختر نوع التناسق الهندسي، وانسخ أكواد HEX/RGB/HSL/CMYK أو CSS Variables وJSON، وعاين النتيجة في الواجهة المصغرة.',
+        'انتقل إلى قسم معاني وسيكولوجية الألوان لاكتشاف الدلالات النفسية ومجالات العلامات التجارية وأشهر الدرجات القابلة للنسخ.',
+      ],
+      faqs: [
+        {
+          question: 'ما التناسقات الهندسية المتوفرة في عجلة الألوان؟',
+          answer:
+            'تدعم العجلة التناسق المتكامل (Complementary)، المتجاور (Analogous)، الثلاثي (Triadic)، الرباعي (Tetradic)، والمكمل المنقسم (Split-Complementary).',
+        },
+        {
+          question: 'كم لوناً يغطيه قسم معاني وسيكولوجية الألوان؟',
+          answer:
+            'يغطي 10 ألوان أساسية مع الدلالات النفسية، مجالات العلامات التجارية، نصائح التوازن، و50 درجة لون شهيرة جاهزة للنسخ أو الفتح على العجلة.',
+        },
+        {
+          question: 'هل تتوفر معاينة تطبيق التناسق على واجهة حقيقية؟',
+          answer:
+            'نعم، تعرض الأداة معاينة مصغرة حية لبطاقة وشريط تنقل وزر إجراء ومؤشر بياني مع إمكانية التبديل بين الخلفية الداكنة والفاتحة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Interactive Color Wheel & Meanings',
+      title: 'Interactive Color Wheel & Psychology Meanings — 5 Harmony Modes',
+      description:
+        'Generate Complementary, Analogous, Triadic, Tetradic, and Split-Complementary harmonies on an interactive HSL wheel with live UI preview and color psychology guide.',
+      keywords: [
+        'interactive color wheel',
+        'color harmony generator',
+        'color psychology meanings',
+        'hsl color wheel',
+        'branding color meanings',
+      ],
+      h1: 'Interactive HSL Color Wheel & Color Psychology Guide',
+      intro:
+        'Discover 5 geometric color harmonies on a precision HSL color wheel, preview schemes live in a mini UI mockup, and explore the psychology and branding uses of 10 core colors and 50 shades 100% locally.',
+      steps: [
+        'Drag or click inside the HSL wheel to pick your base hue and saturation, or dial in exact Hue, Saturation, Lightness, and HEX values.',
+        'Switch between Complementary, Analogous, Triadic, Tetradic, and Split-Complementary harmonies, copy codes, and preview on the mini UI card.',
+        'Explore the Color Psychology & Meanings tab to inspect emotional associations, industry uses, and 50 copyable shades.',
+      ],
+      faqs: [
+        {
+          question: 'Which harmony rules does the color wheel calculate?',
+          answer:
+            'It computes Complementary, Analogous, Triadic, Tetradic, and Split-Complementary schemes dynamically with live SVG wheel overlays.',
+        },
+        {
+          question: 'What is included in the Color Psychology section?',
+          answer:
+            'It profiles 10 core colors across warm, cool, and neutral families with psychological effects, branding use cases, caution tips, and 50 popular copyable shades.',
+        },
+        {
+          question: 'Can I preview harmonies on a real UI layout?',
+          answer:
+            'Yes. The built-in Mini UI Design Preview applies your harmony directly onto a navbar, hero card, CTA button, and mini chart in dark or light mode.',
+        },
+      ],
+    },
+  },
+
+  'color-converter-shades': {
+    slug: 'color-converter-shades',
+    category: 'color-design',
+    toolId: 'color-converter-shades',
+    relatedSlugs: ['color-palette-generator', 'color-contrast-checker', 'color-wheel-meanings'],
+    ar: {
+      name: 'محول صيغ الألوان الشامل ودرجات التظليل',
+      title: 'محول صيغ الألوان الشامل ودرجات التظليل (HEX/RGB/OKLCH + Tailwind 50–950)',
+      description:
+        'حوّل فوراً بين HEX وRGB وRGBA وHSL وHSLA وCMYK وOKLCH وأقرب اسم Tailwind، وولّد سلم 11 درجة (50–950) مع نسخ CSS Variables وTailwind Config محلياً.',
+      keywords: [
+        'محول صيغ الألوان',
+        'تحويل HEX إلى RGB و OKLCH',
+        'مولد درجات تظليل 50-950',
+        'أسماء ألوان Tailwind CSS',
+        'تصدير درجات اللون CSS Variables',
+      ],
+      h1: 'محول صيغ الألوان الشامل ومولد درجات التظليل 50–950',
+      intro:
+        'حوّل أي لون لحظياً بين 8 صيغ احترافية (HEX, RGB, RGBA, HSL, HSLA, CMYK, OKLCH, Tailwind Color Name) وولّد سلم تظليل وتفتيح متدرج من 50 إلى 950 مع نسخ CSS Variables وTailwind Config بضغطة واحدة محلياً 100%.',
+      steps: [
+        'أدخل اللون بأي صيغة (HEX أو RGB أو HSL أو OKLCH) أو اختره من منتقي الألوان مع ضبط الشفافية Alpha.',
+        'انسخ أي صيغة من الصيغ الثماني مباشرة وتحقق من أقرب اسم لون مطابق في Tailwind CSS.',
+        'انسخ أي درجة من سلم 50–950 أو صدّر السلم كاملاً بصيغة CSS Variables أو Tailwind Config أو @theme أو JSON.',
+      ],
+      faqs: [
+        {
+          question: 'ما صيغ الألوان المدعومة في المحول؟',
+          answer:
+            'يحوّل المحول فورياً بين 8 صيغ: HEX وRGB وRGBA وHSL وHSLA وCMYK وOKLCH وأقرب اسم لون قياسي في Tailwind CSS.',
+        },
+        {
+          question: 'كيف يتم توليد درجات التظليل من 50 إلى 950؟',
+          answer:
+            'يستخدم المحول معادلات OKLCH الإدراكية لتوليد 11 درجة متناسقة بصرياً تحاكي سلم ألوان Tailwind CSS مع الحفاظ على درجة اللون الأصلية.',
+        },
+        {
+          question: 'هل يمكنني تصدير السلم لمشاريع Tailwind أو CSS؟',
+          answer:
+            'نعم، يمكنك النسخ بضغطة واحدة كـ CSS Variables أو Tailwind v3 Config أو Tailwind v4 @theme أو JSON باسم متغير مخصص.',
+        },
+      ],
+    },
+    en: {
+      name: 'Universal Color Converter & Shades Generator',
+      title: 'Universal Color Converter (HEX/RGB/HSL/CMYK/OKLCH) & Tailwind Shades',
+      description:
+        'Convert between HEX, RGB, RGBA, HSL, HSLA, CMYK, OKLCH, and closest Tailwind color name, and generate 11-stop 50–950 shade scales locally.',
+      keywords: [
+        'color converter oklch',
+        'tailwind shades generator',
+        'hex rgb hsl cmyk converter',
+        'closest tailwind color name',
+        '50 to 950 color scale',
+      ],
+      h1: 'Universal Color Converter & 50–950 Shade Scale Generator',
+      intro:
+        'Convert instantly across 8 color formats (HEX, RGB, RGBA, HSL, HSLA, CMYK, OKLCH, and Tailwind Color Name) and generate balanced 11-stop 50–950 shade ramps ready for CSS Variables or Tailwind Config.',
+      steps: [
+        'Type or paste any HEX, RGB/RGBA, HSL/HSLA, or OKLCH color—or use the picker—and tune Alpha opacity.',
+        'Copy any of the 8 converted formats in one click and check the closest matching Tailwind CSS color name.',
+        'Click any swatch from 50 to 950 or copy the full ramp as CSS Variables, Tailwind Config, Tailwind v4 @theme, or JSON.',
+      ],
+      faqs: [
+        {
+          question: 'Which color formats does this converter support?',
+          answer:
+            'It converts instantly between HEX, RGB, RGBA, HSL, HSLA, CMYK, OKLCH, and the closest standard Tailwind CSS color name.',
+        },
+        {
+          question: 'How is the 50–950 shade scale generated?',
+          answer:
+            'Using perceptual OKLCH lightness curves, it builds 11 evenly balanced tints and shades matching the Tailwind CSS ramp structure.',
+        },
+        {
+          question: 'Can I copy the entire scale for Tailwind or CSS?',
+          answer:
+            'Yes. Export all 11 stops in one click as CSS Variables, Tailwind v3 Config, Tailwind v4 @theme, or JSON with a custom token name.',
+        },
+      ],
+    },
+  },
+
+  'mesh-gradient-glass': {
+    slug: 'mesh-gradient-glass',
+    category: 'color-design',
+    toolId: 'mesh-gradient-glass',
+    relatedSlugs: ['css-gradient-generator', 'color-palette-generator', 'color-converter-shades'],
+    ar: {
+      name: 'مولد خلفيات الميش المتدرجة الضبابية',
+      title: 'مولد خلفيات الميش الضبابية (Mesh Gradient) وبطاقات الزجاج CSS + PNG',
+      description:
+        'اصنع خلفيات Mesh Gradient عصرية (أسلوب Apple وStripe) بنقاط قابلة للسحب وتمويه وضوضاء، وصمّم بطاقات Glassmorphism مع نسخ CSS وتصدير PNG 1920×1080 محلياً.',
+      keywords: [
+        'مولد خلفيات Mesh Gradient',
+        'بطاقات الزجاج الشفاف Glassmorphism',
+        'خلفيات ضبابية أسلوب Apple و Stripe',
+        'تدرج ضبابي مع noise',
+        'تحميل خلفية ميش PNG 1920x1080',
+      ],
+      h1: 'مولد خلفيات الميش المتدرجة الضبابية وبطاقات Glassmorphism',
+      intro:
+        'صمّم خلفيات Mesh Gradient ناعمة بأسلوب Apple وStripe عبر تحريك نقاط الألوان وضبط التمويه والضوضاء، وصمّم بطاقات زجاجية شفافة (CSS Glassmorphism) بمعاينة حية ونسخ CSS وتصدير PNG بدقة 1920×1080 محلياً 100%.',
+      steps: [
+        'اختر أحد القوالب الثمانية أو اضغط توزيع عشوائي، ثم اسحب نقاط الألوان وعدّل لون وحجم وشفافية كل نقطة.',
+        'اضبط شريطي التمويه (Blur) والضوضاء السينمائية (Grain/Noise) للحصول على خلفية احترافية متدرجة.',
+        'انتقل إلى تبويب بطاقات الزجاج لضبط تأثير Glassmorphism، ثم انسخ كود CSS أو نزّل الخلفية كصورة PNG بدقة 1920×1080.',
+      ],
+      faqs: [
+        {
+          question: 'ما هي خلفيات Mesh Gradient المتدرجة؟',
+          answer:
+            'هي خلفيات عصرية تدمج عدة نقاط لونية دائرية ناعمة موزعة بحرية مع تمويه ضبابي وضوضاء خفيفة بأسلوب Apple وStripe.',
+        },
+        {
+          question: 'هل يضم المولد مصمم بطاقات الزجاج الشفاف Glassmorphism؟',
+          answer:
+            'نعم، يمكنك التبديل لتبويب بطاقات الزجاج لمعاينة تأثير backdrop-filter فوق خلفية الميش مباشرة ونسخ كود CSS الجاهز.',
+        },
+        {
+          question: 'هل يتم تحميل الخلفية بدقة 1920×1080 PNG؟',
+          answer:
+            'نعم، تُصدّر الخلفية محلياً بدقة Full HD (1920×1080) مع حفظ كامل التمويه وتأثير الضوضاء داخل الصورة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Mesh Gradient & Glassmorphism Generator',
+      title: 'Mesh Gradient & CSS Glassmorphism Generator — 1920×1080 PNG Export',
+      description:
+        'Design Apple & Stripe-style Mesh Gradients with draggable color nodes, blur & grain, plus a live CSS Glassmorphism card designer and 1920×1080 PNG export.',
+      keywords: [
+        'mesh gradient generator',
+        'glassmorphism css generator',
+        'apple stripe mesh gradient',
+        'grain noise wallpaper maker',
+        'export mesh gradient png 1920x1080',
+      ],
+      h1: 'Apple & Stripe Mesh Gradient & Glassmorphism Generator',
+      intro:
+        'Craft silky, textured Mesh Gradients with draggable color nodes, adjustable blur and grain/noise, an integrated CSS Glassmorphism card studio, and crisp 1920×1080 PNG wallpaper export — 100% client-side.',
+      steps: [
+        'Select one of 8 curated presets or hit Randomize, then drag color nodes directly across the canvas.',
+        'Tune Blur softness and Film Grain/Noise for rich, band-free depth inspired by Apple and Stripe.',
+        'Switch to the Glassmorphism tab to style frosted glass cards, copy clean CSS, or export a 1920×1080 PNG.',
+      ],
+      faqs: [
+        {
+          question: 'How many color nodes can I customize?',
+          answer:
+            'Add, remove, and drag anywhere between 2 and 8 radial color blobs with independent hex color, radius, and opacity.',
+        },
+        {
+          question: 'Does it include a Glassmorphism CSS card builder?',
+          answer:
+            'Yes. Preview frosted translucent cards live directly over your mesh backdrop and copy cross-browser backdrop-filter CSS.',
+        },
+        {
+          question: 'Does the 1920×1080 PNG export preserve blur and noise?',
+          answer:
+            'Yes. The local Canvas renderer bakes both smooth blur and film grain directly into the Full HD PNG download.',
+        },
+      ],
+    },
+  },
+
+  'color-mixer-matcher': {
+    slug: 'color-mixer-matcher',
+    category: 'color-design',
+    toolId: 'color-mixer-matcher',
+    relatedSlugs: ['color-converter-shades', 'color-palette-generator', 'color-wheel-meanings'],
+    ar: {
+      name: 'أداة مزج الألوان والبحث عن أقرب درجة',
+      title: 'أداة مزج الألوان والبحث عن أقرب درجة (CSS / RAL / ألوان التصميم)',
+      description:
+        'امزج 2 إلى 6 ألوان بنسب مئوية مع خطوات التدرج، وابحث تلقائياً عن أقرب اسم لون قياسي (CSS Named / RAL Classic / ألوان التصميم) ونسبة التطابق محلياً.',
+      keywords: [
+        'أداة مزج الألوان',
+        'مزج لونين بنسب مئوية',
+        'مطابقة ألوان RAL Classic',
+        'أقرب اسم لون CSS',
+        'البحث عن أقرب درجة لون',
+      ],
+      h1: 'أداة مزج الألوان والبحث عن أقرب درجة قياسية (CSS / RAL)',
+      intro:
+        'امزج من 2 إلى 6 ألوان بنسب مئوية قابلة للتحكم وفق 4 أنظمة مزج علمية مع عرض خطوات التدرج، وابحث تلقائياً عن أقرب اسم لون قياسي في CSS Named Colors وRAL Classic وألوان التصميم مع نسبة التطابق محلياً 100%.',
+      steps: [
+        'أضف من 2 إلى 6 ألوان واضبط النسبة المئوية لكل لون مع اختيار وضع المزج (OKLab أو Linear أو RGB أو HSL).',
+        'عاين نتيجة المزج النهائية وخطوات التدرج بين الألوان وانسخ أي كود HEX بضغطة زر.',
+        'تحقق تلقائياً من أقرب درجة لون قياسية (CSS / RAL / ألوان التصميم) ونسبة التطابق المئوية.',
+      ],
+      faqs: [
+        {
+          question: 'ما أنظمة المزج المدعومة في الأداة؟',
+          answer:
+            'تدعم الأداة 4 أوضاع مزج: OKLab الإدراكي، الضوء الخطي (Linear Light)، RGB الجمعي، وHSL الطيفي.',
+        },
+        {
+          question: 'أي كتالوجات قياسية تبحث فيها أداة المطابقة؟',
+          answer:
+            'تبحث تلقائياً في أسماء ألوان CSS القياسية (104+ أسماء) وأكواد RAL Classic الصناعية وألوان التصميم المرجعية المستوحاة من Pantone.',
+        },
+        {
+          question: 'هل تعرض الأداة خطوات التدرج بين اللونين؟',
+          answer:
+            'نعم، يمكنك عرض ما بين 3 إلى 11 خطوة تدرج وسيطة ونسخ أو مطابقة أي درجة بضغطة واحدة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Color Mixer & Pantone/RAL Matcher',
+      title: 'Color Mixer & RAL / CSS / Pantone-Style Standard Color Matcher',
+      description:
+        'Blend 2–6 colors with custom ratio weights and interpolation steps, then match against CSS Named Colors, RAL Classic, and Design standards locally.',
+      keywords: [
+        'color mixer blender',
+        'ral classic color matcher',
+        'closest css color name',
+        'color interpolation steps',
+        'pantone style color finder',
+      ],
+      h1: 'Multi-Color Mixer & CSS / RAL / Design Color Matcher',
+      intro:
+        'Blend 2 to 6 colors with custom ratio weights across OKLab, Linear Light, RGB, and HSL, inspect interpolation steps, and automatically match the nearest CSS Named, RAL Classic, or editorial design swatch — 100% locally.',
+      steps: [
+        'Add 2 to 6 colors, dial in percentage weights, and select your preferred blend space.',
+        'Copy the resulting HEX/RGB/HSL/CMYK or click any of the 3–11 interpolation steps.',
+        'Review automatic closest matches across CSS Named, RAL Classic, and Design standards with exact match percentages.',
+      ],
+      faqs: [
+        {
+          question: 'Which blend mode gives the cleanest results?',
+          answer:
+            'OKLab Perceptual mixing keeps brightness and saturation balanced without muddy gray midtones.',
+        },
+        {
+          question: 'Which standard catalogs does the matcher search?',
+          answer:
+            'It matches against 104+ W3C CSS Named Colors, 36 RAL Classic industrial codes, and 28 Pantone-inspired design tones.',
+        },
+        {
+          question: 'Can I paste any HEX to search directly?',
+          answer:
+            'Yes. Type or paste any custom HEX directly into the matcher field without modifying your active blend stops.',
+        },
+      ],
+    },
+  },
+
+  'ui-theme-generator': {
+    slug: 'ui-theme-generator',
+    category: 'color-design',
+    toolId: 'ui-theme-generator',
+    relatedSlugs: ['color-contrast-checker', 'color-converter-shades', 'color-palette-generator'],
+    ar: {
+      name: 'مولد أنظمة ألوان المواقع والتطبيقات بضغطة واحدة',
+      title: 'مولد أنظمة ألوان المواقع والتطبيقات (ليلي ونهاري + CSS/JSON)',
+      description:
+        'ولّد نظام ألوان متكاملاً بـ 9 متغيرات (Primary, Surface, Text, Success...) متوافقاً مع الوضعين الليلي والنهاري مع معاينة موقع حية وتصدير CSS وJSON محلياً.',
+      keywords: [
+        'مولد أنظمة ألوان المواقع',
+        'مولد ثيم داكن وفاتح',
+        'UI Theme Generator',
+        'تصدير CSS Variables للثيم',
+        'نظام ألوان التطبيقات',
+      ],
+      h1: 'مولد أنظمة ألوان المواقع والتطبيقات (الوضع الليلي والنهاري)',
+      intro:
+        'ابتكر نظام ألوان متكاملاً من 9 متغيرات دلالية (Primary, Secondary, Accent, Background, Surface, Text, Success, Warning, Error) متوافقاً تلقائياً مع الوضعين الليلي والنهاري مع معاينة حية لنموذج موقع متكامل وتصدير CSS Variables وJSON.',
+      steps: [
+        'اختر لون علامتك التجارية أو أحد القوالب الثمانية الجاهزة أو اضغط توليد نظام ألوان جديد.',
+        'بدّل بين الوضع الليلي والنهاري وعدّل أي متغير لوني وشاهد تحديث الأزرار والبطاقات والإشعارات فوراً.',
+        'انسخ نظام الألوان بالكامل بصيغة CSS Variables (:root و.dark) أو JSON جاهز لمشروعك.',
+      ],
+      faqs: [
+        {
+          question: 'ما هي المتغيرات التسعة التي يولّدها النظام؟',
+          answer:
+            'Primary وSecondary وAccent وBackground وSurface وText وSuccess وWarning وError لكلا الوضعين الليلي والنهاري.',
+        },
+        {
+          question: 'هل تتوفر معاينة حية على موقع متكامل؟',
+          answer:
+            'نعم، يعرض نموذجاً حياً يشمل شريط تنقل وبطاقة رئيسية وأزراراً وإحصاءات و3 إشعارات حالة (نجاح/تحذير/خطأ).',
+        },
+        {
+          question: 'ما صيغ تصدير الثيم المتاحة؟',
+          answer:
+            'يمكنك نسخ الثيم بالكامل كـ CSS Variables تشمل الوضعين النهاري والليلي أو كبيانات JSON منظمة.',
+        },
+      ],
+    },
+    en: {
+      name: 'UI Theme & Design System Palette Generator',
+      title: 'UI Theme & Design System Generator — Light & Dark CSS Variables',
+      description:
+        'Generate a 9-token semantic UI theme (Primary, Secondary, Accent, Surface, Text, Status) for Light & Dark modes with live website preview and CSS/JSON export.',
+      keywords: [
+        'ui theme generator',
+        'design system color generator',
+        'light dark mode palette',
+        'css variables theme builder',
+        'semantic ui tokens json',
+      ],
+      h1: 'One-Click UI Theme & Design System Palette Generator',
+      intro:
+        'Synthesize a complete 9-token semantic palette (Primary, Secondary, Accent, Background, Surface, Text, Success, Warning, Error) automatically tailored for both Light and Dark modes with live website preview and CSS/JSON export.',
+      steps: [
+        'Pick a brand seed color, select one of 8 curated starter themes, or click Generate New Theme.',
+        'Toggle Light/Dark preview, edit any of the 9 tokens live, and inspect contrast on buttons, cards, and notifications.',
+        'Copy the complete paired Light & Dark theme as CSS Variables or structured JSON.',
+      ],
+      faqs: [
+        {
+          question: 'Which semantic tokens are generated?',
+          answer:
+            'Primary, Secondary, Accent, Background, Surface, Text, Success, Warning, and Error — paired for both Light and Dark modes.',
+        },
+        {
+          question: 'Does it include a real interactive UI preview?',
+          answer:
+            'Yes. Test your colors instantly across a full website mockup with navbar, hero card, buttons, KPI stats, and status alerts.',
+        },
+        {
+          question: 'How can I export the theme to my codebase?',
+          answer:
+            'Copy ready-to-paste CSS Variables (:root + .dark) or structured JSON tokens in one click.',
+        },
+      ],
+    },
+  },
+
+  'color-replacer-duotone': {
+    slug: 'color-replacer-duotone',
+    category: 'color-design',
+    toolId: 'color-replacer-duotone',
+    relatedSlugs: ['image-color-picker', 'color-contrast-checker', 'mesh-gradient-glass'],
+    ar: {
+      name: 'أداة إعادة تلوين الصور وتبديل الألوان الذكي',
+      title: 'إعادة تلوين الصور وتبديل الألوان الذكي + تأثير Duotone (16 فلتر)',
+      description:
+        'ارفع أي صورة واستبدل لوناً معيناً بدقة مع الحساسية ونعومة الحواف، أو طبّق تأثير Duotone (16 فلتر جاهز) مع معاينة قبل وبعد وتحميل PNG/JPG محلياً.',
+      keywords: [
+        'إعادة تلوين الصور',
+        'تبديل لون معين في الصورة',
+        'تأثير Duotone للصور',
+        'فلاتر Duotone Spotify',
+        'تغيير ألوان الصور محلياً',
+      ],
+      h1: 'أداة إعادة تلوين الصور وتبديل الألوان الذكي وتأثير Duotone',
+      intro:
+        'استبدل أي لون في صورتك بدقة مع التحكم بالحساسية ونعومة الحواف وحفظ الظلال، أو طبّق تأثير Duotone الاحترافي من بين 16 فلتراً جاهزاً بأسلوب Spotify مع معاينة قبل وبعد وتصدير PNG أو JPG محلياً 100%.',
+      steps: [
+        'ارفع أي صورة محلياً أو اسحبها فوق مساحة المعاينة، أو جرّب الصورة التجريبية الجاهزة.',
+        'التقط اللون المطلوب بالقطارة واضبط الحساسية ونعومة الحواف، أو انتقل لتبويب Duotone لاختيار أحد الفلاتر الـ 16.',
+        'قارن النتيجة عبر الخط المنزلق قبل وبعد، ثم نزّل الصورة النهائية بالدقة الكاملة بصيغة PNG أو JPG.',
+      ],
+      faqs: [
+        {
+          question: 'هل تُرفع صوري إلى خادم خارجي؟',
+          answer:
+            'لا إطلاقاً؛ جميع عمليات إعادة التلوين وفلاتر Duotone والتصدير تتم محلياً 100% داخل متصفحك.',
+        },
+        {
+          question: 'كم فلتراً جاهزاً يتضمن تأثير Duotone؟',
+          answer:
+            'يضم 16 فلتراً لونياً احترافياً مستوحى من أسلوب Spotify مع إمكانية تعديل لوني الظلال والإضاءة والتباين.',
+        },
+        {
+          question: 'هل تحافظ الصورة على جودتها عند التصدير؟',
+          answer:
+            'نعم، تُصدّر الصورة بالدقة الأصلية الكاملة بصيغتي PNG (مع الشفافية) أو JPG بجودة قابلة للتخصيص.',
+        },
+      ],
+    },
+    en: {
+      name: 'Image Color Replacer & Duotone Effect',
+      title: 'Image Color Replacer & Spotify-Style Duotone Filter (PNG/JPG)',
+      description:
+        'Replace colors in any photo with tolerance & edge softness, or apply 16 Spotify-style Duotone filters with Before/After slider and full-res PNG/JPG export.',
+      keywords: [
+        'image color replacer',
+        'replace color in photo',
+        'duotone filter generator',
+        'spotify duotone effect',
+        'local photo recolor tool',
+      ],
+      h1: 'Smart Image Color Replacer & 16-Preset Duotone Studio',
+      intro:
+        'Swap specific image colors accurately with tolerance, feathered edges, and shading preservation, or apply Spotify-style Duotone grading across 16 curated presets with interactive Before/After preview and PNG/JPG export.',
+      steps: [
+        'Upload or drop any image locally onto the preview stage, or start with the built-in sample scene.',
+        'Sample your source color with the eyedropper and tune Tolerance & Softness — or switch to Duotone for 16 curated filters.',
+        'Slide the Before/After divider to inspect results, then download your full-resolution PNG or JPG.',
+      ],
+      faqs: [
+        {
+          question: 'Are my photos uploaded to a server?',
+          answer:
+            'Never. All pixel processing, duotone grading, and full-resolution exports execute 100% locally in your browser.',
+        },
+        {
+          question: 'How many Duotone filters are included?',
+          answer:
+            'The Duotone studio features 16 unique Spotify-style presets plus custom Shadow and Highlight pickers with contrast control.',
+        },
+        {
+          question: 'Does exporting preserve original resolution?',
+          answer:
+            'Yes. Downloads re-render at the source image’s full resolution in either lossless PNG or quality-adjusted JPG.',
+        },
+      ],
+    },
+  },
+
+  'css-box-shadow-neumorphism': {
+    slug: 'css-box-shadow-neumorphism',
+    category: 'color-design',
+    toolId: 'css-box-shadow-neumorphism',
+    relatedSlugs: ['mesh-gradient-glass', 'css-gradient-generator', 'ui-theme-generator'],
+    ar: {
+      name: 'مولد ظلال CSS والنيومورفيزم',
+      title: 'مولد ظلال CSS متعددة الطبقات والنيومورفيزم (Neumorphism) مجاناً | حلول الألوان',
+      description:
+        'صمّم ظلال CSS ناعمة متعددة الطبقات (حتى 6 طبقات) وتأثيرات النيومورفيزم (بارز، غائر، مسطح، مقعر) مع 8 قوالب جاهزة ومعاينة حية ونسخ CSS فوراً.',
+      keywords: [
+        'مولد ظلال CSS',
+        'box shadow متعدد الطبقات',
+        'مولد النيومورفيزم',
+        'neumorphism css generator',
+        'ظل ناعم للبطاقات css',
+      ],
+      h1: 'مولد ظلال CSS متعددة الطبقات وتأثيرات النيومورفيزم',
+      intro:
+        'استوديو محلي بالكامل لإنشاء ظلال CSS ناعمة وواقعية متعددة الطبقات مع تحكم دقيق في الإزاحة والتمويه والانتشار والشفافية، إضافة لتبويب خاص لتصميم النيومورفيزم (بارز، غائر، مسطح، مقعر) ونسخ الكود بضغطة واحدة.',
+      steps: [
+        'أضف طبقات ظل أو اختر أحد القوالب الثمانية الجاهزة في تبويب «الظلال المتعددة».',
+        'عدّل الإزاحة الأفقية والعمودية والتمويه والانتشار والشفافية، أو انتقل لتبويب «النيومورفيزم» لضبط الشكل واتجاه الضوء.',
+        'عاين النتيجة مباشرة ثم انسخ كود CSS الجاهز لاستخدامه فوراً في مشروعك.',
+      ],
+      faqs: [
+        {
+          question: 'لماذا تستخدم الظلال متعددة الطبقات في التصميم الحديث؟',
+          answer:
+            'تمنح الظلال المتعددة عمقاً طبيعياً أكثر سلاسة من الظل المفرد بمحاكاة الضوء المحيط والظل القريب.',
+        },
+        {
+          question: 'ما هي تأثيرات النيومورفيزم المتاحة؟',
+          answer:
+            'يدعم التبويب أربعة أشكال: مسطح (Flat)، بارز (Convex)، مقعر (Concave)، وغائر (Pressed) مع 4 زوايا لإضاءة السطح.',
+        },
+        {
+          question: 'هل يعمل مولد الظلال محلياً دون رفع بيانات؟',
+          answer:
+            'نعم، يتم توليد المعاينة وكود CSS محلياً 100% داخل متصفحك بخصوصية وسرعة كاملة.',
+        },
+      ],
+    },
+    en: {
+      name: 'CSS Box Shadow & Neumorphism Generator',
+      title: 'CSS Box Shadow & Neumorphism Generator — Multi-Layer Soft UI',
+      description:
+        'Build smooth multi-layered CSS box shadows (up to 6 layers) and Neumorphism UI styles (Flat, Convex, Concave, Pressed) with live preview and instant CSS copy.',
+      keywords: [
+        'css box shadow generator',
+        'multi layer shadow css',
+        'neumorphism generator',
+        'soft ui css maker',
+        'elevation shadow presets',
+      ],
+      h1: 'Multi-Layer CSS Box Shadow & Neumorphism Studio',
+      intro:
+        'Craft realistic, layered CSS box shadows with per-layer offset, blur, spread, opacity, and inset controls—plus a dedicated Neumorphism tab for Flat, Convex, Concave, and Pressed soft UI elements.',
+      steps: [
+        'Add shadow layers or apply any of the 8 curated elevation presets in Multi-Layered Shadows.',
+        'Fine-tune X/Y offset, blur, spread, color, opacity, or switch to Neumorphism to choose shape and light corner.',
+        'Inspect the live preview card and click Copy CSS to paste directly into your project.',
+      ],
+      faqs: [
+        {
+          question: 'Why are multi-layered shadows smoother than a single CSS shadow?',
+          answer:
+            'Stacking a crisp contact shadow with softer ambient layers mimics real-world lighting for cleaner UI elevation.',
+        },
+        {
+          question: 'Which Neumorphism styles can I generate?',
+          answer:
+            'Generate Flat, Convex (raised), Concave, and Pressed (inset) styles with four selectable light-source corners.',
+        },
+        {
+          question: 'Does the tool run locally in my browser?',
+          answer:
+            'Yes—every preview and CSS output runs 100% client-side with zero external calls.',
+        },
+      ],
+    },
+  },
+
+  'svg-background-pattern': {
+    slug: 'svg-background-pattern',
+    category: 'color-design',
+    toolId: 'svg-background-pattern',
+    relatedSlugs: ['css-gradient-generator', 'mesh-gradient-glass', 'css-box-shadow-neumorphism'],
+    ar: {
+      name: 'مولد أنماط الخلفيات الهندسية (SVG & CSS)',
+      title: 'مولد أنماط الخلفيات الهندسية SVG وCSS (تحميل PNG/SVG) | حلول الألوان',
+      description:
+        'أنشئ خلفيات أنماط هندسية متكررة (نقاط، خطوط مائلة، شبكة، موجات، أشكال سداسية، دوائر) مع نسخ CSS أو تحميل SVG وPNG عالية الدقة محلياً.',
+      keywords: [
+        'مولد أنماط الخلفيات الهندسية',
+        'خلفيات SVG متكررة',
+        'خلفية نقاط وخطوط CSS',
+        'تحميل باترن PNG SVG',
+        'seamless svg pattern generator',
+      ],
+      h1: 'مولد أنماط الخلفيات الهندسية المتكررة بصيغ CSS وSVG وPNG',
+      intro:
+        'صمّم خلفيات هندسية متكررة عالية الدقة (نقاط، خطوط مائلة، شبكة، موجات، سداسيات، دوائر، أقواس متعرجة، علامات +) مع تحكم كامل في الألوان والحجم والسماكة والشفافية وتصدير فوري لـ CSS أو SVG أو PNG.',
+      steps: [
+        'اختر أحد الأنماط الهندسية الثمانية أو طبّق قالباً جاهزاً للاستخدام الفوري.',
+        'تحكم في لوني النمط والخلفية والحجم والتباعد والسماكة والشفافية مع معاينة بملء الشاشة.',
+        'انسخ كود CSS الجاهز أو كود SVG، أو حمّل الخلفية كملف SVG أو صورة PNG عالية الدقة.',
+      ],
+      faqs: [
+        {
+          question: 'هل يؤثر كود CSS الناتج على سرعة تحميل الموقع؟',
+          answer:
+            'لا إطلاقاً؛ لأن النمط يعتمد على SVG Data URI مضمّن خفيف الوزن دون أي طلبات صور إضافية.',
+        },
+        {
+          question: 'ما هي الأنماط الهندسية المتوفرة؟',
+          answer:
+            'يتضمن المولد 8 أنماط متكررة: نقاط، خطوط مائلة، شبكة، موجات، أشكال سداسية، دوائر، أقواس متعرجة، وعلامات +.',
+        },
+        {
+          question: 'هل يدعم التصدير صيغتي SVG وPNG بدقة عالية؟',
+          answer:
+            'نعم، يمكنك تنزيل النمط كملف SVG متجهي أو صورة PNG بأبعاد متعددة حتى 1920×1080 محلياً.',
+        },
+      ],
+    },
+    en: {
+      name: 'SVG & CSS Background Pattern Generator',
+      title: 'SVG & CSS Background Pattern Generator — Seamless SVG & PNG Export',
+      description:
+        'Create seamless repeating SVG/CSS patterns (dots, diagonal stripes, grid, waves, hexagons, circles) with fullscreen preview, CSS copy, and SVG/PNG download.',
+      keywords: [
+        'svg pattern generator',
+        'css background pattern',
+        'seamless geometric background',
+        'download pattern png svg',
+        'repeating css dots grid',
+      ],
+      h1: 'Seamless SVG & CSS Geometric Background Pattern Generator',
+      intro:
+        'Build crisp repeating geometric backgrounds locally—dots, diagonal lines, grids, waves, hexagons, circles, chevrons, and plus crosses—with live fullscreen preview, CSS Data-URI copy, and SVG/PNG export.',
+      steps: [
+        'Pick from 8 seamless geometric pattern motifs or start with one of 8 curated presets.',
+        'Customize foreground and background colors, tile size, stroke width, and opacity with fullscreen preview.',
+        'Copy ready CSS Data-URI code or raw SVG, or download standalone SVG and high-resolution PNG files.',
+      ],
+      faqs: [
+        {
+          question: 'Are generated CSS Data-URI patterns lightweight?',
+          answer:
+            'Yes—embedded SVG pattern tiles are typically under 1 KB and load instantly without extra HTTP requests.',
+        },
+        {
+          question: 'Which pattern styles are included?',
+          answer:
+            'Eight classic motifs are supported: Dots, Diagonal Lines, Grid, Waves, Hexagons, Circles, Chevrons, and Plus crosses.',
+        },
+        {
+          question: 'Can I export patterns as both SVG and high-resolution PNG?',
+          answer:
+            'Yes—download crisp vector SVG files or raster PNG wallpapers up to 1920×1080 directly inside your browser.',
         },
       ],
     },

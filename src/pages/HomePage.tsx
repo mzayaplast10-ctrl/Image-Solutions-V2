@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock, FileSpreadsheet, FileText, FolderKanban, Image, Star, Type, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
+import { HeroPrismBackdrop } from '../components/home/HeroPrismBackdrop.tsx';
+import { HomeAmbientGlow } from '../components/home/HomeAmbientGlow.tsx';
+import { ColorDesignSectionIcon } from '../components/icons/ColorDesignIcons.tsx';
 import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
 import { getToolSeoHref } from '../config/seo-tools-config.ts';
@@ -15,9 +18,10 @@ const SECTION_ICONS = {
   file: FolderKanban,
   text: Type,
   excel: FileSpreadsheet,
+  'color-design': ColorDesignSectionIcon,
 };
 
-const INITIAL_VISIBLE_COUNT = 12;
+const INITIAL_VISIBLE_COUNT = 26;
 
 const FEATURED_TOOL_ORDER = [
   'resize-image',
@@ -26,12 +30,26 @@ const FEATURED_TOOL_ORDER = [
   'ai-image-generator',
   'crop-image',
   'remove-solid-background',
+  'images-to-gif-maker',
+  'favicon-generator',
   'merge-pdf',
   'compress-pdf',
   'pdf-editor',
   'word-pdf-converter',
   'csv-json-converter',
   'archive-zip-manager',
+  'color-contrast-checker',
+  'image-color-picker',
+  'color-palette-generator',
+  'css-gradient-generator',
+  'color-wheel-meanings',
+  'color-converter-shades',
+  'mesh-gradient-glass',
+  'color-mixer-matcher',
+  'ui-theme-generator',
+  'color-replacer-duotone',
+  'css-box-shadow-neumorphism',
+  'svg-background-pattern',
 ];
 
 interface HomePageProps {
@@ -52,6 +70,8 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const belowHeroRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (forcedLang && forcedLang !== lang) {
@@ -92,6 +112,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
   const fileCount = useMemo(() => activeTools.filter((t) => t.section === 'file').length, [activeTools]);
   const textCount = useMemo(() => activeTools.filter((t) => t.section === 'text').length, [activeTools]);
   const excelCount = useMemo(() => activeTools.filter((t) => t.section === 'excel').length, [activeTools]);
+  const colorDesignCount = useMemo(() => activeTools.filter((t) => t.section === 'color-design').length, [activeTools]);
 
   const toolById = useMemo(() => new Map(TOOLS.map((tool) => [tool.id, tool])), []);
   const favoriteTools = useMemo(
@@ -145,8 +166,12 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
   return (
     <div>
       {/* Hero Section */}
-      <section className="hero-surface border-b border-[var(--border-subtle)]">
-        <div className="mx-auto max-w-[1280px] px-4 py-12 md:px-8 md:py-16">
+      <section
+        ref={heroSectionRef}
+        className="hero-surface relative isolate overflow-hidden border-b border-[var(--border-subtle)]"
+      >
+        <HeroPrismBackdrop hostRef={heroSectionRef} />
+        <div className="relative z-10 mx-auto max-w-[1280px] px-4 py-12 md:px-8 md:py-16">
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             <div className="flex flex-col justify-center lg:col-span-7">
               <p className="text-sm font-semibold text-[var(--accent-text)]">
@@ -212,6 +237,10 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         </div>
       </section>
 
+      {/* Below-Hero Sections with Soft Mouse-Tracking Ambient Backlight Glow */}
+      <div ref={belowHeroRef} className="home-ambient-zone relative isolate overflow-hidden">
+        <HomeAmbientGlow hostRef={belowHeroRef} />
+        <div className="relative z-10">
       {/* Compact Favorites & Recently Used Shelves */}
       {(favoriteTools.length > 0 || recentTools.length > 0) && (
         <section className="mx-auto max-w-[1280px] px-4 pt-10 md:px-8">
@@ -294,7 +323,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-              {t('الأقسام الخمسة الرئيسية للمنصة', 'Five Core Platform Divisions')}
+              {t('الأقسام الستة الرئيسية للمنصة', 'Six Core Platform Divisions')}
             </h2>
             <p className="mt-2 text-base text-[var(--text-secondary)]">
               {t(
@@ -305,15 +334,23 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SECTIONS.map((sec, index) => {
             const Icon = SECTION_ICONS[sec.id];
+            const isColorDesign = sec.id === 'color-design';
             const isActiveDivision = true;
             return (
               <Link
                 key={sec.id}
                 to={prefixHref(`/sections/${sec.id}`)}
-                className={`group flex flex-col justify-between rounded-xl border p-6 transition-colors ${
+                onPointerMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const x = event.clientX - rect.left;
+                  const y = event.clientY - rect.top;
+                  event.currentTarget.style.setProperty('--card-mx', `${x.toFixed(1)}px`);
+                  event.currentTarget.style.setProperty('--card-my', `${y.toFixed(1)}px`);
+                }}
+                className={`section-card-glow group flex flex-col justify-between rounded-xl border p-6 ${
                   isActiveDivision
                     ? 'border-[var(--btn-primary)] bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-text)] hover:bg-[var(--bg-elevated)]'
@@ -321,9 +358,13 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--purple-panel)] text-[var(--accent-text)]">
-                      <Icon className="h-5 w-5" />
-                    </div>
+                    {isColorDesign ? (
+                      <ColorDesignSectionIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+                    ) : (
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--purple-panel)] text-[var(--accent-text)]">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                    )}
                     <span className="font-mono-tabular text-xs font-bold text-[var(--text-secondary)]">
                       0{index + 1}
                     </span>
@@ -383,6 +424,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                 { id: 'file', ar: `الملفات (${fileCount})`, en: `Files (${fileCount})` },
                 { id: 'text', ar: `النصوص (${textCount})`, en: `Text (${textCount})` },
                 { id: 'excel', ar: `Excel (${excelCount})`, en: `Excel (${excelCount})` },
+                { id: 'color-design', ar: `الألوان والتصميم (${colorDesignCount})`, en: `Color & Design (${colorDesignCount})` },
               ] as const
             ).map((div) => (
               <button
@@ -486,6 +528,8 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
           </div>
         )}
       </section>
+        </div>
+      </div>
     </div>
   );
 }

@@ -41,6 +41,16 @@ const SYNONYM_GROUPS: string[][] = [
   ['sql', 'mysql', 'postgresql', 'sqlite', 'create table', 'insert into', 'استعلامات', 'قاعدة بيانات', 'جداول sql'],
   ['srt', 'vtt', 'webvtt', 'ass', 'ssa', 'lrc', 'subtitle', 'subtitles', 'ترجمة فيديو', 'مزامنة الترجمة', 'تايم شيفت'],
   ['md5', 'sha256', 'sha512', 'crc32', 'checksum', 'hash', 'split', 'merge', 'binary diff', 'بصمة الملف', 'تجزئة', 'تقسيم الملفات', 'مقارنة ثنائية'],
+  ['wcag', 'contrast', 'eyedropper', 'color picker', 'palette', 'hex', 'rgb', 'hsl', 'cmyk', 'تباين الالوان', 'مدقق التباين', 'قطارة', 'منتقي الالوان', 'باليتة', 'اكواد الالوان'],
+  ['gradient', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'css gradient', 'تدرج لوني', 'تدرجات', 'تدرجات لونية', 'جريدينت', 'خلفية متدرجة'],
+  ['color wheel', 'harmony', 'complementary', 'analogous', 'triadic', 'tetradic', 'split-complementary', 'color psychology', 'color meanings', 'عجلة الالوان', 'دائرة الالوان', 'معاني الالوان', 'سيكولوجية الالوان', 'تناسق لوني'],
+  ['oklch', 'rgba', 'hsla', 'color converter', 'tailwind color', 'shades', '50-950', 'محول صيغ الالوان', 'درجات التظليل', 'سلم الالوان'],
+  ['mesh gradient', 'glassmorphism', 'frosted glass', 'blur', 'grain', 'noise', 'apple gradient', 'stripe gradient', 'خلفية ميش', 'الزجاج الشفاف', 'بطاقة زجاجية'],
+  ['color mixer', 'color blender', 'mix colors', 'ral', 'pantone', 'css named', 'مزج الالوان', 'دمج الالوان', 'اقرب درجة'],
+  ['ui theme', 'design system', 'theme generator', 'primary secondary', 'light dark theme', 'ثيم مواقع', 'نظام الوان', 'الوان واجهات'],
+  ['color replacer', 'replace color', 'recolor', 'duotone', 'spotify filter', 'تبديل الالوان', 'اعادة تلوين', 'تغيير لون الصورة', 'ديوتون'],
+  ['box shadow', 'shadow generator', 'neumorphism', 'soft ui', 'elevation', 'ظلال css', 'مولد الظلال', 'نيومورفيزم', 'ظل متعدد الطبقات'],
+  ['svg pattern', 'css pattern', 'background pattern', 'dots', 'stripes', 'hexagons', 'waves', 'grid', 'انماط خلفيات', 'خلفيات هندسية', 'باترن svg', 'خلفية نقاط'],
 ];
 
 /**

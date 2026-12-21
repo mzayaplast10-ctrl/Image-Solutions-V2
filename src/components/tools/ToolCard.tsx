@@ -70,6 +70,26 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import { getToolSeoHref } from '../../config/seo-tools-config.ts';
+import {
+  ColorConverterIcon,
+  ColorMixerIcon,
+  ColorReplacerIcon,
+  ColorWheelIcon,
+  ContrastCheckerIcon,
+  GradientGeneratorIcon,
+  ImageColorPickerIcon,
+  MeshGradientIcon,
+  PaletteGeneratorIcon,
+  UiThemeGeneratorIcon,
+} from '../icons/ColorDesignIcons.tsx';
+import {
+  AnimatedGifMakerIcon,
+  FaviconGeneratorIcon,
+} from '../icons/ImageToolIcons.tsx';
+import {
+  BgPatternIcon,
+  BoxShadowIcon,
+} from '../icons/DesignStudioExtraIcons.tsx';
 import type { Language, ToolDefinition } from '../../types/tools.ts';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -161,9 +181,39 @@ export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefi
     >
       <div>
         <div className="flex items-center justify-between gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--purple-panel)] text-[var(--accent-text)]">
-            <Icon className="h-5 w-5" />
-          </div>
+          {tool.iconName === 'ColorContrastCustom' ? (
+            <ContrastCheckerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'ImageColorPickerCustom' ? (
+            <ImageColorPickerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'PaletteGeneratorCustom' ? (
+            <PaletteGeneratorIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'GradientGeneratorCustom' ? (
+            <GradientGeneratorIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'ColorWheelCustom' ? (
+            <ColorWheelIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'ColorConverterCustom' ? (
+            <ColorConverterIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'MeshGradientCustom' ? (
+            <MeshGradientIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'ColorMixerCustom' ? (
+            <ColorMixerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'UiThemeGeneratorCustom' ? (
+            <UiThemeGeneratorIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'ColorReplacerCustom' ? (
+            <ColorReplacerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'AnimatedGifCustom' ? (
+            <AnimatedGifMakerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'FaviconGeneratorCustom' ? (
+            <FaviconGeneratorIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'BoxShadowCustom' ? (
+            <BoxShadowIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'BgPatternCustom' ? (
+            <BgPatternIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : (
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--purple-panel)] text-[var(--accent-text)]">
+              <Icon className="h-5 w-5" />
+            </div>
+          )}
           <div className="flex items-center gap-1.5">
             <button
               type="button"
