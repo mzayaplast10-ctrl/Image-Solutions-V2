@@ -7,20 +7,31 @@ import {
   getSeoToolBySlug,
   type SeoToolConfigEntry,
 } from '../../config/seo-tools-config.ts';
-import type { ToolDefinition } from '../../types/tools.ts';
+import { AdSlot } from '../ads/AdSlot.tsx';
+import { isAdExcludedTool } from '../../config/adsConfig.ts';
+import { buildLocalizedToolFaqs } from '../../i18n/languages.ts';
+import { getLocalizedTool } from '../../i18n/toolCatalogTranslations.ts';
+import { TOOLS } from '../../registry/tools.ts';
+import type { Language, ToolDefinition } from '../../types/tools.ts';
 
 interface ToolSeoSectionProps {
   seoConfig: SeoToolConfigEntry;
   tool: ToolDefinition;
-  /** Preserve /ar or /en prefix if user is browsing a localized SEO URL */
-  langPrefix?: 'ar' | 'en';
+  /** Preserve localized language prefix (e.g. /ar, /en, /es, /fr, /de, /it, /pt, /ru, /zh, /ja, /ko, /hi, /bn, /tr, /id) */
+  langPrefix?: Language;
 }
 
 export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionProps) {
-  const { lang, t } = useApp();
+  const { lang, t, ui } = useApp();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const locale = lang === 'ar' ? seoConfig.ar : seoConfig.en;
+  const isRichLocale = lang === 'ar' || lang === 'en';
+  const locTool = getLocalizedTool(tool, lang);
+  const displayName = isRichLocale ? locale.name : locTool.name;
+  const displayH1 = isRichLocale ? locale.h1 : locTool.name;
+  const displayIntro = isRichLocale ? locale.intro : locTool.shortDesc;
+  const faqs = isRichLocale ? locale.faqs : buildLocalizedToolFaqs(tool, lang);
   const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
 
   const buildHref = (slug: string) => (langPrefix ? `/${langPrefix}/${slug}` : `/${slug}`);
@@ -41,7 +52,7 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
       <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 md:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--accent-text)]">
           <Sparkles className="h-4 w-4" />
-          <span>{t(tool.categoryAr, tool.categoryEn)}</span>
+          <span>{locTool.category}</span>
           {parentEntry && (
             <>
               <span aria-hidden="true">·</span>
@@ -53,22 +64,24 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
         </div>
 
         <h1 className="mt-3 text-2xl md:text-4xl font-bold leading-tight text-[var(--text-primary)]">
-          {locale.h1}
+          {displayH1}
         </h1>
 
         <p className="mt-4 max-w-4xl text-base md:text-lg leading-relaxed text-[var(--text-secondary)]">
-          {locale.intro}
+          {displayIntro}
         </p>
 
-        <p className="mt-2.5 max-w-4xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          {locale.description}
-        </p>
+        {isRichLocale && (
+          <p className="mt-2.5 max-w-4xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            {locale.description}
+          </p>
+        )}
 
         {/* Top 5 Keywords */}
         <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-5">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
             <Tag className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-            {t('كلمات مفتاحية:', 'Popular searches:')}
+            {ui.keywordsLabel}
           </span>
           {locale.keywords.map((kw) => (
             <span
@@ -108,10 +121,15 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
         )}
       </section>
 
+      {/* AdSense-Ready Slot above How-to Guide & FAQ (renders nothing while ADS_ENABLED is false) */}
+      {!isAdExcludedTool(tool.id) && (
+        <AdSlot slotName="toolGuideTop" format="auto" />
+      )}
+
       {/* 3 Numbered Steps */}
       <section aria-labelledby="seo-steps-heading">
         <h2 id="seo-steps-heading" className="text-2xl font-bold text-[var(--text-primary)]">
-          {t(`طريقة استخدام ${locale.name} في 3 خطوات`, `How to Use ${locale.name} in 3 Steps`)}
+          {ui.stepsHeading(displayName)}
         </h2>
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
           {locale.steps.map((stepText, idx) => (
@@ -134,13 +152,16 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
       <section aria-labelledby="seo-faq-heading">
         <div className="flex items-center gap-2.5">
           <HelpCircle className="h-6 w-6 text-[var(--accent-text)]" />
-          <h2 id="seo-faq-heading" className="text-2xl font-bold text-[var(--text-primary)]">
-            {t(`الأسئلة الشائعة حول ${locale.name}`, `Frequently Asked Questions — ${locale.name}`)}
-          </h2>
+          <div>
+            <h2 id="seo-faq-heading" className="text-2xl font-bold text-[var(--text-primary)]">
+              {ui.faqTitle(displayName)}
+            </h2>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">{ui.faqSubtitle}</p>
+          </div>
         </div>
 
         <div className="mt-5 space-y-3">
-          {locale.faqs.map((faq, idx) => {
+          {faqs.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
             const panelId = `seo-faq-panel-${seoConfig.slug}-${idx}`;
             const btnId = `seo-faq-btn-${seoConfig.slug}-${idx}`;
@@ -186,11 +207,13 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
       {relatedEntries.length > 0 && (
         <section aria-labelledby="seo-related-heading">
           <h2 id="seo-related-heading" className="text-2xl font-bold text-[var(--text-primary)]">
-            {t('أدوات ذات صلة', 'Related Tools')}
+            {ui.relatedTools}
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
             {relatedEntries.map((rel) => {
               const relLocale = lang === 'ar' ? rel.ar : rel.en;
+              const relTool = !isRichLocale ? TOOLS.find((cand) => cand.id === rel.toolId) : undefined;
+              const relLoc = relTool ? getLocalizedTool(relTool, lang) : null;
               return (
                 <Link
                   key={rel.slug}
@@ -199,14 +222,14 @@ export function ToolSeoSection({ seoConfig, tool, langPrefix }: ToolSeoSectionPr
                 >
                   <div>
                     <h3 className="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-text)]">
-                      {relLocale.name}
+                      {relLoc ? relLoc.name : relLocale.name}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {relLocale.intro}
+                      {relLoc ? relLoc.shortDesc : relLocale.intro}
                     </p>
                   </div>
                   <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-[var(--accent-text)]">
-                    <span>{t('افتح الأداة', 'Open Tool')}</span>
+                    <span>{ui.openTool}</span>
                     <ArrowIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </Link>

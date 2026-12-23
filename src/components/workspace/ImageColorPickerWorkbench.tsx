@@ -18,6 +18,7 @@ import {
   renderPalettePngDataUrl,
   type ColorSwatchInfo,
 } from '../../lib/colorDesignEngine.ts';
+import { consumeWorkflowHandoff } from '../../lib/workflowHandoff.ts';
 
 const SAMPLE_IMAGES = [
   {
@@ -113,15 +114,26 @@ export function ImageColorPickerWorkbench() {
     };
   }, [imageSrc]);
 
-  const handleFile = (file: File | null | undefined) => {
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setErrorMsg(t('يرجى رفع ملف صورة فقط (PNG / JPG / WebP / GIF).', 'Please upload an image file (PNG / JPG / WebP / GIF).'));
-      return;
+  const handleFile = useCallback(
+    (file: File | null | undefined) => {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        setErrorMsg(t('يرجى رفع ملف صورة فقط (PNG / JPG / WebP / GIF).', 'Please upload an image file (PNG / JPG / WebP / GIF).'));
+        return;
+      }
+      const blobUrl = URL.createObjectURL(file);
+      loadImageUrl(blobUrl, file.name);
+    },
+    [loadImageUrl, t]
+  );
+
+  useEffect(() => {
+    const workflow = consumeWorkflowHandoff('image', 'image-color-picker');
+    if (workflow?.files[0]) {
+      handleFile(workflow.files[0]);
     }
-    const blobUrl = URL.createObjectURL(file);
-    loadImageUrl(blobUrl, file.name);
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const sampleCanvasAtEvent = (event: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;

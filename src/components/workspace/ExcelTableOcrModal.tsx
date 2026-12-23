@@ -217,8 +217,9 @@ export function ExcelTableOcrModal({ open, onClose, onImport }: ExcelTableOcrMod
       setProgressLabel(t('جاري ترتيب الصفوف والأعمدة...', 'Aligning rows & columns...'));
 
       const words = extractWordsFromTesseractBlocks(result.data.blocks as TesseractBlockLike[] | null);
+      const uiLang: 'ar' | 'en' = lang === 'ar' ? 'ar' : 'en';
       const payload = buildTablePayloadFromBboxWords(words, {
-        fallbackLang: lang,
+        fallbackLang: uiLang,
         preferredDirection,
         fallbackRawText: result.data.text || '',
         title:
@@ -226,7 +227,7 @@ export function ExcelTableOcrModal({ open, onClose, onImport }: ExcelTableOcrMod
           (lang === 'ar' ? 'جدول من صورة' : 'Image Table'),
       });
 
-      const nextState = buildExcelStateFromOcrPayload(payload, lang, preferredDirection);
+      const nextState = buildExcelStateFromOcrPayload(payload, uiLang, preferredDirection);
       setProgressPct(100);
       onImport(nextState, {
         mergesCount: nextState.merges.length,

@@ -1235,6 +1235,31 @@ export function BatchWorkbench() {
                         </span>
                       )}
                     </div>
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                      <div
+                        className={`h-full transition-all duration-300 ${
+                          item.status === 'done'
+                            ? 'bg-emerald-500'
+                            : item.status === 'error'
+                            ? 'bg-red-500'
+                            : item.status === 'cancelled'
+                            ? 'bg-amber-500'
+                            : item.status === 'processing'
+                            ? 'brand-gradient animate-pulse'
+                            : 'bg-transparent'
+                        }`}
+                        style={{
+                          width:
+                            item.status === 'done'
+                              ? '100%'
+                              : item.status === 'processing'
+                              ? '65%'
+                              : item.status === 'error' || item.status === 'cancelled'
+                              ? '100%'
+                              : '0%',
+                        }}
+                      />
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2.5">
@@ -1381,7 +1406,7 @@ export function BatchWorkbench() {
                   <Archive className="h-4 w-4 text-[var(--accent-text)]" />
                   {isZipping
                     ? t('جارٍ التجميع...', 'Zipping...')
-                    : t(`تنزيل الكل ZIP (${doneItems.length})`, `Download All ZIP (${doneItems.length})`)}
+                    : t(`تحميل الكل في ملف ZIP (${doneItems.length})`, `Download All as ZIP (${doneItems.length})`)}
                 </button>
               </div>
             )}

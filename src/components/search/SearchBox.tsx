@@ -3,8 +3,10 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Search, X, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import { getToolSeoHref } from '../../config/seo-tools-config.ts';
+import { extractLangPrefix } from '../../i18n/languages.ts';
+import { getLocalizedTool } from '../../i18n/toolCatalogTranslations.ts';
 import { searchTools, suggestNearbyTools } from '../../lib/search.ts';
-import type { Language, SectionId, ToolDefinition } from '../../types/tools.ts';
+import type { SectionId, ToolDefinition } from '../../types/tools.ts';
 
 interface SearchBoxProps {
   initialQuery?: string;
@@ -20,18 +22,13 @@ export function SearchBox({
   sectionScope = 'all',
   onQueryChange,
   showSuggestionsDropdown = true,
-  placeholderAr = 'ابحث عن أداة: قص، ضغط، تصغير، تحويل WebP، توليد 4K...',
-  placeholderEn = 'Search tools: resize, crop, compress, WebP, 4K AI...',
+  placeholderAr,
+  placeholderEn,
 }: SearchBoxProps) {
-  const { lang, t } = useApp();
+  const { lang, t, ui } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
-  const activeLangPrefix: Language | undefined =
-    location.pathname === '/ar' || location.pathname.startsWith('/ar/')
-      ? 'ar'
-      : location.pathname === '/en' || location.pathname.startsWith('/en/')
-      ? 'en'
-      : undefined;
+  const activeLangPrefix = extractLangPrefix(location.pathname);
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -139,9 +136,21 @@ export function SearchBox({
             onChange={(e) => handleInputChange(e.target.value)}
             onFocus={() => setIsOpen(true)}
             onKeyDown={handleKeyDown}
-            placeholder={t(placeholderAr, placeholderEn)}
-            className="min-h-[50px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-3 ps-12 pe-11 text-sm md:text-base text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] shadow-sm transition-colors focus:border-[var(--btn-highlight)] focus:outline-none"
+            placeholder={
+              placeholderAr && placeholderEn
+                ? t(placeholderAr, placeholderEn)
+                : ui.searchPlaceholder
+            }
+            className="min-h-[50px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-3 ps-12 pe-20 text-sm md:text-base text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] shadow-sm transition-colors focus:border-[var(--btn-highlight)] focus:outline-none"
           />
+          {!query && (
+            <kbd
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-page)] px-1.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-[var(--text-secondary)] absolute top-1/2 -translate-y-1/2 end-3"
+            >
+              Ctrl+K
+            </kbd>
+          )}
           {query && (
             <button
               type="button"
@@ -160,13 +169,13 @@ export function SearchBox({
           onChange={(e) => setSelectedSection(e.target.value as SectionId | 'all')}
           className="min-h-[50px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-sm font-medium text-[var(--text-primary)]"
         >
-          <option value="all">{t('كل الأقسام', 'All Sections')}</option>
-          <option value="image">{t('حلول الصور', 'Image Solutions')}</option>
-          <option value="pdf">{t('حلول PDF', 'PDF Solutions')}</option>
-          <option value="file">{t('حلول الملفات', 'File Solutions')}</option>
-          <option value="text">{t('حلول النصوص', 'Text Solutions')}</option>
-          <option value="excel">{t('حلول Excel', 'Excel Solutions')}</option>
-          <option value="color-design">{t('حلول الألوان والتصميم', 'Color & Design')}</option>
+          <option value="all">{ui.allCategories}</option>
+          <option value="image">{ui.navImage}</option>
+          <option value="pdf">{ui.navPdf}</option>
+          <option value="file">{ui.navFiles}</option>
+          <option value="text">{ui.navText}</option>
+          <option value="excel">{ui.navExcel}</option>
+          <option value="color-design">{ui.navColors}</option>
         </select>
       </div>
 
@@ -181,6 +190,7 @@ export function SearchBox({
             <ul className="max-h-[400px] divide-y divide-[var(--border-subtle)] overflow-y-auto">
               {results.map((item, idx) => {
                 const { tool } = item;
+                const localizedTool = getLocalizedTool(tool, lang);
                 const isSelected = idx === activeIndex;
                 return (
                   <li
@@ -199,11 +209,11 @@ export function SearchBox({
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-sm font-bold text-[var(--text-primary)]">
-                            {t(tool.nameAr, tool.nameEn)}
+                            {localizedTool.name}
                           </span>
                           <span className="text-xs text-[var(--text-secondary)]">·</span>
                           <span className="text-xs text-[var(--text-secondary)]">
-                            {t(tool.categoryAr, tool.categoryEn)}
+                            {localizedTool.category}
                           </span>
                           <span className="text-xs text-[var(--text-secondary)]">·</span>
                           <span
@@ -211,11 +221,11 @@ export function SearchBox({
                               tool.status === 'available' ? 'text-emerald-500' : 'text-amber-500'
                             }`}
                           >
-                            {tool.status === 'available' ? t('متاحة الآن', 'Available') : t('قريبًا', 'Coming Soon')}
+                            {localizedTool.statusLabel}
                           </span>
                         </div>
                         <p className="mt-1 truncate text-xs text-[var(--text-secondary)]">
-                          {t(tool.shortDescAr, tool.shortDescEn)}
+                          {localizedTool.shortDesc}
                         </p>
                       </div>
                       <ArrowIcon className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
@@ -240,7 +250,7 @@ export function SearchBox({
                     onClick={() => navigateToTool(tool)}
                     className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
                   >
-                    {t(tool.nameAr, tool.nameEn)}
+                    {getLocalizedTool(tool, lang).name}
                   </button>
                 ))}
               </div>

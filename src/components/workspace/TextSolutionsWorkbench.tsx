@@ -73,7 +73,7 @@ export function TextSolutionsWorkbench({ mode }: TextSolutionsWorkbenchProps) {
   }, []);
 
   if (mode === 'word-counter') {
-    return <WordCounterView copiedKey={copiedKey} onCopy={copyText} lang={lang} t={t} />;
+    return <WordCounterView copiedKey={copiedKey} onCopy={copyText} lang={lang === 'ar' ? 'ar' : 'en'} t={t} />;
   }
   if (mode === 'text-cleaner') {
     return <TextCleanerView copiedKey={copiedKey} onCopy={copyText} t={t} />;

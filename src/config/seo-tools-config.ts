@@ -4464,6 +4464,511 @@ export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
     },
   },
 
+  'seamless-carousel-splitter': {
+    slug: 'seamless-carousel-splitter',
+    category: 'images',
+    toolId: 'seamless-carousel-splitter',
+    relatedSlugs: ['instagram-grid-splitter', 'crop-image', 'compress-image'],
+    ar: {
+      name: 'صانع الكاروسيل المتصل',
+      title: 'استوديو صانع الكاروسيل المتصل لإنستجرام ولينكدإن — مؤشرات سحب وكولاج وZIP مجاناً',
+      description:
+        'صمّم كاروسيل متصل من 2–10 شرائح مع مؤشرات سحب ذكية، دمج عدة صور كولاج، خلفية ضبابية، فلاتر وتوقيع الحساب، ومعاينات إنستجرام ولينكدإن وتحميل ZIP محلياً.',
+      keywords: [
+        'استوديو صانع الكاروسيل المتصل',
+        'مؤشر اسحب للمزيد كاروسيل',
+        'دمج عدة صور في كاروسيل انستجرام',
+        'معاينة كاروسيل لينكدإن',
+        'تنزيل شرائح الكاروسيل zip',
+      ],
+      h1: 'استوديو صانع الكاروسيل المتصل لإنستجرام ولينكدإن',
+      intro:
+        'صمّم منشورات كاروسيل متصلة احترافية محلياً 100%: ارفع صورة بانورامية أو ادمج عدة صور في لوحة كولاج، أضف مؤشرات سحب ذكية تختفي تلقائياً من الشريحة الأخيرة، طبّق فلاتر لونية وتوقيع حسابك، وعاين المنشور داخل واجهة إنستجرام ولينكدإن قبل تحميل ملف ZIP مرقّم.',
+      steps: [
+        'اختر وضع صورة عريضة واحدة أو دمج عدة صور (كولاج)، واضبط عدد الشرائح (2–10) ونسبة الأبعاد (1:1 أو 4:5) والخلفية الضبابية.',
+        'فعّل مؤشرات السحب الذكية (سهم دائري، شارة نصية، نقاط تقدم، أو ترقيم 1/5) مع دعم RTL/LTR، وأضف الفلاتر والحدة وتوقيع الحساب.',
+        'عاين النتيجة في محاكاة إنستجرام أو لينكدإن أو الشريط البانورامي الكامل، ثم نزّل الشرائح منفردة أو في ملف ZIP مرقّم.',
+      ],
+      faqs: [
+        {
+          question: 'كيف تعمل مؤشرات السحب الذكية في الشرائح؟',
+          answer:
+            'تُضاف الأسهم أو شارات «اسحب للمزيد» تلقائياً من الشريحة الأولى وحتى قبل الأخيرة، وتُخفى تلقائياً من الشريحة الأخيرة مع دعم كامل للاتجاهين RTL وLTR.',
+        },
+        {
+          question: 'هل يمكنني دمج عدة صور في لوحة كاروسيل واحدة؟',
+          answer:
+            'نعم، فعّل وضع «دمج عدة صور (كولاج)» لرفع عدة صور وتوزيعها جنباً إلى جنب مع إعادة ترتيبها وضبط المسافات ولون الخلفية أو التمويه الذكي.',
+        },
+        {
+          question: 'ما المعاينات الواقعية المتاحة قبل التنزيل؟',
+          answer:
+            'يمكنك التبديل بين معاينة منشور إنستجرام على الموبايل، ومعاينة مستند كاروسيل لينكدإن، والشريط البانورامي الكامل، مع زر نسخ مقاسات النشر الموصى بها.',
+        },
+      ],
+    },
+    en: {
+      name: 'Seamless Carousel Splitter',
+      title: 'Seamless Carousel Studio for Instagram & LinkedIn — Swipe Badges & Mockups',
+      description:
+        'Build 2–10 slide seamless carousels with smart swipe indicators, multi-photo collage board, blurred fill, filters, handle watermark, IG/LinkedIn mockups, and ZIP export.',
+      keywords: [
+        'seamless carousel studio',
+        'instagram swipe badge maker',
+        'multi photo collage carousel',
+        'linkedin carousel mockup preview',
+        'download carousel zip',
+      ],
+      h1: 'Seamless Carousel Studio for Instagram & LinkedIn',
+      intro:
+        'Design creator-ready seamless carousels 100% locally: slice a wide panorama or combine multiple photos on a Collage Board, add smart Swipe indicators (auto-hidden on the final slide), apply filters, sharpness, blurred fill, and your handle watermark, preview inside Instagram/LinkedIn mockups, and export a numbered ZIP.',
+      steps: [
+        'Pick Single Wide Image or Multi-Photo Collage mode, choose 2–10 slides and 1:1 or 4:5 ratio, and pick Cover, Blurred Fill, or Contain framing.',
+        'Enable smart Swipe indicators (arrow, pill badge, progress dots, or 1/5 counter) with RTL/LTR support, plus filters, sharpness, and handle watermark.',
+        'Preview inside realistic Instagram, LinkedIn, or Panoramic Strip views, then download slides individually or as a numbered ZIP archive.',
+      ],
+      faqs: [
+        {
+          question: 'Do swipe indicators automatically hide on the last slide?',
+          answer:
+            'Yes—translucent arrows and "Swipe" pill badges appear from slide 1 through the second-to-last slide and are automatically omitted from the final slide.',
+        },
+        {
+          question: 'Can I combine multiple photos instead of one wide image?',
+          answer:
+            'Yes—use Multi-Photo Collage Board mode to distribute several photos side-by-side, reorder them, tweak gap spacing, and add a smart Blurred Fill backdrop.',
+        },
+        {
+          question: 'Are all previews, filters, and ZIP exports processed locally?',
+          answer:
+            'Yes—100% client-side in your browser with zero uploads to external servers.',
+        },
+      ],
+    },
+  },
+  '3d-ken-burns-motion-photo': {
+    slug: '3d-ken-burns-motion-photo',
+    category: 'images',
+    toolId: '3d-ken-burns-motion-photo',
+    relatedSlugs: ['images-to-gif-maker', 'resize-image', 'crop-image'],
+    ar: {
+      name: 'محول الصور إلى فيديو سينمائي (3D Ken Burns)',
+      title: 'استوديو تحويل الصور إلى فيديو سينمائي 3D Ken Burns (حتى 20 صورة) مجاناً',
+      description:
+        'حوّل من 1 إلى 20 صورة إلى فيديو سينمائي مع شريط ترتيب تفاعلي، خلفية ضبابية لصور البورتريه، 10 حركات + تلقائي، انتقالات وفلاتر لونية وتصدير MP4/WebM محلياً 100%.',
+      keywords: [
+        'استوديو تحويل الصور إلى فيديو سينمائي',
+        'دمج عدة صور في فيديو ريلز',
+        'تأثير كين بيرنز للصور الطولية',
+        'صانع فيديو تيك توك مع انتقالات',
+        'تصدير فيديو mp4 webm محلياً',
+      ],
+      h1: 'محول الصور إلى فيديو سينمائي (3D Ken Burns)',
+      intro:
+        'استوديو متكامل داخل متصفحك لتحويل من 1 إلى 20 صورة إلى فيديو سينمائي احترافي: يدعم شريط ترتيب بالسحب والإفلات، معالجة ذكية لصور البورتريه (خلفية ضبابية سينمائية بدون قص أو تمركز للوجه)، 10 حركات احترافية + توزيع تلقائي متنوع، 4 انتقالات ناعمة، 4 فلاتر لونية سريعة، وتصدير MP4/WebM محلي 100%.',
+      steps: [
+        'ارفع من صورة واحدة حتى 20 صورة، وأعد ترتيبها بالسحب والإفلات في شريط Storyboard مع ضبط مدة عرض كل صورة (2، 3، 4، 5 ثوانٍ).',
+        'اختر نسبة الأبعاد (9:16، 16:9، 1:1) ووضع ملاءمة صور البورتريه (خلفية ضبابية، ملء الشاشة مع تمركز الوجه، أو لون مخصص).',
+        'حدد حركة من بين 10 قوالب أو «تلقائي متنوع»، واختر الانتقال والفلتر اللوني، ثم اضغط تصدير لتنزيل MP4 أو WebM مباشرة.',
+      ],
+      faqs: [
+        {
+          question: 'كم صورة يمكنني دمجها في فيديو واحد؟',
+          answer:
+            'يمكنك رفع من 1 إلى 20 صورة، إعادة ترتيبها بالسحب والإفلات أو الأسهم في شريط الصور، وتحديد مدة كل صورة (2 إلى 5 ثوانٍ) مع حساب المدة الإجمالية تلقائياً.',
+        },
+        {
+          question: 'كيف تتعامل الأداة مع صور البورتريه الطولية داخل فيديو 16:9؟',
+          answer:
+            'يوفر الاستوديو وضع «خلفية ضبابية سينمائية» لعرض الصورة كاملة بدون قص مع تعبئة مموهة ذكية، ووضع «ملء الشاشة + تمركز الوجه» (أعلى، منتصف، أسفل)، أو احتواء كامل بلون تختاره.',
+        },
+        {
+          question: 'هل تتم معالجة الفلاتر والانتقالات وتصدير الفيديو محلياً بالكامل؟',
+          answer:
+            'نعم 100%؛ جميع الحركات الـ 10 والانتقالات الـ 4 والفلاتر اللونية وتصدير MP4 أو WebM تتم داخل ذاكرة متصفحك دون رفع أي صورة إلى خوادم خارجية.',
+        },
+      ],
+    },
+    en: {
+      name: '3D Ken Burns & Motion Photo Maker',
+      title: '3D Ken Burns Multi-Photo Video Studio — Animate 1–20 Photos to MP4/WebM',
+      description:
+        'Turn 1–20 photos into cinematic videos with a Storyboard timeline, portrait Blurred Fill, 10 motions + Auto, 4 transitions, color filters, and local MP4/WebM export.',
+      keywords: [
+        '3d ken burns slideshow maker',
+        'multi photo to video studio',
+        'portrait blur fill video maker',
+        'tiktok reels slideshow transitions',
+        'export ken burns mp4 webm browser',
+      ],
+      h1: '3D Ken Burns & Motion Photo Studio',
+      intro:
+        'Turn 1 to 20 photos into a cinematic slideshow locally in your browser—complete with a drag-and-drop Storyboard timeline, smart portrait Blurred Fill & Focus Point, 10 motions plus Auto-Varied mode, 4 smooth transitions, 4 quick color filters, and direct MP4/WebM export.',
+      steps: [
+        'Upload 1–20 photos, drag to reorder on the Storyboard timeline, and set each slide duration (2s, 3s, 4s, or 5s).',
+        'Choose your aspect ratio (9:16, 16:9, or 1:1) and smart fit mode (Blurred Fill default, Smart Cover + Focus Point, or Fit with Color).',
+        'Select from 10 motions or Auto-Varied mode, pick a transition and color filter, preview live, and export MP4 or WebM.',
+      ],
+      faqs: [
+        {
+          question: 'How many photos can I combine into one video?',
+          answer:
+            'Upload 1 to 20 photos, reorder them via drag-and-drop or arrow buttons on the Storyboard timeline, and customize per-slide duration (2s–5s) with automatic total length calculation.',
+        },
+        {
+          question: 'How does the studio prevent cropping portrait photos in 16:9 videos?',
+          answer:
+            'Pick Blurred Fill (default) to display the full photo over a soft Gaussian blurred backdrop, Smart Cover with Top/Center/Bottom focus point to keep faces visible, or Fit with a custom color backdrop.',
+        },
+        {
+          question: 'Are all effects, transitions, and video exports processed locally?',
+          answer:
+            'Yes—100% client-side. All 10 motions, 4 transitions, 4 color filters, and MP4/WebM encoding run inside your browser with zero uploads.',
+        },
+      ],
+    },
+  },
+
+  'smart-name-national-id-sorter': {
+    slug: 'smart-name-national-id-sorter',
+    category: 'excel',
+    toolId: 'smart-name-national-id-sorter',
+    relatedSlugs: ['excel-table-studio', 'csv-list-cleaner', 'csv-to-excel'],
+    ar: {
+      name: 'منظم ومرتب قوائم الأسماء والرقم القومي الذكي',
+      title: 'منظم ومرتب قوائم الأسماء والرقم القومي الذكي | فرز عربي وتصدير Excel',
+      description:
+        'رتّب قوائم الأسماء العربية بدقة (تجاهل الـ، توحيد الهمزات وة/ه)، واستخرج النوع والسن والمحافظة من الرقم القومي المصري واكشف المكررات محلياً 100%.',
+      keywords: [
+        'ترتيب الأسماء أبجدياً عربي',
+        'منظم قوائم الرقم القومي المصري',
+        'استخراج السن والمحافظة من الرقم القومي',
+        'كشف الأرقام القومية المكررة excel',
+        'فرز اسماء الطلاب والموظفين بدون ال التعريف',
+      ],
+      h1: 'منظم ومرتب قوائم الأسماء والرقم القومي الذكي',
+      intro:
+        'أداة Excel احترافية تعمل محلياً 100% داخل متصفحك لترتيب الأسماء العربية وفق القواعد الرسمية وتحليل الرقم القومي المصري (14 رقماً) لاستخراج تاريخ الميلاد والسن والنوع والمحافظة مع كشف فوري للمكررات والأرقام الناقصة.',
+      steps: [
+        'ارفع ملف Excel (.xlsx) أو CSV وحدد عمود الاسم والرقم القومي، أو الصق القائمة مباشرة أو حمّل البيانات التجريبية.',
+        'اختر نوع الترتيب (أبجدي عربي ذكي، رقم قومي، سن، نوع، أو محافظة) وفعّل قواعد توحيد الهمزات والتنظيف وإعادة الترقيم.',
+        'راجع الإحصائيات والتنبيهات البصرية ثم صدّر ملف Excel منسقاً يحفظ الرقم القومي كنص دون صيغة علمية، أو CSV أو انسخ الجدول.',
+      ],
+      faqs: [
+        {
+          question: 'كيف تعمل قواعد الترتيب الأبجدي العربي الذكي؟',
+          answer:
+            'تتيح لك تجاهل «الـ» التعريف في بداية الأسماء وتوحيد الهمزات (أ، إ، آ ← ا) وتوحيد التاء المربوطة (ة ← هـ) لإخراج كشف رسمي دقيق.',
+        },
+        {
+          question: 'ما البيانات التي تُستخرج من الرقم القومي المصري؟',
+          answer:
+            'تستخرج تاريخ الميلاد والسن والنوع (ذكر/أنثى) ومحافظة الميلاد تلقائياً، وتنبّهك فوراً عند وجود رقم مكرر أو غير مكتمل أو بتاريخ غير صالح.',
+        },
+        {
+          question: 'هل يتم رفع ملفات الأسماء أو الأرقام القومية لأي سيرفر؟',
+          answer:
+            'لا إطلاقاً؛ تعمل الأداة بالكامل داخل ذاكرة متصفحك (Client-Side) لضمان سرية وخصوصية البيانات بنسبة 100%.',
+        },
+      ],
+    },
+    en: {
+      name: 'Smart Name & National ID List Sorter',
+      title: 'Smart Name & National ID List Sorter — Arabic Rules & Excel Export',
+      description:
+        'Sort Arabic names with official rules, parse 14-digit Egyptian National IDs for gender, age, DOB & governorate, catch duplicates, and export formatted Excel locally.',
+      keywords: [
+        'arabic alphabetical name sorter',
+        'egyptian national id parser excel',
+        'sort names ignore al prefix',
+        'detect duplicate national ids',
+        'extract age gender governorate national id',
+      ],
+      h1: 'Smart Name & National ID List Sorter',
+      intro:
+        'A 100% browser-local Excel utility to organize Arabic name lists and 14-digit Egyptian National IDs—featuring smart alphabetical sorting, automatic gender/DOB/age/governorate extraction, duplicate alerts, and formatted .xlsx export.',
+      steps: [
+        'Upload an .xlsx/.csv file (with sheet & column selectors), paste directly from Excel/Word, or load sample data.',
+        'Pick a sorting mode (Arabic A–Z, ID, age, gender, or governorate), toggle normalization rules, and enable auto re-numbering.',
+        'Check live counts and highlighted duplicate/incomplete IDs, then export formatted Excel (.xlsx), UTF-8 CSV, or copy as TSV.',
+      ],
+      faqs: [
+        {
+          question: 'How does smart Arabic alphabetical sorting work?',
+          answer:
+            'Toggle ignoring leading "ال", unifying Hamzas (أ، إ، آ → ا), and unifying Ta Marbuta (ة → ه) to produce accurate official rosters.',
+        },
+        {
+          question: 'What details are extracted from the Egyptian National ID?',
+          answer:
+            'It extracts birth date, age, gender, and birth governorate from 14-digit IDs and instantly highlights duplicates or incomplete/invalid entries.',
+        },
+        {
+          question: 'Are my Excel lists uploaded to any server?',
+          answer:
+            'No—all parsing, sorting, validation, and exporting happen 100% locally in your browser with zero server uploads.',
+        },
+      ],
+    },
+  },
+
+  'excel-duplicate-detector-comparator': {
+    slug: 'excel-duplicate-detector-comparator',
+    category: 'excel',
+    toolId: 'excel-duplicate-detector-comparator',
+    relatedSlugs: ['smart-name-national-id-sorter', 'excel-table-studio', 'csv-list-cleaner'],
+    ar: {
+      name: 'كاشف التكرار ومقارن قوائم الإكسل الذكي',
+      title: 'كاشف التكرار ومقارن قوائم الإكسل الذكي | مقارنة قائمتين بدون تكرار',
+      description:
+        'قارن ملفين أو ورقتي Excel لكشف المشترك والمفقود والإضافي والدمج النظيف، أو افحص شيت واحد للتكرارات مع مطابقة عربية ذكية وتقرير Excel متعدد الأوراق 100% محلياً.',
+      keywords: [
+        'مقارنة ملفين إكسل',
+        'كاشف التكرار في Excel',
+        'استخراج المفقودين بين قائمتين',
+        'دمج قوائم اكسل بدون تكرار',
+        'مطابقة الأسماء العربية الذكية Excel',
+      ],
+      h1: 'كاشف التكرار ومقارن قوائم الإكسل الذكي',
+      intro:
+        'أداة مقارنة قوائم وكشف تكرار تعمل محلياً 100% داخل متصفحك: قارن قائمتين (A مقابل B) أو افحص شيت واحد، بدعم المطابقة الذكية للأسماء العربية (الهمزات وة/ه وي/ى) والمطابقة التامة للأرقام القومية والأكواد، مع تصدير تقرير Excel متعدد الأوراق.',
+      steps: [
+        'اختر وضع المقارنة بين قائمتين (A مقابل B) أو فحص شيت واحد للتكرارات، وارفع ملفات .xlsx/.csv أو الصق البيانات.',
+        'حدد عمود المطابقة واختر المطابقة الذكية للأسماء العربية أو المطابقة التامة للأرقام القومية والأكواد.',
+        'تصفح تبويبات المشترك والمفقود والجديد والمدمج النظيف، ثم صدّر تقرير Excel متعدد الأوراق أو CSV أو انسخ النتيجة.',
+      ],
+      faqs: [
+        {
+          question: 'كيف تتعامل الأداة مع اختلافات الهمزات والتاء المربوطة عند المقارنة؟',
+          answer:
+            'يتولى وضع المطابقة الذكية للأسماء العربية توحيد الهمزات (أ، إ، آ ← ا) وة ← هـ وي ↔ ى وإزالة المسافات الزائدة تلقائياً لمنع الفروقات الإملائية البسيطة.',
+        },
+        {
+          question: 'هل يمكن تصدير كل النتائج في ملف Excel واحد؟',
+          answer:
+            'نعم، يولّد التقرير الشامل ملف .xlsx متعدد الأوراق (الملخص، المشتركة، المفقودون، الجديدة، المدمجة النظيفة) مع حفظ الأرقام القومية بصيغة نصية.',
+        },
+        {
+          question: 'هل تُرفع ملفات Excel الخاصة بي إلى أي خادم؟',
+          answer:
+            'لا إطلاقاً؛ جميع عمليات المقارنة والتدقيق والتصدير تتم محلياً 100% داخل المتصفح بخصوصية تامة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Excel Duplicate Detector & List Comparator',
+      title: 'Excel Duplicate Detector & List Comparator — Compare Two Lists Locally',
+      description:
+        'Compare two Excel/CSV lists or audit one sheet for duplicates with Smart Arabic/Fuzzy or Exact matching. Export multi-sheet .xlsx reports 100% locally in your browser.',
+      keywords: [
+        'excel duplicate detector',
+        'compare two excel lists',
+        'find missing rows excel',
+        'smart arabic fuzzy list matching',
+        'merge excel lists remove duplicates',
+      ],
+      h1: 'Excel Duplicate Detector & List Comparator',
+      intro:
+        'A 100% browser-local Excel utility to compare two lists (A vs B) for common, missing, new, and clean merged rows—or audit a single sheet for duplicate entries with exact counts, Smart Arabic/Fuzzy matching, and multi-sheet .xlsx export.',
+      steps: [
+        'Choose Compare Two Lists (A vs B) or Single Sheet Duplicate Audit and upload .xlsx/.csv files or paste rows.',
+        'Pick the match column and choose Smart Arabic/Fuzzy matching or Exact Match for National IDs and codes.',
+        'Review instant tabs (Common, Missing, New, Clean Merged) and export a multi-sheet .xlsx report, single tab, CSV, or copy as TSV.',
+      ],
+      faqs: [
+        {
+          question: 'How does Smart Arabic matching prevent false mismatches?',
+          answer:
+            'It normalizes hamzas (أ، إ، آ → ا), ta marbuta (ة → ه), yaa/alef maqsura (ي ↔ ى), and extra spaces so minor spelling variations still match reliably.',
+        },
+        {
+          question: 'Can I export every result category in one Excel workbook?',
+          answer:
+            'Yes—the full report creates a multi-sheet .xlsx workbook with Summary, Common, Missing, New, and Clean Merged sheets while preserving long numeric IDs as text.',
+        },
+        {
+          question: 'Are my Excel lists uploaded to a server?',
+          answer:
+            'Never. Every comparison, duplicate audit, and export executes 100% client-side inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'arabic-name-splitter-normalizer': {
+    slug: 'arabic-name-splitter-normalizer',
+    category: 'excel',
+    toolId: 'arabic-name-splitter-normalizer',
+    relatedSlugs: [
+      'smart-name-national-id-sorter',
+      'excel-duplicate-detector-comparator',
+      'excel-table-studio',
+    ],
+    ar: {
+      name: 'منظف ومقسّم الأسماء العربية وموحّد النصوص',
+      title: 'منظف ومقسّم الأسماء العربية وموحّد النصوص | تقسيم الاسم الرباعي في Excel',
+      description:
+        'قسّم الاسم الكامل إلى أعمدة (الأول، الأب، الجد، اللقب) مع حماية الأسماء المركبة مثل عبد الله ونور الدين، أو ادمج الأعمدة ووحّد الهمزات والتاء المربوطة وأزل التشكيل والألقاب 100% محلياً.',
+      keywords: [
+        'تقسيم الأسماء العربية Excel',
+        'فصل الاسم الرباعي إلى أعمدة',
+        'توحيد الهمزات والتاء المربوطة',
+        'تنظيف أسماء الموظفين والطلاب',
+        'إزالة الألقاب والتشكيل اكسل',
+      ],
+      h1: 'منظف ومقسّم الأسماء العربية وموحّد النصوص',
+      intro:
+        'أداة Excel تعمل محلياً 100% داخل متصفحك لتحليل وتقسيم الأسماء العربية الكاملة إلى أعمدة منفصلة مع الحفاظ على الأسماء المركبة (عبد الله، أبو بكر، نور الدين...) أو دمج الأعمدة وتنظيف وتوحيد النصوص بنقرة واحدة.',
+      steps: [
+        'ارفع ملف .xlsx/.csv أو الصق جدول الأسماء أو حمّل البيانات التجريبية للتجربة الفورية.',
+        'اختر وضع التقسيم أو الدمج والتنظيف، وفعّل خيارات توحيد الهمزات وة/ه وى/ي وإزالة التشكيل والألقاب.',
+        'انسخ عموداً أو خلية أو صفوفاً محددة بالنسخ الجزئي الذكي، أو صدّر ملف .xlsx / .csv منسقاً.',
+      ],
+      faqs: [
+        {
+          question: 'كيف تحمي الأداة الأسماء العربية المركبة عند التقسيم؟',
+          answer:
+            'تتعرف الخوارزمية تلقائياً على بادئات مثل (عبد، أبو، أم، بن، ابن، آل) ولاحقات مثل (الدين، الإسلام، الله، الرحمن) وتبقي الاسم المركب كوحدة واحدة.',
+        },
+        {
+          question: 'هل يمكن إزالة الألقاب مثل د/ وم/ وأ/ وتوحيد الهمزات؟',
+          answer:
+            'نعم، تتوفر مفاتيح مستقلة لإزالة الألقاب العربية والإنجليزية والتشكيل والتطويل والرموز وتوحيد الهمزات والتاء المربوطة والألف اللينة.',
+        },
+        {
+          question: 'هل تُرفع بيانات الأسماء إلى أي خادم خارجي؟',
+          answer:
+            'لا إطلاقاً؛ تعمل الأداة بالكامل داخل المتصفح (Client-Side) دون أي رفع أو تخزين خارجي.',
+        },
+      ],
+    },
+    en: {
+      name: 'Arabic Name Splitter & Text Normalizer',
+      title: 'Arabic Name Splitter & Text Normalizer — Split Compound Names & Clean Excel',
+      description:
+        'Split Arabic full names into First, Father, Grandfather & Last columns while preserving compound names (عبد الله, نور الدين), or merge and normalize Excel columns 100% locally.',
+      keywords: [
+        'arabic name splitter excel',
+        'split compound arabic names',
+        'arabic text normalizer',
+        'normalize hamza ta marbuta',
+        'merge clean name columns excel',
+      ],
+      h1: 'Arabic Name Splitter & Text Normalizer',
+      intro:
+        'A 100% browser-local Excel utility that splits Arabic full names into First, Father, Grandfather, and Last/Rest columns while protecting compound names, or merges and cleans selected columns with one-click normalization toggles.',
+      steps: [
+        'Upload an .xlsx/.csv file, paste tabular names directly, or load sample data for instant testing.',
+        'Pick Split Full Name or Merge & Clean Columns and toggle normalization rules (spaces, tashkeel, honorifics, hamzas, ة/ه, ى/ي).',
+        'Use Smart Partial Copy for columns, cells, or selected rows, or export formatted .xlsx / UTF-8 BOM .csv files.',
+      ],
+      faqs: [
+        {
+          question: 'How does the splitter keep compound Arabic names intact?',
+          answer:
+            'Built-in Arabic compound rules recognize prefixes (عبد، أبو، أم، بن، ابن، آل) and suffixes (الدين، الإسلام، الله، الرحمن...) so multi-word names stay inside a single column.',
+        },
+        {
+          question: 'Can I strip honorifics and normalize Arabic characters in one pass?',
+          answer:
+            'Yes—toggle honorific stripping (أ/, د/, م/, السيد/, Dr., Mr.), tashkeel/tatweel removal, symbol cleanup, hamza unification, ta marbuta unification, and alef maqsura normalization.',
+        },
+        {
+          question: 'Are personal names or Excel sheets uploaded anywhere?',
+          answer:
+            'Never. Every splitting, merging, cleaning, copying, and export operation runs 100% locally in your browser.',
+        },
+      ],
+    },
+  },
+
+  'excel-sheet-splitter-merger': {
+    slug: 'excel-sheet-splitter-merger',
+    category: 'excel',
+    toolId: 'excel-sheet-splitter-merger',
+    relatedSlugs: [
+      'excel-table-studio',
+      'excel-duplicate-detector-comparator',
+      'smart-name-national-id-sorter',
+    ],
+    ar: {
+      name: 'مقسّم ودامج شيتات الإكسل الذكي',
+      title: 'مقسّم ودامج شيتات الإكسل الذكي | تقسيم حسب العمود ودمج عدة ملفات ZIP',
+      description:
+        'قسّم أي شيت Excel/CSV كبير حسب العمود إلى أوراق متعددة أو ملفات مستقلة في ZIP، أو ادمج عدة ملفات وأوراق مع توحيد الأعمدة وعمود المصدر 100% محلياً.',
+      keywords: [
+        'تقسيم ملف Excel حسب العمود',
+        'دمج عدة ملفات إكسل في ملف واحد',
+        'تقسيم شيت اكسل إلى ملفات ZIP',
+        'دمج أوراق Excel مع عمود المصدر',
+        'مقسّم ودامج الإكسل الذكي',
+      ],
+      h1: 'مقسّم ودامج شيتات الإكسل الذكي',
+      intro:
+        'أداة Excel محلية 100% لتقسيم الشيتات الكبيرة حسب العمود إلى أوراق متعددة أو ملفات مستقلة داخل ZIP، ودمج عدة ملفات وأوراق في جدول موحد مع توحيد الأعمدة وإضافة عمود «المصدر / اسم الملف» والنسخ الجزئي الذكي.',
+      steps: [
+        'اختر وضع التقسيم حسب العمود أو دمج عدة ملفات وأوراق، ثم ارفع ملفات .xlsx/.csv أو حمّل البيانات التجريبية.',
+        'حدد عمود التقسيم أو الأوراق المطلوبة للدمج مع خيار توحيد الأعمدة وعمود المصدر.',
+        'استعرض المعاينة واستخدم النسخ الجزئي الذكي، ثم صدّر Excel متعدد الأوراق أو ملفات ZIP أو CSV.',
+      ],
+      faqs: [
+        {
+          question: 'كيف أصدر كل مجموعة في ملف Excel مستقل؟',
+          answer:
+            'بعد اختيار عمود التقسيم، اضغط على زر «تصدير ملفات مستقلة (ZIP)» لتحصل على ملف ZIP يضم ملف .xlsx منسقاً لكل مجموعة.',
+        },
+        {
+          question: 'هل يتعرف الدمج على اختلاف ترتيب الأعمدة؟',
+          answer:
+            'نعم، يطابق خيار توحيد الأعمدة المتشابهة العناوين تلقائياً حتى لو اختلف ترتيبها أو وجدت مسافات أو فروقات همزات بسيطة.',
+        },
+        {
+          question: 'هل تُرفع ملفات Excel إلى أي سيرفر؟',
+          answer:
+            'لا إطلاقاً؛ تعمل الأداة بالكامل داخل المتصفح (Client-Side) دون أي رفع أو تخزين خارجي.',
+        },
+      ],
+    },
+    en: {
+      name: 'Excel Sheet Splitter & Merger',
+      title: 'Excel Sheet Splitter & Merger — Split by Column to Sheets/ZIP & Merge Locally',
+      description:
+        'Split large Excel/CSV files by column into multi-sheet workbooks or separate ZIP files, or merge multiple workbooks/tabs with smart header alignment 100% locally.',
+      keywords: [
+        'excel sheet splitter',
+        'split excel by column to zip',
+        'merge multiple excel files',
+        'combine excel tabs with source column',
+        'smart excel splitter merger',
+      ],
+      h1: 'Excel Sheet Splitter & Merger',
+      intro:
+        'A 100% browser-local Excel utility to split large sheets by column into multi-sheet workbooks or individual ZIP files, and merge multiple files or tabs into one unified table with automatic column alignment and a Source/File Name column.',
+      steps: [
+        'Pick Split by Column or Merge Multiple Files/Sheets and upload .xlsx/.csv files or load sample data.',
+        'Select the grouping column or toggle sheets, smart header unification, and the Source/File Name column.',
+        'Preview results with Smart Partial Copy, then export multi-sheet .xlsx, standalone ZIP archive, or CSV.',
+      ],
+      faqs: [
+        {
+          question: 'Can I export every split group as its own Excel file?',
+          answer:
+            'Yes—click Export Separate Files (ZIP) to download a single ZIP containing one formatted .xlsx file per group.',
+        },
+        {
+          question: 'What if merged files have columns in different orders?',
+          answer:
+            'Smart header unification automatically aligns matching columns across files regardless of order, extra spaces, casing, or minor Arabic variants.',
+        },
+        {
+          question: 'Are my Excel files uploaded to a server?',
+          answer:
+            'Never. Every split, merge, ZIP archive, and export runs 100% client-side in your browser.',
+        },
+      ],
+    },
+  },
+
   ...SEO_PDF_TOOLS_CONFIG,
   ...SEO_FILE_TOOLS_CONFIG,
   ...SEO_TEXT_TOOLS_CONFIG,

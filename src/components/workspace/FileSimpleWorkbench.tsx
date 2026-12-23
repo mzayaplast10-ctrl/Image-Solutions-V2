@@ -39,6 +39,8 @@ import {
   inspectUploadedFileBrowser,
   type TextMarkdownPdfBundle,
 } from '../../lib/fileSimpleBrowser.ts';
+import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
+import { textToDataFile } from '../../lib/workflowHandoff.ts';
 
 interface FileSimpleWorkbenchProps {
   initialMode?: FileSimpleMode;
@@ -696,6 +698,34 @@ export function FileSimpleWorkbench({ initialMode = 'csv-json' }: FileSimpleWork
                 placeholder={t('اضغط «تنفيذ التحويل الآن» لمعاينة النتيجة...', 'Click Convert Data Now to preview output...')}
                 className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5 font-mono text-xs leading-relaxed text-[var(--text-primary)]"
               />
+              {(csvToJsonRes || jsonToCsvRes) && (
+                <WorkflowHandoffBar
+                  kind="data"
+                  sourceLabel={tabularFileName}
+                  className="mt-2.5"
+                  getFiles={() => {
+                    if (csvToJsonRes) {
+                      return [
+                        textToDataFile(
+                          csvToJsonRes.jsonText,
+                          `${tabularFileName}.json`,
+                          'application/json;charset=utf-8'
+                        ),
+                      ];
+                    }
+                    if (jsonToCsvRes) {
+                      return [
+                        textToDataFile(
+                          jsonToCsvRes.csvText,
+                          `${tabularFileName}.csv`,
+                          'text/csv;charset=utf-8'
+                        ),
+                      ];
+                    }
+                    return [];
+                  }}
+                />
+              )}
             </div>
           </div>
 

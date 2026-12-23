@@ -1,4 +1,10 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import {
+  UI_STRINGS,
+  getLanguageMeta,
+  isSupportedLanguage,
+  type UiStrings,
+} from '../i18n/languages.ts';
 import type { Language, ThemeMode } from '../types/tools.ts';
 
 interface AppContextValue {
@@ -9,12 +15,16 @@ interface AppContextValue {
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
   t: (ar: string, en: string) => string;
+  ui: UiStrings;
   favoriteToolIds: string[];
   recentToolIds: string[];
   toggleFavorite: (toolId: string) => void;
   isFavorite: (toolId: string) => boolean;
   recordRecentTool: (toolId: string) => void;
   clearRecentTools: () => void;
+  pendingDroppedFile: File | null;
+  setPendingDroppedFile: (file: File | null) => void;
+  consumePendingDroppedFile: () => File | null;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -42,7 +52,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'ar';
     const saved = window.localStorage.getItem(LANG_KEY);
-    return saved === 'en' ? 'en' : 'ar';
+    return isSupportedLanguage(saved) ? saved : 'ar';
   });
 
   const [theme, setThemeState] = useState<ThemeMode>(() => {
@@ -59,10 +69,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     readStringArrayStorage(RECENT_KEY).slice(0, MAX_RECENT_TOOLS)
   );
 
+  const [pendingDroppedFile, setPendingDroppedFileState] = useState<File | null>(null);
+  const pendingDroppedFileRef = useRef<File | null>(null);
+
   useEffect(() => {
     const html = document.documentElement;
-    html.lang = lang;
-    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const meta = getLanguageMeta(lang);
+    html.lang = meta.code;
+    html.dir = meta.dir;
     window.localStorage.setItem(LANG_KEY, lang);
   }, [lang]);
 
@@ -118,6 +132,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setRecentToolIds([]);
   }, []);
 
+  const setPendingDroppedFile = useCallback((file: File | null) => {
+    pendingDroppedFileRef.current = file;
+    setPendingDroppedFileState(file);
+  }, []);
+
+  const consumePendingDroppedFile = useCallback(() => {
+    const file = pendingDroppedFileRef.current;
+    if (!file) return null;
+    pendingDroppedFileRef.current = null;
+    setPendingDroppedFileState(null);
+    return file;
+  }, []);
+
+  const ui = UI_STRINGS[lang] ?? UI_STRINGS.en;
+
   return (
     <AppContext.Provider
       value={{
@@ -128,12 +157,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setTheme,
         toggleTheme,
         t,
+        ui,
         favoriteToolIds,
         recentToolIds,
         toggleFavorite,
         isFavorite,
         recordRecentTool,
         clearRecentTools,
+        pendingDroppedFile,
+        setPendingDroppedFile,
+        consumePendingDroppedFile,
       }}
     >
       {children}

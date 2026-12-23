@@ -38,7 +38,7 @@ export function UploadSourceMenu({
   primaryLabelEn,
   size = 'md',
 }: UploadSourceMenuProps) {
-  const { t } = useApp();
+  const { t, pendingDroppedFile, consumePendingDroppedFile } = useApp();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -56,6 +56,14 @@ export function UploadSourceMenu({
   const streamRef = useRef<MediaStream | null>(null);
 
   const sources = useMemo(() => getRegisteredUploadSources(), []);
+
+  useEffect(() => {
+    if (!pendingDroppedFile) return;
+    const file = consumePendingDroppedFile();
+    if (file) {
+      onFilesSelected([file]);
+    }
+  }, [pendingDroppedFile, consumePendingDroppedFile, onFilesSelected]);
 
   const stopCameraStream = useCallback(() => {
     if (streamRef.current) {

@@ -29,7 +29,7 @@ const ACCENT_PRESETS = ['#7c3aed', '#0f766e', '#1d4ed8', '#be123c', '#0f172a'];
 export function InvoiceQuoteWorkbench() {
   const { lang, t } = useApp();
   const logoInputRef = useRef<HTMLInputElement>(null);
-  const initialDoc = createDefaultInvoice(lang);
+  const initialDoc = createDefaultInvoice(lang === 'ar' ? 'ar' : 'en');
   const {
     state: doc,
     set: setDoc,

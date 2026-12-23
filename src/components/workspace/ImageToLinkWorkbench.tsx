@@ -553,7 +553,7 @@ export function ImageToLinkWorkbench() {
                     <span>{t('الصلاحية:', 'Expires:')}</span>
                   </span>
                   <span className="font-mono-tabular font-bold text-amber-500">
-                    {formatRemainingTime(activeResult.expiresAt, Date.now(), lang)}
+                    {formatRemainingTime(activeResult.expiresAt, Date.now(), lang === 'ar' ? 'ar' : 'en')}
                   </span>
                 </div>
               </div>
@@ -761,7 +761,7 @@ export function ImageToLinkWorkbench() {
                     </p>
                     <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                       {item.formatLabel} · {formatBytes(item.sizeBytes)} ·{' '}
-                      {formatRemainingTime(item.expiresAt, Date.now(), lang)}
+                      {formatRemainingTime(item.expiresAt, Date.now(), lang === 'ar' ? 'ar' : 'en')}
                     </p>
                   </div>
                 </button>

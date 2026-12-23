@@ -4,7 +4,9 @@ import { AppProvider } from './context/AppContext.tsx';
 import { Header } from './components/layout/Header.tsx';
 import { Footer } from './components/layout/Footer.tsx';
 import { OfflineBanner } from './components/pwa/OfflineBanner.tsx';
+import { QuickSearchModal } from './components/search/QuickSearchModal.tsx';
 import { HomePage } from './pages/HomePage.tsx';
+import { SUPPORTED_LANG_CODES } from './i18n/languages.ts';
 
 const SectionPage = lazy(() =>
   import('./pages/SectionPage.tsx').then((m) => ({ default: m.SectionPage }))
@@ -17,6 +19,15 @@ const SearchPage = lazy(() =>
 );
 const AiGovernancePage = lazy(() =>
   import('./pages/AiGovernancePage.tsx').then((m) => ({ default: m.AiGovernancePage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/PrivacyPolicyPage.tsx').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/TermsPage.tsx').then((m) => ({ default: m.TermsPage }))
+);
+const AboutContactPage = lazy(() =>
+  import('./pages/AboutContactPage.tsx').then((m) => ({ default: m.AboutContactPage }))
 );
 
 function RouteLoadingFallback() {
@@ -41,20 +52,65 @@ export default function App() {
             <Suspense fallback={<RouteLoadingFallback />}>
               <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/ar" element={<HomePage forcedLang="ar" />} />
-                <Route path="/en" element={<HomePage forcedLang="en" />} />
+                {SUPPORTED_LANG_CODES.map((code) => (
+                  <Route key={`home-${code}`} path={`/${code}`} element={<HomePage forcedLang={code} />} />
+                ))}
                 <Route path="/sections/:sectionId" element={<SectionPage />} />
-                <Route path="/ar/sections/:sectionId" element={<SectionPage forcedLang="ar" />} />
-                <Route path="/en/sections/:sectionId" element={<SectionPage forcedLang="en" />} />
+                {SUPPORTED_LANG_CODES.map((code) => (
+                  <Route
+                    key={`sec-${code}`}
+                    path={`/${code}/sections/:sectionId`}
+                    element={<SectionPage forcedLang={code} />}
+                  />
+                ))}
                 <Route path="/tools/:sectionId/:slug" element={<ToolPage />} />
                 <Route path="/search" element={<SearchPage />} />
-                <Route path="/ar/search" element={<SearchPage forcedLang="ar" />} />
-                <Route path="/en/search" element={<SearchPage forcedLang="en" />} />
+                {SUPPORTED_LANG_CODES.map((code) => (
+                  <Route
+                    key={`search-${code}`}
+                    path={`/${code}/search`}
+                    element={<SearchPage forcedLang={code} />}
+                  />
+                ))}
                 <Route path="/ai-governance" element={<AiGovernancePage />} />
-                <Route path="/ar/ai-governance" element={<AiGovernancePage forcedLang="ar" />} />
-                <Route path="/en/ai-governance" element={<AiGovernancePage forcedLang="en" />} />
-                <Route path="/ar/:slug" element={<ToolPage forcedLang="ar" />} />
-                <Route path="/en/:slug" element={<ToolPage forcedLang="en" />} />
+                {SUPPORTED_LANG_CODES.map((code) => (
+                  <Route
+                    key={`gov-${code}`}
+                    path={`/${code}/ai-governance`}
+                    element={<AiGovernancePage forcedLang={code} />}
+                  />
+                ))}
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                {SUPPORTED_LANG_CODES.map((code) => (
+                  <Route
+                    key={`privacy-${code}`}
+                    path={`/${code}/privacy-policy`}
+                    element={<PrivacyPolicyPage forcedLang={code} />}
+                  />
+                ))}
+                <Route path="/terms-of-use" element={<TermsPage />} />
+                {SUPPORTED_LANG_CODES.map((code) => (
+                  <Route
+                    key={`terms-${code}`}
+                    path={`/${code}/terms-of-use`}
+                    element={<TermsPage forcedLang={code} />}
+                  />
+                ))}
+                <Route path="/about-contact" element={<AboutContactPage />} />
+                {SUPPORTED_LANG_CODES.map((code) => (
+                  <Route
+                    key={`about-${code}`}
+                    path={`/${code}/about-contact`}
+                    element={<AboutContactPage forcedLang={code} />}
+                  />
+                ))}
+                {SUPPORTED_LANG_CODES.map((code) => (
+                  <Route
+                    key={`tool-${code}`}
+                    path={`/${code}/:slug`}
+                    element={<ToolPage forcedLang={code} />}
+                  />
+                ))}
                 <Route path="/:slug" element={<ToolPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
@@ -62,6 +118,7 @@ export default function App() {
           </main>
           <Footer />
           <OfflineBanner />
+          <QuickSearchModal />
         </div>
       </BrowserRouter>
     </AppProvider>

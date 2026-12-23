@@ -4,7 +4,22 @@ export type ToolStatus = 'available' | 'beta' | 'upcoming';
 
 export type EngineLocation = 'browser' | 'server' | 'upcoming';
 
-export type Language = 'ar' | 'en';
+export type Language =
+  | 'ar'
+  | 'en'
+  | 'es'
+  | 'fr'
+  | 'de'
+  | 'it'
+  | 'pt'
+  | 'ru'
+  | 'zh'
+  | 'ja'
+  | 'ko'
+  | 'hi'
+  | 'bn'
+  | 'tr'
+  | 'id';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -38,6 +53,7 @@ export interface ToolDefinition {
   maxFileSizeMB: number;
   engineLocation: EngineLocation;
   status: ToolStatus;
+  isNew?: boolean;
   workbenchMode?:
     | 'resize'
     | 'crop'
@@ -136,7 +152,13 @@ export interface ToolDefinition {
     | 'ui-theme-generator'
     | 'color-replacer-duotone'
     | 'box-shadow-neumorphism'
-    | 'svg-background-pattern';
+    | 'svg-background-pattern'
+    | 'carousel-splitter'
+    | 'ken-burns-motion'
+    | 'name-id-sorter'
+    | 'excel-duplicate-comparator'
+    | 'arabic-name-splitter'
+    | 'excel-sheet-splitter-merger';
   stepsAr: string[];
   stepsEn: string[];
   featuresAr: string[];

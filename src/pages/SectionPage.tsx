@@ -4,6 +4,8 @@ import { useApp } from '../context/AppContext.tsx';
 import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
 import { ColorDesignSectionIcon } from '../components/icons/ColorDesignIcons.tsx';
+import { getLocalizedSection } from '../i18n/languages.ts';
+import { getLocalizedCategory } from '../i18n/toolCatalogTranslations.ts';
 import { applyPageSeo, buildSectionStructuredData } from '../lib/seo.ts';
 import { SECTIONS, getToolsBySection } from '../registry/tools.ts';
 import type { Language, SectionId } from '../types/tools.ts';
@@ -14,7 +16,7 @@ interface SectionPageProps {
 
 export function SectionPage({ forcedLang }: SectionPageProps = {}) {
   const { sectionId } = useParams<{ sectionId: string }>();
-  const { lang, setLang, t } = useApp();
+  const { lang, setLang, t, ui } = useApp();
   const [categoryFilter, setCategoryFilter] = useState('all');
 
   useEffect(() => {
@@ -25,21 +27,18 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
 
   const section = SECTIONS.find((s) => s.id === sectionId);
   const tools = useMemo(() => (section ? getToolsBySection(section.id) : []), [section]);
+  const secLocalized = section ? getLocalizedSection(section, lang) : null;
 
   useEffect(() => {
     setCategoryFilter('all');
     if (typeof window === 'undefined') return;
     const effectiveLang = forcedLang ?? lang;
     if (section) {
+      const localized = getLocalizedSection(section, effectiveLang);
       applyPageSeo({
-        title: `${t(section.nameAr, section.nameEn)} | ${t('Image Solutions – حلول الصور', 'Image Solutions')}`,
-        description: t(section.descriptionAr, section.descriptionEn),
+        title: `${localized.name} | ${ui.brandTitle}`,
+        description: localized.description,
         canonicalPath: forcedLang ? `/${forcedLang}/sections/${section.id}` : `/sections/${section.id}`,
-        hreflangPaths: {
-          ar: `/ar/sections/${section.id}`,
-          en: `/en/sections/${section.id}`,
-          xDefault: `/sections/${section.id}`,
-        },
         lang: effectiveLang,
         robots: 'index, follow',
         structuredData: buildSectionStructuredData(
@@ -59,7 +58,7 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
         robots: 'noindex, follow',
       });
     }
-  }, [section, tools, forcedLang, lang, t]);
+  }, [section, tools, forcedLang, lang, t, ui]);
 
   if (!section) {
     return (
@@ -82,27 +81,30 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
 
   const categories = Array.from(
     new Map(
-      tools.map((tool) => {
-        const key = lang === 'ar' ? tool.categoryAr : tool.categoryEn;
-        return [key, { key, ar: tool.categoryAr, en: tool.categoryEn }];
-      })
+      tools.map((tool) => [
+        tool.categoryEn,
+        {
+          key: tool.categoryEn,
+          label: getLocalizedCategory(tool.categoryAr, tool.categoryEn, lang),
+        },
+      ])
     ).values()
   );
 
   const filterList = (list: typeof tools) =>
     categoryFilter === 'all'
       ? list
-      : list.filter((tool) => (lang === 'ar' ? tool.categoryAr : tool.categoryEn) === categoryFilter);
+      : list.filter((tool) => tool.categoryEn === categoryFilter);
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10 md:px-8">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[var(--text-secondary)]">
         <Link to={forcedLang ? `/${forcedLang}` : '/'} className="hover:text-[var(--text-primary)] hover:underline">
-          {t('الرئيسية', 'Home')}
+          {ui.homeBreadcrumb}
         </Link>
         <span className="mx-2">/</span>
-        <span className="font-semibold text-[var(--text-primary)]">{t(section.nameAr, section.nameEn)}</span>
+        <span className="font-semibold text-[var(--text-primary)]">{secLocalized?.name}</span>
       </nav>
 
       {/* Section Header */}
@@ -113,15 +115,15 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
           )}
           <div>
             <span className="text-xs font-bold text-[var(--accent-text)]">
-              {t(section.stageLabelAr, section.stageLabelEn)}
+              {secLocalized?.stageLabel ?? t(section.stageLabelAr, section.stageLabelEn)}
             </span>
             <h1 className="mt-1 text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
-              {t(section.nameAr, section.nameEn)}
+              {secLocalized?.name}
             </h1>
           </div>
         </div>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
-          {t(section.descriptionAr, section.descriptionEn)}
+          {secLocalized?.description}
         </p>
 
         <div className="mt-6 max-w-2xl">
@@ -141,7 +143,7 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
                 : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
             }`}
           >
-            {t('كل التصنيفات', 'All Categories')}
+            {ui.allCategories}
           </button>
           {categories.map((c) => (
             <button
@@ -154,7 +156,7 @@ export function SectionPage({ forcedLang }: SectionPageProps = {}) {
                   : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
               }`}
             >
-              {t(c.ar, c.en)}
+              {c.label}
             </button>
           ))}
         </div>

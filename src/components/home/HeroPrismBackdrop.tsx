@@ -193,13 +193,13 @@ export function HeroPrismBackdrop({ hostRef }: HeroPrismBackdropProps) {
         {/* Bright blurred violet + cyan backlight behind the square edges tracking the cursor */}
         <div className="hero-squares-backlight" />
 
-        {/* Outer static square (260x260, rounded-2xl, visible purple border + interactive edge glow) */}
-        <div className="hero-square-outer rounded-2xl border-2 border-purple-400/50" />
+        {/* Outer static square (260x260, rounded-2xl, thin subtle border + calm ambient glow) */}
+        <div className="hero-square-outer rounded-2xl border border-purple-400/25" />
 
-        {/* Inner rotating square (180x180, 45deg diamond start, visible cyan border + slow smooth rotation) */}
+        {/* Inner rotating square (180x180, 45deg diamond start, thin subtle border + slow smooth rotation) */}
         <div className="hero-square-inner-wrap">
           <div className="hero-square-inner-rotor">
-            <div className="hero-square-inner rounded-2xl border-2 border-cyan-400/60" />
+            <div className="hero-square-inner rounded-2xl border border-cyan-400/30" />
           </div>
         </div>
       </div>

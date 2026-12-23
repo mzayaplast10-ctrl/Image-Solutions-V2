@@ -45,6 +45,7 @@ import {
   type PptxReconstructionMode,
 } from '../../lib/pdfOfficeEngine.ts';
 import type { PdfDetectedTable } from '../../lib/pdfExtractEngine.ts';
+import { consumeWorkflowHandoff } from '../../lib/workflowHandoff.ts';
 
 interface PdfOfficeWorkbenchProps {
   initialPair?: OfficePairId;
@@ -189,6 +190,16 @@ export function PdfOfficeWorkbench({
     setActivePair(initialPair);
     setDirection(initialDirection);
     resetResults();
+    const workflow = consumeWorkflowHandoff('pdf', 'word-pdf-converter');
+    if (workflow?.files[0]) {
+      const f = workflow.files[0];
+      setActivePair('word');
+      setDirection('pdf-to-office');
+      void f.arrayBuffer().then((buf) => {
+        void processPdfToOffice('word', f.name, new Uint8Array(buf));
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialPair, initialDirection]);
 
   const processOfficeToPdf = async (

@@ -136,3 +136,103 @@ export function FaviconGeneratorIcon({ className = 'h-6 w-6' }: IconProps) {
     </svg>
   );
 }
+
+/**
+ * Custom colorful modern gradient SVG icon for Seamless Carousel Splitter.
+ */
+export function CarouselSplitterIcon({ className = 'h-6 w-6' }: IconProps) {
+  const uid = useId().replace(/:/g, '');
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={`${uid}-bg`} x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#EC4899" />
+          <stop offset="50%" stopColor="#8B5CF6" />
+          <stop offset="100%" stopColor="#06B6D4" />
+        </linearGradient>
+        <linearGradient id={`${uid}-wave`} x1="8" y1="22" x2="40" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FDE047" />
+          <stop offset="50%" stopColor="#FB7185" />
+          <stop offset="100%" stopColor="#38BDF8" />
+        </linearGradient>
+      </defs>
+      <rect x="3" y="3" width="42" height="42" rx="12" fill={`url(#${uid}-bg)`} />
+      {/* 3 Connected Seamless Slides */}
+      <rect x="7" y="13" width="10" height="20" rx="2.2" fill="#0F172A" fillOpacity="0.82" stroke="#FFFFFF" strokeOpacity="0.65" strokeWidth="1.2" />
+      <rect x="19" y="11" width="10" height="24" rx="2.4" fill="#0F172A" fillOpacity="0.92" stroke="#FFFFFF" strokeWidth="1.4" />
+      <rect x="31" y="13" width="10" height="20" rx="2.2" fill="#0F172A" fillOpacity="0.82" stroke="#FFFFFF" strokeOpacity="0.65" strokeWidth="1.2" />
+      {/* Continuous Panorama Curve Flowing Across All Slides */}
+      <path
+        d="M8 28C13 21 17 20 22 25C27 30 32 19 40 24"
+        stroke={`url(#${uid}-wave)`}
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <circle cx="24" cy="18.5" r="2.6" fill="#FDE047" />
+      {/* Pagination Dots */}
+      <circle cx="19.5" cy="39" r="1.4" fill="#FFFFFF" fillOpacity="0.55" />
+      <circle cx="24" cy="39" r="1.8" fill="#FFFFFF" />
+      <circle cx="28.5" cy="39" r="1.4" fill="#FFFFFF" fillOpacity="0.55" />
+    </svg>
+  );
+}
+
+/**
+ * Custom colorful modern gradient SVG icon for 3D Ken Burns & Motion Photo Maker.
+ */
+export function KenBurnsMotionIcon({ className = 'h-6 w-6' }: IconProps) {
+  const uid = useId().replace(/:/g, '');
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={`${uid}-bg`} x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0EA5E9" />
+          <stop offset="48%" stopColor="#7C3AED" />
+          <stop offset="100%" stopColor="#F43F5E" />
+        </linearGradient>
+        <linearGradient id={`${uid}-play`} x1="20" y1="18" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#FDE047" />
+        </linearGradient>
+      </defs>
+      <rect x="3" y="3" width="42" height="42" rx="12" fill={`url(#${uid}-bg)`} />
+      {/* Outer Motion Depth Frame */}
+      <rect
+        x="8"
+        y="9"
+        width="32"
+        height="30"
+        rx="6"
+        stroke="#FFFFFF"
+        strokeOpacity="0.4"
+        strokeWidth="1.3"
+        strokeDasharray="3 2"
+      />
+      {/* Tilted Inner Cinema Frame */}
+      <g transform="rotate(-5 24 24)">
+        <rect x="12" y="13" width="24" height="22" rx="4.5" fill="#0F172A" fillOpacity="0.88" stroke="#FFFFFF" strokeOpacity="0.85" strokeWidth="1.4" />
+        {/* Zoom Corner Brackets */}
+        <path d="M15.5 18.5V16.5H17.5M30.5 16.5H32.5V18.5M32.5 29.5V31.5H30.5M17.5 31.5H15.5V29.5" stroke="#38BDF8" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Play Button */}
+        <path
+          d="M21.5 19.6C21.5 18.8 22.35 18.3 23.05 18.7L29.1 22.3C29.75 22.7 29.75 23.65 29.1 24.05L23.05 27.65C22.35 28.05 21.5 27.55 21.5 26.75V19.6Z"
+          fill={`url(#${uid}-play)`}
+        />
+      </g>
+      {/* Sparkle Accent */}
+      <path d="M38 10L38.9 12.1L41 13L38.9 13.9L38 16L37.1 13.9L35 13L37.1 12.1L38 10Z" fill="#FDE047" />
+    </svg>
+  );
+}

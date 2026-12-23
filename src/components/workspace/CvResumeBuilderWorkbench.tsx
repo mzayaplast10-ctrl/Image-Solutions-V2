@@ -16,7 +16,7 @@ import {
 
 export function CvResumeBuilderWorkbench() {
   const { lang, t } = useApp();
-  const [cv, setCv] = useState<CvResumeData>(() => createDefaultCv(lang));
+  const [cv, setCv] = useState<CvResumeData>(() => createDefaultCv(lang === 'ar' ? 'ar' : 'en'));
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 

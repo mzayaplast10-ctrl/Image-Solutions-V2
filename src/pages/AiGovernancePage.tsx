@@ -44,7 +44,6 @@ export function AiGovernancePage({ forcedLang }: AiGovernancePageProps = {}) {
         'Complete technical and commercial decision matrix for all 12 proposed AI image tools: licensing, local vs paid cloud, per-image cost, retention, and fallbacks.'
       ),
       canonicalPath: forcedLang ? `/${forcedLang}/ai-governance` : '/ai-governance',
-      hreflangPaths: { ar: '/ar/ai-governance', en: '/en/ai-governance', xDefault: '/ai-governance' },
       lang: effectiveLang,
       robots: 'index, follow',
     });

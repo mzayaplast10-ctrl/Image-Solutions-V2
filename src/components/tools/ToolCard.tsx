@@ -1,4 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
+import { extractLangPrefix } from '../../i18n/languages.ts';
+import { getLocalizedTool, TOOL_STATUS_LABELS } from '../../i18n/toolCatalogTranslations.ts';
 import {
   AlignRight,
   AppWindow,
@@ -84,12 +86,20 @@ import {
 } from '../icons/ColorDesignIcons.tsx';
 import {
   AnimatedGifMakerIcon,
+  CarouselSplitterIcon,
   FaviconGeneratorIcon,
+  KenBurnsMotionIcon,
 } from '../icons/ImageToolIcons.tsx';
 import {
   BgPatternIcon,
   BoxShadowIcon,
 } from '../icons/DesignStudioExtraIcons.tsx';
+import {
+  ArabicNameSplitterIcon,
+  DuplicateComparatorIcon,
+  NameIdSorterIcon,
+  SheetSplitterMergerIcon,
+} from '../icons/ExcelToolIcons.tsx';
 import type { Language, ToolDefinition } from '../../types/tools.ts';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -160,24 +170,22 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefix?: Language }) {
-  const { lang, t, isFavorite, toggleFavorite } = useApp();
+  const { lang, t, ui, isFavorite, toggleFavorite } = useApp();
   const location = useLocation();
   const detectedPrefix: Language | undefined =
     langPrefix ??
-    (location.pathname === '/ar' || location.pathname.startsWith('/ar/')
-      ? 'ar'
-      : location.pathname === '/en' || location.pathname.startsWith('/en/')
-      ? 'en'
-      : undefined);
+    extractLangPrefix(location.pathname);
   const Icon = ICON_MAP[tool.iconName] ?? Sparkles;
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
   const isAvailable = tool.status === 'available';
   const starred = isFavorite(tool.id);
+  const localizedTool = getLocalizedTool(tool, lang);
+  const statusLabels = TOOL_STATUS_LABELS[lang];
 
   return (
     <Link
       to={getToolSeoHref(tool, detectedPrefix)}
-      className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--btn-primary)] hover:bg-[var(--bg-elevated)]"
+      className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,background-color,box-shadow] duration-200 hover:border-[var(--btn-primary)]/45 hover:bg-[var(--bg-elevated)] hover:shadow-[0_8px_22px_-12px_rgba(111,13,192,0.14)]"
     >
       <div>
         <div className="flex items-center justify-between gap-3">
@@ -205,10 +213,22 @@ export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefi
             <AnimatedGifMakerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
           ) : tool.iconName === 'FaviconGeneratorCustom' ? (
             <FaviconGeneratorIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'CarouselSplitterCustom' ? (
+            <CarouselSplitterIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'KenBurnsMotionCustom' ? (
+            <KenBurnsMotionIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
           ) : tool.iconName === 'BoxShadowCustom' ? (
             <BoxShadowIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
           ) : tool.iconName === 'BgPatternCustom' ? (
             <BgPatternIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'NameIdSorterCustom' ? (
+            <NameIdSorterIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'DuplicateComparatorCustom' ? (
+            <DuplicateComparatorIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'ArabicNameSplitterCustom' ? (
+            <ArabicNameSplitterIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'SheetSplitterMergerCustom' ? (
+            <SheetSplitterMergerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
           ) : (
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--purple-panel)] text-[var(--accent-text)]">
               <Icon className="h-5 w-5" />
@@ -225,14 +245,10 @@ export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefi
               aria-pressed={starred}
               aria-label={
                 starred
-                  ? t(`إزالة ${tool.nameAr} من المفضلة`, `Remove ${tool.nameEn} from favorites`)
-                  : t(`إضافة ${tool.nameAr} إلى المفضلة`, `Add ${tool.nameEn} to favorites`)
+                  ? statusLabels.favRemoveAria(localizedTool.name)
+                  : statusLabels.favAddAria(localizedTool.name)
               }
-              title={
-                starred
-                  ? t('إزالة من المفضلة', 'Remove from favorites')
-                  : t('حفظ في المفضلة', 'Save to favorites')
-              }
+              title={starred ? statusLabels.favRemove : statusLabels.favSave}
               className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                 starred
                   ? 'border-amber-400/50 bg-amber-400/15 text-amber-400 hover:bg-amber-400/25'
@@ -247,18 +263,23 @@ export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefi
 
         {/* Unboxed metadata line per Zero-Pill Discipline */}
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
-          <span>{t(tool.categoryAr, tool.categoryEn)}</span>
+          <span>{localizedTool.category}</span>
           <span aria-hidden="true">·</span>
           <span className={isAvailable ? 'font-semibold text-emerald-500' : 'font-semibold text-amber-500'}>
-            {isAvailable ? t('متاحة وتعمل', 'Active') : t('قريبًا', 'Coming Soon')}
+            {localizedTool.statusLabel}
           </span>
+          {tool.isNew && (
+            <span className="rounded-md bg-gradient-to-r from-fuchsia-600 to-cyan-500 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+              {ui.newBadge}
+            </span>
+          )}
         </div>
 
         <h3 className="mt-2 text-lg font-bold text-[var(--text-primary)]">
-          {t(tool.nameAr, tool.nameEn)}
+          {localizedTool.name}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-          {t(tool.shortDescAr, tool.shortDescEn)}
+          {localizedTool.shortDesc}
         </p>
       </div>
 

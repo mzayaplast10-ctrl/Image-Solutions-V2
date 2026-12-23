@@ -85,7 +85,7 @@ export function ExcelTemplatesModal({
     selectedCategory === 'all' ? null : getTemplateCategoryMeta(selectedCategory);
 
   const handleOpenTemplate = (tpl: ExcelTemplateBlueprint) => {
-    const built = buildExcelStateFromTemplate(tpl, lang);
+    const built = buildExcelStateFromTemplate(tpl, lang === 'ar' ? 'ar' : 'en');
     onSelectTemplate(built, lang === 'ar' ? tpl.nameAr : tpl.nameEn);
     onClose();
   };

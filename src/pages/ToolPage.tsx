@@ -1,6 +1,6 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CheckCircle2, Clock, FileCheck2, HardDrive, Info, ShieldCheck, Star } from 'lucide-react';
+import { CheckCircle2, Clock, Cloud, FileCheck2, HardDrive, Info, ShieldCheck, Star, Upload, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { ShareToolMenu } from '../components/workspace/ShareToolMenu.tsx';
 import type { WorkbenchTab } from '../components/workspace/ImageWorkbench.tsx';
@@ -158,6 +158,18 @@ const TearOffFlyerWorkbench = lazy(() =>
 const ExcelTableStudioWorkbench = lazy(() =>
   import('../components/workspace/ExcelTableStudioWorkbench.tsx').then((m) => ({ default: m.ExcelTableStudioWorkbench }))
 );
+const NameIdSorterWorkbench = lazy(() =>
+  import('../components/workspace/NameIdSorterWorkbench.tsx').then((m) => ({ default: m.NameIdSorterWorkbench }))
+);
+const DuplicateComparatorWorkbench = lazy(() =>
+  import('../components/workspace/DuplicateComparatorWorkbench.tsx').then((m) => ({ default: m.DuplicateComparatorWorkbench }))
+);
+const ArabicNameSplitterWorkbench = lazy(() =>
+  import('../components/workspace/ArabicNameSplitterWorkbench.tsx').then((m) => ({ default: m.ArabicNameSplitterWorkbench }))
+);
+const SheetSplitterMergerWorkbench = lazy(() =>
+  import('../components/workspace/SheetSplitterMergerWorkbench.tsx').then((m) => ({ default: m.SheetSplitterMergerWorkbench }))
+);
 const ColorContrastWorkbench = lazy(() =>
   import('../components/workspace/ColorContrastWorkbench.tsx').then((m) => ({ default: m.ColorContrastWorkbench }))
 );
@@ -202,12 +214,20 @@ import {
 } from '../components/icons/ColorDesignIcons.tsx';
 import {
   AnimatedGifMakerIcon,
+  CarouselSplitterIcon,
   FaviconGeneratorIcon,
+  KenBurnsMotionIcon,
 } from '../components/icons/ImageToolIcons.tsx';
 import {
   BgPatternIcon,
   BoxShadowIcon,
 } from '../components/icons/DesignStudioExtraIcons.tsx';
+import {
+  ArabicNameSplitterIcon,
+  DuplicateComparatorIcon,
+  NameIdSorterIcon,
+  SheetSplitterMergerIcon,
+} from '../components/icons/ExcelToolIcons.tsx';
 const BoxShadowNeumorphismWorkbench = lazy(() =>
   import('../components/workspace/BoxShadowNeumorphismWorkbench.tsx').then((m) => ({
     default: m.BoxShadowNeumorphismWorkbench,
@@ -216,6 +236,16 @@ const BoxShadowNeumorphismWorkbench = lazy(() =>
 const BgPatternGeneratorWorkbench = lazy(() =>
   import('../components/workspace/BgPatternGeneratorWorkbench.tsx').then((m) => ({
     default: m.BgPatternGeneratorWorkbench,
+  }))
+);
+const CarouselSplitterWorkbench = lazy(() =>
+  import('../components/workspace/CarouselSplitterWorkbench.tsx').then((m) => ({
+    default: m.CarouselSplitterWorkbench,
+  }))
+);
+const KenBurnsMotionWorkbench = lazy(() =>
+  import('../components/workspace/KenBurnsMotionWorkbench.tsx').then((m) => ({
+    default: m.KenBurnsMotionWorkbench,
   }))
 );
 import { FaqOppositeGrid } from '../components/tools/FaqOppositeGrid.tsx';
@@ -227,6 +257,10 @@ import {
   getSeoToolByToolId,
   getToolSeoHref,
 } from '../config/seo-tools-config.ts';
+import { AdSlot } from '../components/ads/AdSlot.tsx';
+import { isAdExcludedTool } from '../config/adsConfig.ts';
+import { getLocalizedSection } from '../i18n/languages.ts';
+import { getLocalizedTool, TOOL_STATUS_LABELS } from '../i18n/toolCatalogTranslations.ts';
 import { applyPageSeo, buildToolStructuredData } from '../lib/seo.ts';
 import { SECTIONS, TOOLS, getToolBySlug } from '../registry/tools.ts';
 import type { Language } from '../types/tools.ts';
@@ -237,7 +271,19 @@ interface ToolPageProps {
 
 export function ToolPage({ forcedLang }: ToolPageProps = {}) {
   const { sectionId, slug } = useParams<{ sectionId?: string; slug: string }>();
-  const { lang, setLang, t, isFavorite, toggleFavorite, recordRecentTool } = useApp();
+  const {
+    lang,
+    setLang,
+    t,
+    ui,
+    isFavorite,
+    toggleFavorite,
+    recordRecentTool,
+    pendingDroppedFile,
+    setPendingDroppedFile,
+    consumePendingDroppedFile,
+  } = useApp();
+  const workspaceRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (forcedLang && forcedLang !== lang) {
@@ -268,20 +314,25 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
           : `/${seoConfig.slug}`
         : `/tools/${tool.section}/${tool.slug}`;
 
+      const locTool = getLocalizedTool(tool, effectiveLang);
+      const pageTitle =
+        effectiveLang === 'ar' || effectiveLang === 'en'
+          ? seoLocale
+            ? seoLocale.title
+            : t(tool.seo.titleAr, tool.seo.titleEn)
+          : `${locTool.name} | ${ui.brandTitle}`;
+      const pageDescription =
+        effectiveLang === 'ar' || effectiveLang === 'en'
+          ? seoLocale
+            ? seoLocale.description
+            : t(tool.seo.descriptionAr, tool.seo.descriptionEn)
+          : `${locTool.shortDesc} — ${locTool.engineLabel}. ${ui.inputFormats}: ${tool.supportedInputFormats.join(', ')}.`;
+
       applyPageSeo({
-        title: seoLocale ? seoLocale.title : t(tool.seo.titleAr, tool.seo.titleEn),
-        description: seoLocale
-          ? seoLocale.description
-          : t(tool.seo.descriptionAr, tool.seo.descriptionEn),
+        title: pageTitle,
+        description: pageDescription,
         keywords: seoLocale ? seoLocale.keywords : undefined,
         canonicalPath,
-        hreflangPaths: seoConfig
-          ? {
-              ar: `/ar/${seoConfig.slug}`,
-              en: `/en/${seoConfig.slug}`,
-              xDefault: `/${seoConfig.slug}`,
-            }
-          : undefined,
         lang: effectiveLang,
         robots: 'index, follow',
         structuredData: buildToolStructuredData(
@@ -302,13 +353,45 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
         robots: 'noindex, follow',
       });
     }
-  }, [tool, section, seoConfig, forcedLang, lang, t, sectionId, slug]);
+  }, [tool, section, seoConfig, forcedLang, lang, t, ui, sectionId, slug]);
 
   useEffect(() => {
     if (tool && tool.status === 'available') {
       recordRecentTool(tool.id);
     }
   }, [tool, recordRecentTool]);
+
+  useEffect(() => {
+    if (!pendingDroppedFile || !tool) return;
+    let cancelled = false;
+    let attempts = 0;
+
+    const tryAttachFile = () => {
+      if (cancelled) return;
+      const container = workspaceRef.current;
+      const input = container?.querySelector<HTMLInputElement>('input[type="file"]');
+      if (input && typeof DataTransfer !== 'undefined') {
+        const file = consumePendingDroppedFile();
+        if (file) {
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          input.files = dt.files;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        return;
+      }
+      attempts += 1;
+      if (attempts < 12) {
+        window.setTimeout(tryAttachFile, 120);
+      }
+    };
+
+    const timer = window.setTimeout(tryAttachFile, 180);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [pendingDroppedFile, tool, consumePendingDroppedFile]);
 
   if (!tool || !section) {
     return (
@@ -330,7 +413,14 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
     .map((id) => TOOLS.find((candidate) => candidate.id === id))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-  const seoLocale = seoConfig ? (lang === 'ar' ? seoConfig.ar : seoConfig.en) : null;
+  const seoLocale =
+    seoConfig && (lang === 'ar' || lang === 'en')
+      ? lang === 'ar'
+        ? seoConfig.ar
+        : seoConfig.en
+      : null;
+  const localizedTool = getLocalizedTool(tool, lang);
+  const statusLabels = TOOL_STATUS_LABELS[lang];
 
   const renderWorkspace = () => {
     if (tool.status !== 'available') {
@@ -427,6 +517,14 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
 
     if (tool.workbenchMode === 'grid-splitter') {
       return <GridSplitterWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'carousel-splitter') {
+      return <CarouselSplitterWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'ken-burns-motion') {
+      return <KenBurnsMotionWorkbench />;
     }
 
     if (tool.workbenchMode === 'sketch-pixel') {
@@ -705,6 +803,22 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       return <ExcelTableStudioWorkbench />;
     }
 
+    if (tool.workbenchMode === 'name-id-sorter') {
+      return <NameIdSorterWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'excel-duplicate-comparator') {
+      return <DuplicateComparatorWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'arabic-name-splitter') {
+      return <ArabicNameSplitterWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'excel-sheet-splitter-merger') {
+      return <SheetSplitterMergerWorkbench />;
+    }
+
     if (tool.workbenchMode === 'color-contrast-checker') {
       return <ColorContrastWorkbench />;
     }
@@ -760,33 +874,35 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
   const sectionHref = forcedLang ? `/${forcedLang}/sections/${section.id}` : `/sections/${section.id}`;
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 md:px-8 md:py-10">
+    <div
+      className={`mx-auto px-4 py-8 md:px-6 md:py-9 ${
+        tool.section === 'excel' ? 'max-w-[1520px]' : 'max-w-[1280px] md:px-8 md:py-10'
+      }`}
+    >
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
         <Link to={homeHref} className="hover:text-[var(--text-primary)] hover:underline">
-          {t('الرئيسية', 'Home')}
+          {ui.homeBreadcrumb}
         </Link>
         <span>/</span>
         <Link to={sectionHref} className="hover:text-[var(--text-primary)] hover:underline">
-          {t(section.nameAr, section.nameEn)}
+          {getLocalizedSection(section, lang).name}
         </Link>
         <span>/</span>
         <span className="font-semibold text-[var(--text-primary)]">
-          {seoLocale ? seoLocale.name : t(tool.nameAr, tool.nameEn)}
+          {seoLocale ? seoLocale.name : localizedTool.name}
         </span>
       </nav>
 
       {/* Tool Heading & Summary Specs */}
       <header className="mb-6">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
-          <span className="font-semibold text-[var(--accent-text)]">{t(tool.categoryAr, tool.categoryEn)}</span>
+          <span className="font-semibold text-[var(--accent-text)]">{localizedTool.category}</span>
           <span aria-hidden="true">·</span>
           <span>
-            {tool.engineLocation === 'browser'
-              ? t('معالجة محلية في المتصفح', 'Local Browser Engine')
-              : tool.engineLocation === 'server'
-              ? t('معالجة عبر الخادم الآمن', 'Server Engine')
-              : t('مجدولة لاحقًا', 'Scheduled')}
+            {tool.engineLocation === 'upcoming'
+              ? localizedTool.statusLabel
+              : localizedTool.engineLabel}
           </span>
           <span aria-hidden="true">·</span>
           <span className="font-mono-tabular">
@@ -832,19 +948,37 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
             {tool.iconName === 'FaviconGeneratorCustom' && (
               <FaviconGeneratorIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
             )}
+            {tool.iconName === 'CarouselSplitterCustom' && (
+              <CarouselSplitterIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'KenBurnsMotionCustom' && (
+              <KenBurnsMotionIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
             {tool.iconName === 'BoxShadowCustom' && (
               <BoxShadowIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
             )}
             {tool.iconName === 'BgPatternCustom' && (
               <BgPatternIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
             )}
-            {seoConfig ? (
+            {tool.iconName === 'NameIdSorterCustom' && (
+              <NameIdSorterIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'DuplicateComparatorCustom' && (
+              <DuplicateComparatorIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'ArabicNameSplitterCustom' && (
+              <ArabicNameSplitterIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'SheetSplitterMergerCustom' && (
+              <SheetSplitterMergerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {seoConfig && seoLocale ? (
               <p className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-                {seoLocale?.name}
+                {seoLocale.name}
               </p>
             ) : (
               <h1 className="text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
-                {t(tool.nameAr, tool.nameEn)}
+                {localizedTool.name}
               </h1>
             )}
           </div>
@@ -860,21 +994,35 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
               }`}
             >
               <Star className={`h-3.5 w-3.5 ${isFavorite(tool.id) ? 'fill-amber-400' : ''}`} />
-              <span>{isFavorite(tool.id) ? t('في المفضلة', 'Saved') : t('حفظ بالمفضلة', 'Favorite')}</span>
+              <span>{isFavorite(tool.id) ? statusLabels.favRemove : statusLabels.favSave}</span>
             </button>
             <ShareToolMenu
-              title={seoLocale ? seoLocale.name : t(tool.nameAr, tool.nameEn)}
-              shareText={t(
-                `جرّب أداة «${seoLocale ? seoLocale.name : tool.nameAr}» المجانية محلياً في المتصفح`,
-                `Try "${seoLocale ? seoLocale.name : tool.nameEn}" free directly in your browser`
-              )}
+              title={seoLocale ? seoLocale.name : localizedTool.name}
+              shareText={
+                lang === 'ar'
+                  ? `جرّب أداة «${seoLocale ? seoLocale.name : tool.nameAr}» المجانية محلياً في المتصفح`
+                  : `${seoLocale ? seoLocale.name : localizedTool.name} — ${localizedTool.shortDesc}`
+              }
               compact
               className="shrink-0"
             />
           </div>
         </div>
+        {/* Global Client-Side Privacy Badge */}
+        {tool.engineLocation === 'browser' ? (
+          <div className="mt-3.5 inline-flex max-w-full items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/8 px-3.5 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            <span>{ui.privacyBadgeFull}</span>
+          </div>
+        ) : tool.engineLocation === 'server' ? (
+          <div className="mt-3.5 inline-flex max-w-full items-center gap-2 rounded-lg border border-sky-500/25 bg-sky-500/8 px-3.5 py-2 text-xs font-semibold text-sky-700 dark:text-sky-300">
+            <Cloud className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+            <span>{ui.cloudBadgeFull}</span>
+          </div>
+        ) : null}
+
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
-          {seoLocale ? seoLocale.intro : t(tool.longDescAr, tool.longDescEn)}
+          {seoLocale ? seoLocale.intro : lang === 'ar' ? tool.longDescAr : lang === 'en' ? tool.longDescEn : localizedTool.shortDesc}
         </p>
 
         {/* Clear Structured Formats & Limits Summary Strip */}
@@ -882,7 +1030,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
               <FileCheck2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-              <span>{t('صيغ الإدخال المدعومة', 'Input Formats')}</span>
+              <span>{ui.inputFormats}</span>
             </div>
             <p className="mt-1 font-mono-tabular text-xs font-bold text-[var(--text-primary)]">
               {tool.supportedInputFormats.join(' · ')}
@@ -892,7 +1040,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
               <FileCheck2 className="h-3.5 w-3.5 text-emerald-500" />
-              <span>{t('صيغ الإخراج والتصدير', 'Output Formats')}</span>
+              <span>{ui.outputFormats}</span>
             </div>
             <p className="mt-1 font-mono-tabular text-xs font-bold text-[var(--text-primary)]">
               {tool.supportedOutputFormats.join(' · ')}
@@ -902,7 +1050,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
               <HardDrive className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-              <span>{t('الحد الأقصى لحجم الملف', 'Max File Limit')}</span>
+              <span>{ui.maxFileLimit}</span>
             </div>
             <p className="mt-1 font-mono-tabular text-xs font-bold text-[var(--text-primary)]">
               {tool.maxFileSizeMB > 0
@@ -914,20 +1062,44 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-              <span>{t('الخصوصية ومكان التنفيذ', 'Execution & Privacy')}</span>
+              <span>{ui.executionPrivacy}</span>
             </div>
             <p className="mt-1 text-xs font-bold text-[var(--text-primary)]">
               {tool.engineLocation === 'browser'
-                ? t('محلي 100% — ملفك لا يغادر جهازك', '100% Local — Zero Server Uploads')
+                ? ui.localEngine
                 : tool.engineLocation === 'server'
-                ? t('معالجة خادمية معزولة (store: false)', 'Stateless Server API (store: false)')
+                ? ui.serverEngine
                 : t('قيد الجدولة في خارطة الطريق', 'Scheduled Roadmap Tool')}
             </p>
           </div>
         </div>
       </header>
 
+      {/* Dropped File Ready Banner (shown if a workbench didn't auto-consume immediately) */}
+      {pendingDroppedFile && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--btn-primary)]/35 bg-[var(--purple-panel)]/50 px-4 py-3 text-xs">
+          <div className="flex min-w-0 items-center gap-2 font-semibold text-[var(--text-primary)]">
+            <Upload className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
+            <span className="truncate">
+              {t(
+                `الملف جاهز للرفع: ${pendingDroppedFile.name}`,
+                `Dropped file ready: ${pendingDroppedFile.name}`
+              )}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPendingDroppedFile(null)}
+            aria-label={t('إغلاق التنبيه', 'Dismiss notice')}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
       {/* Workspace / Upload Area */}
+      <div ref={workspaceRef}>
       <Suspense
         fallback={
           <div
@@ -944,9 +1116,15 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       >
         {renderWorkspace()}
       </Suspense>
+      </div>
 
       {/* Interactive Before & After Example (for active tools) */}
       <ToolBeforeAfterShowcase tool={tool} />
+
+      {/* AdSense-Ready Slot (renders nothing while ADS_ENABLED is false; hidden in AI/batch tools & print) */}
+      {!isAdExcludedTool(tool.id) && (
+        <AdSlot slotName="workspaceBottom" format="horizontal" className="mt-10" />
+      )}
 
       {seoConfig ? (
         <ToolSeoSection seoConfig={seoConfig} tool={tool} langPrefix={forcedLang} />

@@ -21,6 +21,8 @@ import {
 import { useHistory } from '../../hooks/useHistory.ts';
 import { HistoryControls } from './HistoryControls.tsx';
 import { UploadSourceMenu } from '../upload/UploadSourceMenu.tsx';
+import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
+import { consumeWorkflowHandoff } from '../../lib/workflowHandoff.ts';
 
 interface SolidBgParams {
   targetColor: RgbColor;
@@ -190,6 +192,14 @@ export function SolidBgRemoverWorkbench() {
     },
     [loadImageElement, t]
   );
+
+  useEffect(() => {
+    const workflow = consumeWorkflowHandoff('image', 'remove-solid-background');
+    if (workflow?.files[0]) {
+      void handleFilesSelected(workflow.files);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const loadBuiltInSample = useCallback(
     async (kind: 'white' | 'green') => {
@@ -708,6 +718,23 @@ export function SolidBgRemoverWorkbench() {
                 <Download className="h-3.5 w-3.5 text-[var(--accent-text)]" />
                 <span>{t('تنزيل WebP شفاف خفيف الحجم', 'Download Transparent WebP')}</span>
               </button>
+
+              {imageDims && (
+                <WorkflowHandoffBar
+                  kind="image"
+                  sourceLabel={imageName || 'cutout'}
+                  getFiles={async () => {
+                    const canvas = canvasRef.current;
+                    if (!canvas) return [];
+                    const blob = await new Promise<Blob | null>((resolve) =>
+                      canvas.toBlob((b) => resolve(b), 'image/png')
+                    );
+                    if (!blob) return [];
+                    const stem = (imageName || 'cutout').replace(/\.[^.]+$/, '');
+                    return [new File([blob], `${stem}-nobg.png`, { type: 'image/png' })];
+                  }}
+                />
+              )}
             </div>
           </div>
         </div>

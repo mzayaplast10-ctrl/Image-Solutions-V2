@@ -4,13 +4,20 @@ import {
   type SeoToolConfigEntry,
 } from '../config/seo-tools-config.ts';
 import { SECTIONS, TOOLS } from '../registry/tools.ts';
+import {
+  SUPPORTED_LANG_CODES,
+  UI_STRINGS,
+  getLanguageMeta,
+  getLocalizedSection,
+  buildLocalizedToolFaqs,
+  stripLangPrefix,
+} from '../i18n/languages.ts';
+import { getLocalizedTool } from '../i18n/toolCatalogTranslations.ts';
 import type { Language, SectionDefinition, ToolDefinition } from '../types/tools.ts';
 
-export interface HreflangPaths {
-  ar: string;
-  en: string;
+export type HreflangPaths = Record<Language, string> & {
   xDefault: string;
-}
+};
 
 export interface PageSeoPayload {
   title: string;
@@ -43,6 +50,8 @@ export function buildAbsoluteUrl(origin: string, routePath: string): string {
 export function buildHomeStructuredData(lang: Language, origin: string): Record<string, unknown> {
   const baseUrl = normalizeOrigin(origin);
   const activeToolsCount = TOOLS.filter((tool) => tool.status === 'available').length;
+  const ui = UI_STRINGS[lang];
+  const siteName = ui.brandTitle;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -50,23 +59,21 @@ export function buildHomeStructuredData(lang: Language, origin: string): Record<
         '@type': 'WebSite',
         '@id': `${baseUrl}/#website`,
         url: `${baseUrl}/`,
-        name: lang === 'ar' ? SITE_NAME_AR : SITE_NAME_EN,
-        inLanguage: lang === 'ar' ? 'ar' : 'en',
-        description:
-          lang === 'ar'
-            ? `منصة حلول الصور والملفات والنصوص — ${activeToolsCount} أداة نشطة لمعالجة الصور ومستندات PDF والملفات محليًا في متصفحك بسرعة وخصوصية.`
-            : `Image, PDF, file, and text utilities suite featuring ${activeToolsCount} active fast client-side Image, PDF, and File tools.`,
+        name: siteName,
+        inLanguage: lang,
+        description: `${ui.heroTitle} — ${activeToolsCount}. ${ui.heroSubtitle}`,
         potentialAction: {
           '@type': 'SearchAction',
-          target: `${baseUrl}/search?q={search_term_string}`,
+          target: `${baseUrl}/${lang}/search?q={search_term_string}`,
           'query-input': 'required name=search_term_string',
         },
       },
       {
         '@type': 'WebApplication',
         '@id': `${baseUrl}/#app`,
-        name: lang === 'ar' ? SITE_NAME_AR : SITE_NAME_EN,
+        name: siteName,
         url: `${baseUrl}/`,
+        inLanguage: lang,
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'All',
         offers: {
@@ -90,8 +97,9 @@ export function buildSectionStructuredData(
   const prefix = langPrefix ? `/${langPrefix}` : '';
   const sectionUrl = buildAbsoluteUrl(baseUrl, `${prefix}/sections/${section.id}`);
   const homeUrl = buildAbsoluteUrl(baseUrl, langPrefix ? `/${langPrefix}` : '/');
-  const homeLabel = lang === 'ar' ? 'الرئيسية' : 'Home';
-  const sectionName = lang === 'ar' ? section.nameAr : section.nameEn;
+  const homeLabel = UI_STRINGS[lang].homeBreadcrumb;
+  const locSection = getLocalizedSection(section, lang);
+  const sectionName = locSection.name;
 
   return {
     '@context': 'https://schema.org',
@@ -101,17 +109,18 @@ export function buildSectionStructuredData(
         '@id': `${sectionUrl}#collection`,
         url: sectionUrl,
         name: sectionName,
-        description: lang === 'ar' ? section.descriptionAr : section.descriptionEn,
-        inLanguage: lang === 'ar' ? 'ar' : 'en',
+        description: locSection.description,
+        inLanguage: lang,
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: sectionTools.length,
           itemListElement: sectionTools.map((tool, index) => {
             const seo = getSeoToolByToolId(tool.id);
+            const locTool = getLocalizedTool(tool, lang);
             return {
               '@type': 'ListItem',
               position: index + 1,
-              name: lang === 'ar' ? tool.nameAr : tool.nameEn,
+              name: locTool.name,
               url: buildAbsoluteUrl(
                 baseUrl,
                 seo ? `${prefix}/${seo.slug}` : `/tools/${tool.section}/${tool.slug}`
@@ -155,33 +164,37 @@ export function buildToolStructuredData(
   const toolUrl = buildAbsoluteUrl(baseUrl, canonicalSlugPath);
   const sectionUrl = buildAbsoluteUrl(baseUrl, `${prefix}/sections/${section.id}`);
   const homeUrl = buildAbsoluteUrl(baseUrl, langPrefix ? `/${langPrefix}` : '/');
-  const homeLabel = lang === 'ar' ? 'الرئيسية' : 'Home';
-  const sectionLabel = lang === 'ar' ? section.nameAr : section.nameEn;
-  const seoLocale = seoConfig ? (lang === 'ar' ? seoConfig.ar : seoConfig.en) : null;
-  const toolLabel = seoLocale ? seoLocale.h1 : lang === 'ar' ? tool.nameAr : tool.nameEn;
+  const homeLabel = UI_STRINGS[lang].homeBreadcrumb;
+  const sectionLabel = getLocalizedSection(section, lang).name;
+  const seoLocale =
+    seoConfig && (lang === 'ar' || lang === 'en')
+      ? lang === 'ar'
+        ? seoConfig.ar
+        : seoConfig.en
+      : null;
+  const locTool = getLocalizedTool(tool, lang);
+  const toolLabel = seoLocale ? seoLocale.h1 : locTool.name;
   const description = seoLocale
     ? seoLocale.description
     : lang === 'ar'
     ? tool.longDescAr
-    : tool.longDescEn;
+    : lang === 'en'
+    ? tool.longDescEn
+    : locTool.shortDesc;
 
-  const faqEntities = seoLocale
-    ? seoLocale.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      }))
-    : tool.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: lang === 'ar' ? faq.questionAr : faq.questionEn,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: lang === 'ar' ? faq.answerAr : faq.answerEn,
-        },
-      }));
+  const localizedFaqs =
+    seoLocale && seoLocale.faqs.length > 0
+      ? seoLocale.faqs
+      : buildLocalizedToolFaqs(tool, lang);
+
+  const faqEntities = localizedFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  }));
 
   const graph: Array<Record<string, unknown>> = [
     {
@@ -190,7 +203,7 @@ export function buildToolStructuredData(
       name: seoLocale ? seoLocale.name : toolLabel,
       headline: toolLabel,
       url: toolUrl,
-      inLanguage: lang === 'ar' ? 'ar' : 'en',
+      inLanguage: lang,
       applicationCategory:
         section.id === 'image'
           ? 'MultimediaApplication'
@@ -303,26 +316,37 @@ export function buildSitemapXml(origin: string): string {
     urls.push({ loc, lastmod, changefreq, priority });
   };
 
-  pushUrl('/', '2026-12-18', 'daily', '1.0');
-  pushUrl('/ar', '2026-12-18', 'daily', '1.0');
-  pushUrl('/en', '2026-12-18', 'daily', '1.0');
+  pushUrl('/', '2026-12-22', 'daily', '1.0');
+  for (const code of SUPPORTED_LANG_CODES) {
+    pushUrl(`/${code}`, '2026-12-22', 'daily', '1.0');
+  }
 
-  pushUrl('/ai-governance', '2026-12-18', 'monthly', '0.7');
-  pushUrl('/ar/ai-governance', '2026-12-18', 'monthly', '0.7');
-  pushUrl('/en/ai-governance', '2026-12-18', 'monthly', '0.7');
+  pushUrl('/ai-governance', '2026-12-22', 'monthly', '0.7');
+  for (const code of SUPPORTED_LANG_CODES) {
+    pushUrl(`/${code}/ai-governance`, '2026-12-22', 'monthly', '0.7');
+  }
+
+  for (const legalPath of ['/privacy-policy', '/terms-of-use', '/about-contact']) {
+    pushUrl(legalPath, '2026-12-22', 'monthly', '0.6');
+    for (const code of SUPPORTED_LANG_CODES) {
+      pushUrl(`/${code}${legalPath}`, '2026-12-22', 'monthly', '0.6');
+    }
+  }
 
   for (const section of SECTIONS) {
-    pushUrl(`/sections/${section.id}`, '2026-12-18', 'weekly', '0.9');
-    pushUrl(`/ar/sections/${section.id}`, '2026-12-18', 'weekly', '0.9');
-    pushUrl(`/en/sections/${section.id}`, '2026-12-18', 'weekly', '0.9');
+    pushUrl(`/sections/${section.id}`, '2026-12-22', 'weekly', '0.9');
+    for (const code of SUPPORTED_LANG_CODES) {
+      pushUrl(`/${code}/sections/${section.id}`, '2026-12-22', 'weekly', '0.9');
+    }
   }
 
   for (const seoEntry of SEO_TOOLS_LIST) {
     const tool = TOOLS.find((t) => t.id === seoEntry.toolId);
-    const lastmod = tool?.lastVerified || '2026-12-18';
+    const lastmod = tool?.lastVerified || '2026-12-22';
     pushUrl(`/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
-    pushUrl(`/ar/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
-    pushUrl(`/en/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
+    for (const code of SUPPORTED_LANG_CODES) {
+      pushUrl(`/${code}/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
+    }
   }
 
   for (const tool of TOOLS) {
@@ -425,9 +449,10 @@ export function applyPageSeo(payload: PageSeoPayload): void {
   }
 
   // OpenGraph
+  const langMeta = getLanguageMeta(payload.lang);
   upsertMetaTag('property', 'og:type', 'website');
   upsertMetaTag('property', 'og:site_name', siteName);
-  upsertMetaTag('property', 'og:locale', payload.lang === 'ar' ? 'ar_AR' : 'en_US');
+  upsertMetaTag('property', 'og:locale', langMeta.ogLocale);
   upsertMetaTag('property', 'og:url', canonicalUrl);
   upsertMetaTag('property', 'og:title', payload.title);
   upsertMetaTag('property', 'og:description', payload.description);
@@ -442,18 +467,23 @@ export function applyPageSeo(payload: PageSeoPayload): void {
   // Canonical
   upsertLinkTag('canonical', canonicalUrl);
 
-  // Hreflang alternate tags (ar, en, x-default)
-  const cleanBase = payload.canonicalPath.replace(/^\/(ar|en)(?=\/|$)/, '') || '/';
-  const hreflangPaths = payload.hreflangPaths ?? {
-    ar: cleanBase === '/' ? '/ar' : `/ar${cleanBase}`,
-    en: cleanBase === '/' ? '/en' : `/en${cleanBase}`,
-    xDefault: cleanBase,
+  // Hreflang alternate tags for all 15 supported global languages + x-default
+  const cleanBase = stripLangPrefix(payload.canonicalPath);
+  const buildDefaultHreflang = (): HreflangPaths => {
+    const map = {} as HreflangPaths;
+    for (const code of SUPPORTED_LANG_CODES) {
+      map[code] = cleanBase === '/' ? `/${code}` : `/${code}${cleanBase}`;
+    }
+    map.xDefault = cleanBase;
+    return map;
   };
+  const hreflangPaths = payload.hreflangPaths ?? buildDefaultHreflang();
   if (payload.robots?.includes('noindex')) {
     removeManagedHreflangTags();
   } else {
-    upsertHreflangTag('ar', buildAbsoluteUrl(origin, hreflangPaths.ar));
-    upsertHreflangTag('en', buildAbsoluteUrl(origin, hreflangPaths.en));
+    for (const code of SUPPORTED_LANG_CODES) {
+      upsertHreflangTag(code, buildAbsoluteUrl(origin, hreflangPaths[code]));
+    }
     upsertHreflangTag('x-default', buildAbsoluteUrl(origin, hreflangPaths.xDefault));
   }
 

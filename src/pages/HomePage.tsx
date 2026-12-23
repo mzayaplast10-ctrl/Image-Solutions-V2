@@ -2,12 +2,20 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock, FileSpreadsheet, FileText, FolderKanban, Image, Star, Type, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
+import { GlobalDropOverlay } from '../components/home/GlobalDropOverlay.tsx';
 import { HeroPrismBackdrop } from '../components/home/HeroPrismBackdrop.tsx';
 import { HomeAmbientGlow } from '../components/home/HomeAmbientGlow.tsx';
 import { ColorDesignSectionIcon } from '../components/icons/ColorDesignIcons.tsx';
 import { SearchBox } from '../components/search/SearchBox.tsx';
 import { ToolCard } from '../components/tools/ToolCard.tsx';
 import { getToolSeoHref } from '../config/seo-tools-config.ts';
+import { AdSlot } from '../components/ads/AdSlot.tsx';
+import { getLocalizedSection } from '../i18n/languages.ts';
+import {
+  getLocalizedCategory,
+  getLocalizedTool,
+  TOOL_STATUS_LABELS,
+} from '../i18n/toolCatalogTranslations.ts';
 import { applyPageSeo, buildHomeStructuredData } from '../lib/seo.ts';
 import { SECTIONS, TOOLS } from '../registry/tools.ts';
 import type { Language, SectionId } from '../types/tools.ts';
@@ -21,9 +29,15 @@ const SECTION_ICONS = {
   'color-design': ColorDesignSectionIcon,
 };
 
-const INITIAL_VISIBLE_COUNT = 26;
+const INITIAL_VISIBLE_COUNT = 32;
 
 const FEATURED_TOOL_ORDER = [
+  'excel-sheet-splitter-merger',
+  'arabic-name-splitter-normalizer',
+  'excel-duplicate-detector-comparator',
+  'smart-name-national-id-sorter',
+  'seamless-carousel-splitter',
+  '3d-ken-burns-motion-photo',
   'resize-image',
   'compress-image',
   'convert-image',
@@ -61,6 +75,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
     lang,
     setLang,
     t,
+    ui,
     favoriteToolIds,
     recentToolIds,
     toggleFavorite,
@@ -83,21 +98,14 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
     if (typeof window === 'undefined') return;
     const effectiveLang = forcedLang ?? lang;
     applyPageSeo({
-      title: t(
-        'Image Solutions – حلول الصور | منصة حلول الصور والمستندات والملفات والنصوص',
-        'Image Solutions — Image, PDF, File & Text Solutions'
-      ),
-      description: t(
-        'منصة Image Solutions – حلول الصور: تحرير الصور، القص، الضغط، التحويل الشامل، المعالجة الجماعية، استوديو التصميم وتوليد الصور بالذكاء الاصطناعي.',
-        'All-in-one client-side Image, PDF, file, and text platform: resize, crop, compress, batch process, design templates, and generate 4K AI images.'
-      ),
+      title: `${ui.brandTitle} — ${ui.heroTitle}`,
+      description: ui.heroSubtitle,
       canonicalPath: forcedLang ? `/${forcedLang}` : '/',
-      hreflangPaths: { ar: '/ar', en: '/en', xDefault: '/' },
       lang: effectiveLang,
       robots: 'index, follow',
       structuredData: buildHomeStructuredData(effectiveLang, window.location.origin),
     });
-  }, [forcedLang, lang, t]);
+  }, [forcedLang, lang, ui]);
 
   const activeTools = useMemo(() => {
     const seen = new Set<string>();
@@ -165,32 +173,27 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
 
   return (
     <div>
+      <GlobalDropOverlay forcedLang={forcedLang} />
       {/* Hero Section */}
       <section
         ref={heroSectionRef}
         className="hero-surface relative isolate overflow-hidden border-b border-[var(--border-subtle)]"
       >
         <HeroPrismBackdrop hostRef={heroSectionRef} />
-        <div className="relative z-10 mx-auto max-w-[1280px] px-4 py-12 md:px-8 md:py-16">
-          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto max-w-[1280px] px-4 py-10 md:px-8 md:py-14">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="flex flex-col justify-center lg:col-span-7">
               <p className="text-sm font-semibold text-[var(--accent-text)]">
-                {t('منصة أدوات احترافية موحدة · معالجة محلية سريعة', 'Unified Tools Platform · Fast Local Processing')}
+                {ui.heroEyebrow}
               </p>
               <h1
                 className="mt-3 font-bold tracking-tight text-[var(--text-primary)]"
                 style={{ fontSize: 'clamp(2.1rem, 4vw, 3.5rem)', lineHeight: 1.15, textWrap: 'balance' }}
               >
-                {t(
-                  'كل حلول الصور والمستندات والملفات وExcel في مساحة عمل واحدة',
-                  'Every Image, PDF, File, Text & Excel Solution in One Workspace'
-                )}
+                {ui.heroTitle}
               </h1>
               <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-[var(--text-secondary)]">
-                {t(
-                  'ابدأ الآن بقسم حلول الصور الكامل: تغيير الحجم، القص التفاعلي، الضغط، تحويل الصيغ، المعالجة الجماعية، وتوليد الصور بدقة تصل إلى 4K.',
-                  'Start immediately with Image Solutions: precision resize, 8-handle crop, compression, format conversion, batch queue, and 4K AI generation.'
-                )}
+                {ui.heroSubtitle}
               </p>
 
               {/* Global Search Engine */}
@@ -203,32 +206,32 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                   to={forcedLang ? `/${forcedLang}/resize-image` : '/resize-image'}
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-lg brand-gradient px-6 py-2.5 text-sm font-bold text-white hover:opacity-90"
                 >
-                  <span>{t('افتح محرر الصور الآن', 'Launch Image Workbench')}</span>
+                  <span>{ui.heroPrimaryCta}</span>
                   <ArrowIcon className="h-4 w-4" />
                 </Link>
                 <Link
                   to={forcedLang ? `/${forcedLang}/ai-image-generator` : '/ai-image-generator'}
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
                 >
-                  <span>{t('توليد صور 1K / 2K / 4K', 'Generate 1K / 2K / 4K AI Images')}</span>
+                  <span>{ui.heroSecondaryCta}</span>
                 </Link>
               </div>
             </div>
 
             {/* Hero Media Frame */}
             <div className="lg:col-span-5">
-              <div className="h-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-contrast)]">
+              <div className="relative w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-contrast)] shadow-[0_12px_32px_-18px_rgba(0,0,0,0.22)] aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4.6] min-h-[280px] sm:min-h-[340px] lg:min-h-[420px]">
                 {!heroImgFailed ? (
                   <img
                     src="/src/assets/images/hero_madymax_studio_1797357889781.jpg"
                     alt={t('استوديو معالجة الصور والأدوات في Image Solutions – حلول الصور', 'Image Solutions digital media workspace')}
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgFailed(true)}
-                    className="h-full min-h-[260px] w-full object-cover"
+                    className="h-full w-full object-cover object-center"
                   />
                 ) : (
-                  <div className="flex h-full min-h-[260px] items-center justify-center p-8 text-center">
-                    <p className="text-lg font-bold text-[var(--text-primary)]">{t('Image Solutions – حلول الصور', 'Image Solutions')}</p>
+                  <div className="flex h-full w-full items-center justify-center p-8 text-center">
+                    <p className="text-lg font-bold text-[var(--text-primary)]">{ui.brandTitle}</p>
                   </div>
                 )}
               </div>
@@ -254,14 +257,16 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
                     <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
-                    <span>{t('المفضلة', 'Favorites')}</span>
+                    <span>{ui.favorites}</span>
                     <span className="font-mono-tabular text-xs font-semibold text-[var(--text-secondary)]">
                       ({favoriteTools.length})
                     </span>
                   </h2>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {favoriteTools.map((tool) => (
+                  {favoriteTools.map((tool) => {
+                    const localizedTool = getLocalizedTool(tool, lang);
+                    return (
                     <div
                       key={tool.id}
                       className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] ps-2.5 pe-1 py-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--btn-primary)]"
@@ -270,18 +275,19 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                         to={getToolSeoHref(tool, forcedLang)}
                         className="hover:text-[var(--accent-text)]"
                       >
-                        {t(tool.nameAr, tool.nameEn)}
+                        {localizedTool.name}
                       </Link>
                       <button
                         type="button"
                         onClick={() => toggleFavorite(tool.id)}
-                        aria-label={t(`إزالة ${tool.nameAr} من المفضلة`, `Remove ${tool.nameEn} from favorites`)}
+                        aria-label={TOOL_STATUS_LABELS[lang].favRemoveAria(localizedTool.name)}
                         className="rounded p-0.5 text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-amber-400 cursor-pointer"
                       >
                         <X className="h-3 w-3" />
                       </button>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -291,14 +297,14 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
                     <Clock className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
-                    <span>{t('المستخدمة مؤخراً', 'Recently Used')}</span>
+                    <span>{ui.recentlyUsed}</span>
                   </h2>
                   <button
                     type="button"
                     onClick={clearRecentTools}
                     className="text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer"
                   >
-                    {t('مسح السجل', 'Clear')}
+                    {ui.clearHistory}
                   </button>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -308,7 +314,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                       to={getToolSeoHref(tool, forcedLang)}
                       className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--btn-primary)] hover:text-[var(--accent-text)]"
                     >
-                      {t(tool.nameAr, tool.nameEn)}
+                      {getLocalizedTool(tool, lang).name}
                     </Link>
                   ))}
                 </div>
@@ -323,13 +329,10 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-              {t('الأقسام الستة الرئيسية للمنصة', 'Six Core Platform Divisions')}
+              {ui.divisionsHeading}
             </h2>
             <p className="mt-2 text-base text-[var(--text-secondary)]">
-              {t(
-                'كل قسم يمتلك صفحته المستقلة وأدواته المتخصصة ومساحة العمل الملائمة لنوع الملف.',
-                'Each division has its own dedicated hub, specialized tools, and file-native workspace.'
-              )}
+              {ui.divisionsSubheading}
             </p>
           </div>
         </div>
@@ -338,7 +341,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
           {SECTIONS.map((sec, index) => {
             const Icon = SECTION_ICONS[sec.id];
             const isColorDesign = sec.id === 'color-design';
-            const isActiveDivision = true;
+            const secLocalized = getLocalizedSection(sec, lang);
             return (
               <Link
                 key={sec.id}
@@ -350,11 +353,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                   event.currentTarget.style.setProperty('--card-mx', `${x.toFixed(1)}px`);
                   event.currentTarget.style.setProperty('--card-my', `${y.toFixed(1)}px`);
                 }}
-                className={`section-card-glow group flex flex-col justify-between rounded-xl border p-6 ${
-                  isActiveDivision
-                    ? 'border-[var(--btn-primary)] bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)]'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-text)] hover:bg-[var(--bg-elevated)]'
-                }`}
+                className="section-card-glow group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[var(--btn-primary)]/45 hover:bg-[var(--bg-elevated)]"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -371,19 +370,19 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                   </div>
 
                   <div className="mt-4 text-xs font-semibold text-[var(--accent-text)]">
-                    {t(sec.stageLabelAr, sec.stageLabelEn)}
+                    {secLocalized.stageLabel ?? t(sec.stageLabelAr, sec.stageLabelEn)}
                   </div>
 
                   <h3 className="mt-1.5 text-xl font-bold text-[var(--text-primary)]">
-                    {t(sec.nameAr, sec.nameEn)}
+                    {secLocalized.name}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {t(sec.descriptionAr, sec.descriptionEn)}
+                    {secLocalized.description}
                   </p>
                 </div>
 
                 <div className="mt-5 flex items-center gap-2 text-sm font-bold text-[var(--accent-text)]">
-                  <span>{t('تصفح القسم', 'Explore Division')}</span>
+                  <span>{ui.exploreDivision}</span>
                   <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </div>
               </Link>
@@ -392,39 +391,37 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         </div>
       </section>
 
+      {/* AdSense-Ready Slot between divisions and tools catalog (renders nothing while ADS_ENABLED is false) */}
+      <AdSlot
+        slotName="homeBetweenSections"
+        format="horizontal"
+        className="max-w-[1280px] px-4 pt-12 md:px-8"
+      />
+
       {/* Active Platform Solutions Catalog (Featured 12 + Filter & Show More) */}
       <section id="tools-catalog" className="mx-auto max-w-[1280px] px-4 pt-16 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
               {activeDivision === 'all' && activeCategory === 'all' && visibleCount === INITIAL_VISIBLE_COUNT
-                ? t(
-                    `أبرز الأدوات في المنصة (${activeTools.length} أداة نشطة)`,
-                    `Featured Platform Tools (${activeTools.length} Active)`
-                  )
-                : t(
-                    `الأدوات المطابقة (${filteredTools.length} أداة)`,
-                    `Matching Tools (${filteredTools.length})`
-                  )}
+                ? ui.catalogTitle(activeTools.length)
+                : ui.catalogTitle(filteredTools.length)}
             </h2>
             <p className="mt-2 text-base text-[var(--text-secondary)]">
-              {t(
-                'جميع هذه الأدوات تعمل فعليًا الآن وتفتح في مساحة عمل تفاعلية فورية مع رابط سيو مخصص.',
-                'Every tool listed below runs live inside an interactive workbench with its own dedicated SEO route.'
-              )}
+              {ui.catalogSubtitle}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                { id: 'all', ar: `الكل (${activeTools.length})`, en: `All (${activeTools.length})` },
-                { id: 'image', ar: `الصور (${imageCount})`, en: `Images (${imageCount})` },
-                { id: 'pdf', ar: `PDF (${pdfCount})`, en: `PDF (${pdfCount})` },
-                { id: 'file', ar: `الملفات (${fileCount})`, en: `Files (${fileCount})` },
-                { id: 'text', ar: `النصوص (${textCount})`, en: `Text (${textCount})` },
-                { id: 'excel', ar: `Excel (${excelCount})`, en: `Excel (${excelCount})` },
-                { id: 'color-design', ar: `الألوان والتصميم (${colorDesignCount})`, en: `Color & Design (${colorDesignCount})` },
+                { id: 'all', label: ui.allLabel(activeTools.length) },
+                { id: 'image', label: `${ui.navImage} (${imageCount})` },
+                { id: 'pdf', label: `${ui.navPdf} (${pdfCount})` },
+                { id: 'file', label: `${ui.navFiles} (${fileCount})` },
+                { id: 'text', label: `${ui.navText} (${textCount})` },
+                { id: 'excel', label: `${ui.navExcel} (${excelCount})` },
+                { id: 'color-design', label: `${ui.navColors} (${colorDesignCount})` },
               ] as const
             ).map((div) => (
               <button
@@ -441,7 +438,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                     : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                 }`}
               >
-                {t(div.ar, div.en)}
+                {div.label}
               </button>
             ))}
           </div>
@@ -461,7 +458,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                   : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
               }`}
             >
-              {t('كل التصنيفات', 'All Categories')}
+              {ui.allCategories}
             </button>
             {categories.map((cat) => (
               <button
@@ -477,7 +474,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                     : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                 }`}
               >
-                {t(cat.ar, cat.en)}
+                {getLocalizedCategory(cat.ar, cat.en, lang)}
               </button>
             ))}
           </div>
@@ -493,10 +490,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
         {filteredTools.length > INITIAL_VISIBLE_COUNT && (
           <div className="mt-8 flex flex-col items-center gap-3">
             <p className="font-mono-tabular text-xs text-[var(--text-secondary)]">
-              {t(
-                `عرض ${visibleTools.length} من أصل ${filteredTools.length} أداة`,
-                `Showing ${visibleTools.length} of ${filteredTools.length} tools`
-              )}
+              {ui.showingCount(visibleTools.length, filteredTools.length)}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {remainingCount > 0 && (
@@ -509,10 +503,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                   }
                   className="inline-flex min-h-[42px] items-center justify-center rounded-lg brand-gradient px-6 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90"
                 >
-                  {t(
-                    `عرض المزيد (${Math.min(remainingCount, INITIAL_VISIBLE_COUNT)} إضافية)`,
-                    `Show More (+${Math.min(remainingCount, INITIAL_VISIBLE_COUNT)})`
-                  )}
+                  {ui.showMore(Math.min(remainingCount, INITIAL_VISIBLE_COUNT))}
                 </button>
               )}
               {visibleCount > INITIAL_VISIBLE_COUNT && (
@@ -521,7 +512,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
                   onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
                   className="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
                 >
-                  {t('عرض أقل', 'Show Less')}
+                  {ui.showLess}
                 </button>
               )}
             </div>

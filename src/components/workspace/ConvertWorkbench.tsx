@@ -121,6 +121,7 @@ export function ConvertWorkbench({
   const [activeResult, setActiveResult] = useState<UniversalConvertResult | null>(null);
   const [isConverting, setIsConverting] = useState<boolean>(false);
   const [isBatchZipping, setIsBatchZipping] = useState<boolean>(false);
+  const [zipProgressMap, setZipProgressMap] = useState<Record<string, number>>({});
   const [isExtractingFrames, setIsExtractingFrames] = useState<boolean>(false);
   const [frameExtractFmt, setFrameExtractFmt] = useState<'png' | 'jpg' | 'webp'>('png');
   const [customOutputName, setCustomOutputName] = useState<string>('');
@@ -475,12 +476,16 @@ export function ConvertWorkbench({
     if (queue.length === 0 || isBatchZipping) return;
     setIsBatchZipping(true);
     setErrorMsg(null);
+    const initialProgress: Record<string, number> = {};
+    for (const q of queue) initialProgress[q.id] = 0;
+    setZipProgressMap(initialProgress);
     try {
       const zipEntries: ZipEntryInput[] = [];
       const wNum = Number(customWidth);
       const hNum = Number(customHeight);
 
       for (const item of queue) {
+        setZipProgressMap((prev) => ({ ...prev, [item.id]: 35 }));
         const res = await convertDecodedImage(item.source, {
           targetFormat,
           quality,
@@ -492,10 +497,16 @@ export function ConvertWorkbench({
           icoSizes,
           selectedFrameIndex: 0,
         });
+        setZipProgressMap((prev) => ({ ...prev, [item.id]: 80 }));
+        // Preserve original filename stem with target extension
+        const stem = item.source.baseName.replace(/[/\\:*?"<>|]/g, '-');
+        const extMatch = res.outputFileName.match(/\.([^.]+)$/);
+        const ext = extMatch ? extMatch[1] : activeTargetInfo.ext;
         zipEntries.push({
-          name: res.outputFileName,
+          name: `${stem}.${ext}`,
           data: new Uint8Array(await res.blob.arrayBuffer()),
         });
+        setZipProgressMap((prev) => ({ ...prev, [item.id]: 100 }));
       }
       const zipBlob = buildZipBlob(zipEntries);
       downloadBlob(zipBlob, `image-solutions-converted-${targetFormat}.zip`);
@@ -600,7 +611,7 @@ export function ConvertWorkbench({
                 <Archive className="h-4 w-4" />
                 {isBatchZipping
                   ? t('جارٍ التجميع...', 'Zipping...')
-                  : t(`تنزيل الكل ZIP (${queue.length})`, `Download All ZIP (${queue.length})`)}
+                  : t(`تحميل الكل في ملف ZIP (${queue.length})`, `Download All as ZIP (${queue.length})`)}
               </button>
             )}
 
@@ -789,6 +800,16 @@ export function ConvertWorkbench({
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
+                      {typeof zipProgressMap[item.id] === 'number' && (
+                        <div className="w-12 h-1.5 overflow-hidden rounded-full bg-[var(--bg-elevated)]" title={`${zipProgressMap[item.id]}%`}>
+                          <div
+                            className={`h-full transition-all duration-200 ${
+                              zipProgressMap[item.id] === 100 ? 'bg-emerald-500' : 'brand-gradient'
+                            }`}
+                            style={{ width: `${zipProgressMap[item.id]}%` }}
+                          />
+                        </div>
+                      )}
                     </div>
                   );
                 })}

@@ -35,7 +35,6 @@ export function SearchPage({ forcedLang }: SearchPageProps = {}) {
         'Search all Arabic and English Image, PDF, file, and text tools in one unified directory.'
       ),
       canonicalPath: forcedLang ? `/${forcedLang}/search` : '/search',
-      hreflangPaths: { ar: '/ar/search', en: '/en/search', xDefault: '/search' },
       lang: effectiveLang,
       robots: query.trim() ? 'noindex, follow' : 'index, follow',
     });

@@ -28,6 +28,8 @@ import {
 } from '../../lib/jsonToolEngine.ts';
 import { useHistory } from '../../hooks/useHistory.ts';
 import { HistoryControls } from './HistoryControls.tsx';
+import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
+import { textToDataFile } from '../../lib/workflowHandoff.ts';
 
 function JsonTreeNode({
   name,
@@ -385,6 +387,7 @@ export function JsonToolWorkbench() {
 
       {/* Validation Status Banner */}
       {validation.ok ? (
+        <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs">
           <div className="flex items-center gap-2 font-bold text-emerald-500">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -411,6 +414,16 @@ export function JsonToolWorkbench() {
               <strong className="text-[var(--text-primary)]">{validation.stats.maxDepth}</strong>
             </span>
           </div>
+        </div>
+        {rawInput.trim() && (
+          <WorkflowHandoffBar
+            kind="data"
+            sourceLabel="formatted-data.json"
+            getFiles={() => [
+              textToDataFile(rawInput, 'formatted-data.json', 'application/json;charset=utf-8'),
+            ]}
+          />
+        )}
         </div>
       ) : (
         <div

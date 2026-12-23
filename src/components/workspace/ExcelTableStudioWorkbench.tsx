@@ -209,7 +209,7 @@ export function ExcelTableStudioWorkbench() {
   const { lang, t } = useApp();
 
   const initialSheets = useMemo<SheetEntry[]>(
-    () => [{ id: 'sheet-init-1', state: createDefaultExcelTableState(lang) }],
+    () => [{ id: 'sheet-init-1', state: createDefaultExcelTableState(lang === 'ar' ? 'ar' : 'en') }],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
@@ -1138,7 +1138,7 @@ export function ExcelTableStudioWorkbench() {
     if (editingCell) commitInlineEdit();
     const newId = createSheetId();
     const newNum = sheets.length + 1;
-    const blank = createBlankExcelSheetState(lang, newNum, state.direction);
+    const blank = createBlankExcelSheetState(lang === 'ar' ? 'ar' : 'en', newNum, state.direction);
     setSheets((prev) => [...prev, { id: newId, state: blank }], { immediate: true });
     setActiveSheetId(newId);
     setSelection({ startR: 0, startC: 0, endR: 0, endC: 0 });
@@ -1380,7 +1380,7 @@ export function ExcelTableStudioWorkbench() {
 
   const handleReset = () => {
     const freshId = createSheetId();
-    const fresh: SheetEntry[] = [{ id: freshId, state: createDefaultExcelTableState(lang) }];
+    const fresh: SheetEntry[] = [{ id: freshId, state: createDefaultExcelTableState(lang === 'ar' ? 'ar' : 'en') }];
     resetSheets(fresh);
     setActiveSheetId(freshId);
     setEditingCell(null);
@@ -1645,8 +1645,8 @@ export function ExcelTableStudioWorkbench() {
 
   return (
     <div className="space-y-4">
-      {/* Compact Single-Row Top Action Bar */}
-      <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2">
+      {/* Compact Sticky Top Action Bar */}
+      <div className="sticky top-0 z-40 flex flex-wrap xl:flex-nowrap items-center justify-between gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-2.5 py-2 shadow-sm backdrop-blur-md">
         {/* Left Group: Sheet Identity, Direction, Gridlines, Dimensions */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
           <label

@@ -74,7 +74,7 @@ export function TearOffFlyerWorkbench() {
   const [isExporting, setIsExporting] = useState<'png' | 'pdf' | null>(null);
   const [lastExportInfo, setLastExportInfo] = useState<{ label: string; bytes: number } | null>(null);
 
-  const initialFlyer = createDefaultFlyerState(lang);
+  const initialFlyer = createDefaultFlyerState(lang === 'ar' ? 'ar' : 'en');
   const {
     state: flyer,
     set: setFlyer,

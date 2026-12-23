@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
+  Archive,
   CheckCircle2,
   Crop,
   Download,
@@ -13,12 +14,14 @@ import {
   ShieldCheck,
   Sparkles,
   Stamp,
+  Trash2,
   Upload,
   Wrench,
 } from 'lucide-react';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { useApp } from '../../context/AppContext.tsx';
 import { formatBytes } from '../../lib/imageEngine.ts';
+import { buildZipBlob, type ZipEntryInput } from '../../lib/zipArchive.ts';
 import { consumeWorkflowHandoff, uint8ArrayToPdfFile } from '../../lib/workflowHandoff.ts';
 import { WorkflowHandoffBar } from './WorkflowHandoffBar.tsx';
 import { runPdfCompressionAndOrganizeBrowser } from '../../lib/pdfOptimizeBrowser.ts';
@@ -199,6 +202,20 @@ export function PdfOptimizeWorkbench({ initialTab = 'compress' }: PdfOptimizeWor
   const [outputReport, setOutputReport] = useState<PdfOptimizationReport | null>(null);
   const [usedRasterPass, setUsedRasterPass] = useState(false);
   const [outputThumbs, setOutputThumbs] = useState<Record<number, string>>({});
+
+  // ---------------- BATCH MULTI-PDF QUEUE ----------------
+  type BatchPdfItem = {
+    id: string;
+    file: File;
+    status: 'pending' | 'processing' | 'done' | 'error';
+    progress: number;
+    outputBytes?: Uint8Array;
+    outputSize?: number;
+    error?: string;
+  };
+  const [batchItems, setBatchItems] = useState<BatchPdfItem[]>([]);
+  const [isBatchRunning, setIsBatchRunning] = useState(false);
+  const [isBatchZipping, setIsBatchZipping] = useState(false);
 
   // ---------------- COMPRESSION & CLEANUP CONTROLS ----------------
   const [compressionLevel, setCompressionLevel] = useState<PdfCompressionLevel>('structural');
@@ -442,6 +459,147 @@ export function PdfOptimizeWorkbench({ initialTab = 'compress' }: PdfOptimizeWor
     return `${base}-optimized.pdf`;
   };
 
+  const handleAddMultiplePdfs = useCallback(
+    (files: File[]) => {
+      const pdfs = files.filter(
+        (f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+      );
+      if (pdfs.length === 0) {
+        setErrorMsg(t('يرجى اختيار ملفات PDF صالحة.', 'Please select valid .pdf files.'));
+        return;
+      }
+      if (pdfs.length === 1 && batchItems.length === 0) {
+        void loadPdfFile(pdfs[0]);
+        return;
+      }
+      setErrorMsg(null);
+      const next: BatchPdfItem[] = pdfs.map((file, idx) => ({
+        id: `pdf-batch-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+        file,
+        status: 'pending',
+        progress: 0,
+      }));
+      setBatchItems((prev) => [...prev, ...next]);
+    },
+    [batchItems.length, loadPdfFile, t]
+  );
+
+  const handleRunBatchCompress = async () => {
+    if (isBatchRunning || batchItems.length === 0) return;
+    setIsBatchRunning(true);
+    setErrorMsg(null);
+    for (const item of batchItems) {
+      if (item.status === 'done') continue;
+      setBatchItems((prev) =>
+        prev.map((row) => (row.id === item.id ? { ...row, status: 'processing', progress: 25, error: undefined } : row))
+      );
+      try {
+        const buf = await item.file.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        setBatchItems((prev) =>
+          prev.map((row) => (row.id === item.id ? { ...row, progress: 55 } : row))
+        );
+        const result = await runPdfCompressionAndOrganizeBrowser({
+          sourceBytes: bytes,
+          baseName: item.file.name,
+          compressionLevel,
+          optimizeOptions: {
+            removeBlankPages,
+            flattenForms,
+            repairStructure,
+            marginCrop: {
+              topPt: mmToPdfPoints(cropTopMm),
+              rightPt: mmToPdfPoints(cropRightMm),
+              bottomPt: mmToPdfPoints(cropBottomMm),
+              leftPt: mmToPdfPoints(cropLeftMm),
+            },
+            pageNumbers: {
+              enabled: numEnabled,
+              position: numPosition,
+              template: numTemplate,
+              startPage: numStartPage,
+              fontSize: numFontSize,
+              colorHex: numColor,
+            },
+            headerFooter: {
+              enabled: hfEnabled,
+              headerText,
+              footerText,
+              fontSize: hfFontSize,
+              colorHex: hfColor,
+            },
+            watermark: {
+              enabled: wmEnabled,
+              kind: wmKind,
+              text: wmText,
+              fontSize: wmFontSize,
+              colorHex: wmColor,
+              opacity: wmOpacity,
+              angleDeg: wmAngle,
+              tiled: wmTiled,
+              imageBytes: wmImageBytes,
+              imageMimeType: wmImageMime,
+              imageWidthFraction: wmImageFraction,
+            },
+          },
+        });
+        setBatchItems((prev) =>
+          prev.map((row) =>
+            row.id === item.id
+              ? { ...row, status: 'done', progress: 100, outputBytes: result.bytes, outputSize: result.bytes.byteLength }
+              : row
+          )
+        );
+      } catch (err) {
+        setBatchItems((prev) =>
+          prev.map((row) =>
+            row.id === item.id
+              ? {
+                  ...row,
+                  status: 'error',
+                  progress: 100,
+                  error: err instanceof Error ? err.message : t('فشلت المعالجة', 'Failed'),
+                }
+              : row
+          )
+        );
+      }
+    }
+    setIsBatchRunning(false);
+  };
+
+  const handleDownloadBatchZip = () => {
+    const done = batchItems.filter((item) => item.status === 'done' && item.outputBytes);
+    if (done.length === 0 || isBatchZipping) return;
+    setIsBatchZipping(true);
+    try {
+      const usedNames = new Set<string>();
+      const entries: ZipEntryInput[] = done.map((item) => {
+        const cleanBase = item.file.name.replace(/[/\\:*?"<>|]/g, '-');
+        const safeName = cleanBase.toLowerCase().endsWith('.pdf') ? cleanBase : `${cleanBase}.pdf`;
+        let finalName = safeName;
+        let counter = 2;
+        while (usedNames.has(finalName)) {
+          finalName = safeName.replace(/\.pdf$/i, `-${counter}.pdf`);
+          counter += 1;
+        }
+        usedNames.add(finalName);
+        return { name: finalName, data: item.outputBytes! };
+      });
+      const blob = buildZipBlob(entries);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'image-solutions-compressed-pdfs.zip';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } finally {
+      setIsBatchZipping(false);
+    }
+  };
+
   return (
     <section
       aria-label={t('مساحة ضغط وتنظيم PDF', 'PDF Optimize & Stamp Workbench')}
@@ -450,11 +608,12 @@ export function PdfOptimizeWorkbench({ initialTab = 'compress' }: PdfOptimizeWor
       <input
         ref={pdfInputRef}
         type="file"
+        multiple
         accept=".pdf,application/pdf"
         className="hidden"
         onChange={(e) => {
           const files = e.target.files ? Array.from(e.target.files) : [];
-          if (files[0]) void loadPdfFile(files[0]);
+          if (files.length > 0) handleAddMultiplePdfs(files);
           e.target.value = '';
         }}
       />
@@ -534,6 +693,124 @@ export function PdfOptimizeWorkbench({ initialTab = 'compress' }: PdfOptimizeWor
         </div>
       )}
 
+      {/* Multi-PDF Batch Queue Panel */}
+      {batchItems.length > 0 && (
+        <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                {t(
+                  `المعالجة الجماعية لملفات PDF (${batchItems.length} ملفات)`,
+                  `Batch PDF Queue (${batchItems.length} files)`
+                )}
+              </h3>
+              <p className="text-[11px] text-[var(--text-secondary)]">
+                {t(
+                  'تُعالج الملفات محلياً واحداً تلو الآخر مع الحفاظ على الأسماء الأصلية داخل ملف ZIP.',
+                  'Processed locally one by one while preserving original filenames inside the ZIP.'
+                )}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={isBatchRunning}
+                onClick={() => void handleRunBatchCompress()}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg brand-gradient px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50 cursor-pointer"
+              >
+                {isBatchRunning ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Minimize2 className="h-3.5 w-3.5" />}
+                <span>{t('ضغط الكل الآن', 'Compress All')}</span>
+              </button>
+              {batchItems.some((item) => item.status === 'done') && (
+                <button
+                  type="button"
+                  disabled={isBatchZipping || isBatchRunning}
+                  onClick={handleDownloadBatchZip}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--btn-primary)] bg-[var(--purple-panel)]/35 px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--purple-panel)] disabled:opacity-50 cursor-pointer"
+                >
+                  <Archive className="h-3.5 w-3.5 text-[var(--accent-text)]" />
+                  <span>
+                    {isBatchZipping
+                      ? t('جارٍ التجميع...', 'Zipping...')
+                      : t(
+                          `تحميل الكل في ملف ZIP (${batchItems.filter((i) => i.status === 'done').length})`,
+                          `Download All as ZIP (${batchItems.filter((i) => i.status === 'done').length})`
+                        )}
+                  </span>
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={isBatchRunning}
+                onClick={() => setBatchItems([])}
+                className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-secondary)] hover:text-red-400 cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>{t('تفريغ', 'Clear')}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="max-h-[280px] space-y-2 overflow-y-auto pe-1">
+            {batchItems.map((item) => {
+              const savedPct =
+                item.outputSize && item.file.size > 0
+                  ? Math.round(((item.file.size - item.outputSize) / item.file.size) * 100)
+                  : null;
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="truncate font-semibold text-[var(--text-primary)] max-w-[60%]">
+                      {item.file.name}
+                    </span>
+                    <div className="flex items-center gap-2 font-mono-tabular">
+                      <span className="text-[var(--text-secondary)]">{formatBytes(item.file.size)}</span>
+                      {typeof item.outputSize === 'number' && (
+                        <>
+                          <span>→</span>
+                          <span className="font-bold text-emerald-500">{formatBytes(item.outputSize)}</span>
+                          {savedPct !== null && savedPct > 0 && (
+                            <span className="text-emerald-500">(-{savedPct}%)</span>
+                          )}
+                        </>
+                      )}
+                      {item.status === 'done' && item.outputBytes && (
+                        <button
+                          type="button"
+                          onClick={() => triggerBytesDownload(item.outputBytes!, 'application/pdf', item.file.name)}
+                          className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-text)] hover:bg-[var(--bg-elevated)] cursor-pointer"
+                        >
+                          <Download className="h-3 w-3" />
+                          <span>PDF</span>
+                        </button>
+                      )}
+                      {item.status === 'error' && (
+                        <span className="text-red-400">{item.error || t('فشل', 'Error')}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                    <div
+                      className={`h-full transition-all duration-300 ${
+                        item.status === 'done'
+                          ? 'bg-emerald-500'
+                          : item.status === 'error'
+                          ? 'bg-red-500'
+                          : 'brand-gradient'
+                      }`}
+                      style={{ width: `${item.progress}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Empty State */}
       {!sourceBytes ? (
         <div
@@ -545,8 +822,8 @@ export function PdfOptimizeWorkbench({ initialTab = 'compress' }: PdfOptimizeWor
           onDrop={(e) => {
             e.preventDefault();
             setIsDragOver(false);
-            const f = e.dataTransfer.files[0];
-            if (f) void loadPdfFile(f);
+            const dropped = Array.from(e.dataTransfer.files);
+            if (dropped.length > 0) handleAddMultiplePdfs(dropped);
           }}
           className={`mt-5 flex min-h-[290px] flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
             isDragOver
@@ -556,7 +833,7 @@ export function PdfOptimizeWorkbench({ initialTab = 'compress' }: PdfOptimizeWor
         >
           <Minimize2 className="h-12 w-12 text-[var(--accent-text)]" />
           <h2 className="mt-4 text-lg font-bold text-[var(--text-primary)]">
-            {t('اسحب وأفلت ملف PDF هنا لضغطه وتنظيفه وتنظيمه محليًا', 'Drag & Drop a PDF Here to Compress & Organize Locally')}
+            {t('اسحب وأفلت ملف PDF أو عدة ملفات لضغطها وتنظيمها محليًا', 'Drag & Drop One or Multiple PDFs to Compress & Organize Locally')}
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
             {t(
