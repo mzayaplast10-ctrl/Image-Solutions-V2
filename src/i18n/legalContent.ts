@@ -440,12 +440,12 @@ export const LEGAL_NAV_LABELS: Record<Language, LegalNavLabels> = {
 export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   ar: {
     metaTitle: 'سياسة الخصوصية | Image Solutions – حلول الصور',
-    metaDescription: 'تعرف على سياسة الخصوصية في Image Solutions – حلول الصور: معالجة محلية 100% داخل متصفحك لأغلب الأدوات (107 من أصل 110 أداة)، وتوضيح شفاف للأدوات السحابية وملفات الارتباط.',
+    metaDescription: 'تعرف على سياسة الخصوصية في Image Solutions – حلول الصور: معالجة محلية 100% داخل متصفحك لأغلب الأدوات (109 من أصل 112 أداة)، وتوضيح شفاف للأدوات السحابية وملفات الارتباط.',
     eyebrow: 'الخصوصية والأمان',
     title: 'سياسة الخصوصية',
     lead: 'صُممت منصة Image Solutions – حلول الصور وفق مبدأ الخصوصية أولاً. نلتزم بالوضوح الكامل حول مكان معالجة ملفاتك، وكيفية عمل الأدوات السحابية القليلة، واستخدام التخزين المحلي وملفات تعريف الارتباط.',
     calloutTitle: 'ملفاتك تبقى على جهازك في الأدوات المحلية',
-    calloutBody: 'من أصل 110 أداة نشطة في المنصة، تعمل 107 أداة محلياً بالكامل داخل متصفحك (Client-Side) دون رفع أو تخزين أي صورة أو ملف PDF أو مستند أو نص على خوادمنا، بينما تستخدم 3 أدوات محددة معالجة خادمية موضحة صراحةً أدناه.',
+    calloutBody: 'من أصل 112 أداة نشطة في المنصة، تعمل 109 أداة محلياً بالكامل داخل متصفحك (Client-Side) دون رفع أو تخزين أي صورة أو ملف PDF أو مستند أو نص على خوادمنا، بينما تستخدم 3 أدوات محددة معالجة خادمية موضحة صراحةً أدناه.',
     sections: [
       {
         heading: '1. المعالجة المحلية داخل المتصفح (Client-Side)',
@@ -457,7 +457,7 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
       {
         heading: '2. الأدوات السحابية والمساعدة بالخادم (3 أدوات فقط)',
         paragraphs: [
-          'لأسباب تقنية بحتة، تعتمد 3 أدوات فقط من أصل 110 على الاتصال بالخادم، ويظهر عليها إشعار واضح داخل صفحتها قبل الاستخدام:',
+          'لأسباب تقنية بحتة، تعتمد 3 أدوات فقط من أصل 112 على الاتصال بالخادم، ويظهر عليها إشعار واضح داخل صفحتها قبل الاستخدام:',
         ],
         bullets: [
           'أداة توليد الصور بالذكاء الاصطناعي (AI Image Generator): يُرسل النص الوصفي (Prompt) عبر خادم معزول لتوليد الصورة وإرجاعها لك دون تخزين دائم لطلباتك أو صورك.',
@@ -488,12 +488,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   en: {
     metaTitle: 'Privacy Policy | Image Solutions',
-    metaDescription: 'Learn how Image Solutions protects your privacy: 107 of 110 active tools run 100% locally in your browser with zero uploads, plus full transparency on the 3 server-assisted tools and cookies.',
+    metaDescription: 'Learn how Image Solutions protects your privacy: 109 of 112 active tools run 100% locally in your browser with zero uploads, plus full transparency on the 3 server-assisted tools and cookies.',
     eyebrow: 'Privacy & Security',
     title: 'Privacy Policy',
     lead: 'Image Solutions is built on a privacy-first architecture. We provide complete transparency about where your files are processed, how our few server-assisted tools work, and how cookies and local storage are handled.',
     calloutTitle: 'Your Files Stay on Your Device',
-    calloutBody: 'Out of 110 active tools on the platform, 107 tools run 100% locally inside your browser (client-side) without uploading or storing your files on any server. The remaining 3 server-assisted tools are explicitly labeled inside their pages and explained below.',
+    calloutBody: 'Out of 112 active tools on the platform, 109 tools run 100% locally inside your browser (client-side) without uploading or storing your files on any server. The remaining 3 server-assisted tools are explicitly labeled inside their pages and explained below.',
     sections: [
       {
         heading: '1. Local Client-Side Processing',
@@ -505,7 +505,7 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
       {
         heading: '2. Server-Assisted Tools (3 Tools Only)',
         paragraphs: [
-          'For technical reasons, only 3 of our 110 tools interact with a backend server, and each displays a clear cloud-processing notice on its page before use:',
+          'For technical reasons, only 3 of our 112 tools interact with a backend server, and each displays a clear cloud-processing notice on its page before use:',
         ],
         bullets: [
           'AI Image Generator: Your text prompt is sent through a stateless server route solely to generate and return the requested image without permanent storage.',
@@ -536,12 +536,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   es: {
     metaTitle: 'Política de privacidad | Image Solutions',
-    metaDescription: 'Descubre cómo Image Solutions protege tus archivos: 107 de 110 herramientas funcionan 100% localmente en tu navegador y explicamos con transparencia las 3 herramientas en servidor y las cookies.',
+    metaDescription: 'Descubre cómo Image Solutions protege tus archivos: 109 de 112 herramientas funcionan 100% localmente en tu navegador y explicamos con transparencia las 3 herramientas en servidor y las cookies.',
     eyebrow: 'Privacidad y Seguridad',
     title: 'Política de privacidad',
     lead: 'Image Solutions está diseñado con un enfoque de privacidad primero. Explicamos con claridad dónde se procesan tus archivos, cómo funcionan las herramientas en servidor y el uso de cookies.',
     calloutTitle: 'Tus archivos permanecen en tu dispositivo',
-    calloutBody: 'De las 110 herramientas activas, 107 se ejecutan 100% de forma local en tu navegador (client-side) sin subir ni almacenar tus archivos en servidores. Las 3 herramientas con asistencia de servidor están claramente señaladas.',
+    calloutBody: 'De las 112 herramientas activas, 109 se ejecutan 100% de forma local en tu navegador (client-side) sin subir ni almacenar tus archivos en servidores. Las 3 herramientas con asistencia de servidor están claramente señaladas.',
     sections: [
       {
         heading: '1. Procesamiento local en el navegador',
@@ -573,12 +573,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   fr: {
     metaTitle: 'Politique de confidentialité | Image Solutions',
-    metaDescription: 'Découvrez la politique de confidentialité d’Image Solutions : 107 outils sur 110 fonctionnent 100% localement dans votre navigateur.',
+    metaDescription: 'Découvrez la politique de confidentialité d’Image Solutions : 109 outils sur 112 fonctionnent 100% localement dans votre navigateur.',
     eyebrow: 'Confidentialité & Sécurité',
     title: 'Politique de confidentialité',
     lead: 'Image Solutions repose sur le principe de confidentialité dès la conception. Nous détaillons clairement le traitement local, les 3 outils serveur et la gestion des cookies.',
     calloutTitle: 'Vos fichiers restent sur votre appareil',
-    calloutBody: 'Sur 110 outils actifs, 107 fonctionnent à 100% localement dans votre navigateur sans téléversement ni stockage serveur. Les 3 outils utilisant un serveur sont clairement identifiés.',
+    calloutBody: 'Sur 112 outils actifs, 109 fonctionnent à 100% localement dans votre navigateur sans téléversement ni stockage serveur. Les 3 outils utilisant un serveur sont clairement identifiés.',
     sections: [
       {
         heading: '1. Traitement local (Client-Side)',
@@ -610,12 +610,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   de: {
     metaTitle: 'Datenschutzerklärung | Image Solutions',
-    metaDescription: 'Erfahren Sie, wie Image Solutions Ihre Daten schützt: 107 von 110 Tools laufen 100% lokal im Browser ohne Datei-Upload.',
+    metaDescription: 'Erfahren Sie, wie Image Solutions Ihre Daten schützt: 109 von 112 Tools laufen 100% lokal im Browser ohne Datei-Upload.',
     eyebrow: 'Datenschutz & Sicherheit',
     title: 'Datenschutzerklärung',
     lead: 'Image Solutions verfolgt einen konsequenten Privacy-First-Ansatz. Hier erklären wir transparent die lokale Verarbeitung, die 3 servergestützten Tools und den Umgang mit Cookies.',
     calloutTitle: 'Ihre Dateien bleiben auf Ihrem Gerät',
-    calloutBody: 'Von 110 aktiven Tools laufen 107 vollständig lokal in Ihrem Browser (Client-Side) ohne Upload oder Speicherung auf Servern. Nur 3 Tools nutzen eine klar gekennzeichnete Server-Unterstützung.',
+    calloutBody: 'Von 112 aktiven Tools laufen 109 vollständig lokal in Ihrem Browser (Client-Side) ohne Upload oder Speicherung auf Servern. Nur 3 Tools nutzen eine klar gekennzeichnete Server-Unterstützung.',
     sections: [
       {
         heading: '1. Lokale Browser-Verarbeitung',
@@ -647,12 +647,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   pt: {
     metaTitle: 'Política de Privacidade | Image Solutions',
-    metaDescription: 'Entenda como a Image Solutions protege sua privacidade: 107 de 110 ferramentas funcionam 100% localmente no navegador.',
+    metaDescription: 'Entenda como a Image Solutions protege sua privacidade: 109 de 112 ferramentas funcionam 100% localmente no navegador.',
     eyebrow: 'Privacidade e Segurança',
     title: 'Política de Privacidade',
     lead: 'A Image Solutions prioriza a privacidade desde o início. Explicamos de forma transparente onde seus arquivos são processados, o uso das 3 ferramentas de servidor e cookies.',
     calloutTitle: 'Seus arquivos permanecem no seu dispositivo',
-    calloutBody: 'Das 110 ferramentas ativas, 107 operam 100% localmente no navegador (client-side), sem enviar ou armazenar arquivos em servidores. As 3 ferramentas com servidor são claramente sinalizadas.',
+    calloutBody: 'Das 112 ferramentas ativas, 109 operam 100% localmente no navegador (client-side), sem enviar ou armazenar arquivos em servidores. As 3 ferramentas com servidor são claramente sinalizadas.',
     sections: [
       {
         heading: '1. Processamento local no navegador',
@@ -684,12 +684,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   hi: {
     metaTitle: 'गोपनीयता नीति | Image Solutions',
-    metaDescription: 'जानें कि Image Solutions आपकी गोपनीयता की रक्षा कैसे करता है: 110 में से 107 टूल 100% आपके ब्राउज़र में लोकल रूप से चलते हैं।',
+    metaDescription: 'जानें कि Image Solutions आपकी गोपनीयता की रक्षा कैसे करता है: 112 में से 109 टूल 100% आपके ब्राउज़र में लोकल रूप से चलते हैं।',
     eyebrow: 'गोपनीयता और सुरक्षा',
     title: 'गोपनीयता नीति',
     lead: 'Image Solutions गोपनीयता-प्रथम सिद्धांत पर बनाया गया है। यहाँ हम स्पष्ट करते हैं कि आपकी फ़ाइलें कहाँ प्रोसेस होती हैं, क्लाउड टूल कैसे काम करते हैं और कुकीज़ का उपयोग कैसे होता है।',
     calloutTitle: 'आपकी फ़ाइलें आपके डिवाइस पर ही रहती हैं',
-    calloutBody: '110 सक्रिय टूल में से 107 टूल 100% आपके ब्राउज़र में लोकल रूप से (Client-Side) चलते हैं और कोई भी फ़ाइल सर्वर पर अपलोड या सेव नहीं होती। केवल 3 सर्वर-सहायता प्राप्त टूल अपने पेज पर स्पष्ट सूचना दिखाते हैं।',
+    calloutBody: '112 सक्रिय टूल में से 109 टूल 100% आपके ब्राउज़र में लोकल रूप से (Client-Side) चलते हैं और कोई भी फ़ाइल सर्वर पर अपलोड या सेव नहीं होती। केवल 3 सर्वर-सहायता प्राप्त टूल अपने पेज पर स्पष्ट सूचना दिखाते हैं।',
     sections: [
       {
         heading: '1. लोकल ब्राउज़र प्रोसेसिंग',
@@ -721,12 +721,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   ru: {
     metaTitle: 'Политика конфиденциальности | Image Solutions',
-    metaDescription: 'Как Image Solutions защищает ваши данные: 107 из 110 инструментов работают на 100% локально в браузере без загрузки файлов.',
+    metaDescription: 'Как Image Solutions защищает ваши данные: 109 из 112 инструментов работают на 100% локально в браузере без загрузки файлов.',
     eyebrow: 'Конфиденциальность и безопасность',
     title: 'Политика конфиденциальности',
     lead: 'Image Solutions создан по принципу «приватность прежде всего». Мы прозрачно объясняем, где обрабатываются файлы, как работают 3 серверных инструмента и как используются cookies.',
     calloutTitle: 'Ваши файлы остаются на вашем устройстве',
-    calloutBody: 'Из 110 активных инструментов 107 работают на 100% локально в браузере (client-side) без загрузки и хранения файлов. Оставшиеся 3 серверных инструмента явно отмечены на своих страницах.',
+    calloutBody: 'Из 112 активных инструментов 109 работают на 100% локально в браузере (client-side) без загрузки и хранения файлов. Оставшиеся 3 серверных инструмента явно отмечены на своих страницах.',
     sections: [
       {
         heading: '1. Локальная обработка в браузере',
@@ -756,12 +756,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   zh: {
     metaTitle: '隐私政策 | Image Solutions',
-    metaDescription: '了解 Image Solutions 如何保护您的隐私：110 个活跃工具中有 107 个 100% 在您的浏览器本地运行。',
+    metaDescription: '了解 Image Solutions 如何保护您的隐私：112 个活跃工具中有 109 个 100% 在您的浏览器本地运行。',
     eyebrow: '隐私与安全',
     title: '隐私政策',
     lead: 'Image Solutions 坚持隐私优先原则，透明说明文件处理方式、3 个服务器端辅助工具以及 Cookie 和本地存储的使用。',
     calloutTitle: '您的文件始终留在您的设备上',
-    calloutBody: '在 110 个活跃工具中，有 107 个在浏览器本地运行，无需上传或保存文件。其余 3 个需服务器协助的工具会在页面上明确标注。',
+    calloutBody: '在 112 个活跃工具中，有 109 个在浏览器本地运行，无需上传或保存文件。其余 3 个需服务器协助的工具会在页面上明确标注。',
     sections: [
       {
         heading: '1. 浏览器本地处理',
@@ -791,12 +791,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   ja: {
     metaTitle: 'プライバシーポリシー | Image Solutions',
-    metaDescription: 'Image Solutions のプライバシー保護方針：110ツールのうち107ツールがブラウザ内で100%ローカル動作します。',
+    metaDescription: 'Image Solutions のプライバシー保護方針：112ツールのうち109ツールがブラウザ内で100%ローカル動作します。',
     eyebrow: 'プライバシーとセキュリティ',
     title: 'プライバシーポリシー',
     lead: 'Image Solutions はプライバシー最優先で設計されています。ファイル処理の場所、3つのサーバー補助ツール、Cookie の扱いについて透明にご説明します。',
     calloutTitle: 'ファイルはお使いの端末内に留まります',
-    calloutBody: '110個のアクティブツールのうち107ツールはブラウザ内で100%ローカル処理され、サーバーへのアップロードは一切ありません。残りの3ツールにはページ上に明示的な案内が表示されます。',
+    calloutBody: '112個のアクティブツールのうち109ツールはブラウザ内で100%ローカル処理され、サーバーへのアップロードは一切ありません。残りの3ツールにはページ上に明示的な案内が表示されます。',
     sections: [
       {
         heading: '1. ブラウザ内ローカル処理',
@@ -826,12 +826,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   ko: {
     metaTitle: '개인정보처리방침 | Image Solutions',
-    metaDescription: 'Image Solutions 개인정보 보호 안내: 110개 활성 도구 중 107개가 브라우저에서 100% 로컬로 실행됩니다.',
+    metaDescription: 'Image Solutions 개인정보 보호 안내: 112개 활성 도구 중 109개가 브라우저에서 100% 로컬로 실행됩니다.',
     eyebrow: '개인정보 및 보안',
     title: '개인정보처리방침',
     lead: 'Image Solutions는 개인정보 우선 원칙으로 설계되었습니다. 파일 처리 위치, 서버 지원 도구 3종, 쿠키 및 로컬 저장소 사용 내역을 투명하게 안내합니다.',
     calloutTitle: '파일은 사용자의 기기 안에만 유지됩니다',
-    calloutBody: '110개 활성 도구 중 107개는 서버 업로드 없이 브라우저 내에서 100% 로컬로 처리됩니다. 나머지 3개 서버 지원 도구는 페이지에 명확히 표시됩니다.',
+    calloutBody: '112개 활성 도구 중 109개는 서버 업로드 없이 브라우저 내에서 100% 로컬로 처리됩니다. 나머지 3개 서버 지원 도구는 페이지에 명확히 표시됩니다.',
     sections: [
       {
         heading: '1. 브라우저 로컬 처리',
@@ -861,12 +861,12 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   tr: {
     metaTitle: 'Gizlilik Politikası | Image Solutions',
-    metaDescription: 'Image Solutions gizlilik politikası: 110 aktif aracın 107 tanesi tarayıcınızda %100 yerel olarak çalışır.',
+    metaDescription: 'Image Solutions gizlilik politikası: 112 aktif aracın 109 tanesi tarayıcınızda %100 yerel olarak çalışır.',
     eyebrow: 'Gizlilik ve Güvenlik',
     title: 'Gizlilik Politikası',
     lead: 'Image Solutions gizlilik odaklı bir mimariyle tasarlanmıştır. Dosyalarınızın nerede işlendiğini, 3 sunucu destekli aracı ve çerez kullanımını şeffafça açıklıyoruz.',
     calloutTitle: 'Dosyalarınız cihazınızda kalır',
-    calloutBody: '110 aktif aracın 107’sı hiçbir yükleme yapmadan tarayıcınızda %100 yerel olarak çalışır. Diğer 3 sunucu destekli araç kendi sayfalarında açıkça belirtilir.',
+    calloutBody: '112 aktif aracın 109’sı hiçbir yükleme yapmadan tarayıcınızda %100 yerel olarak çalışır. Diğer 3 sunucu destekli araç kendi sayfalarında açıkça belirtilir.',
     sections: [
       {
         heading: '1. Yerel Tarayıcı İşlemesi',
@@ -896,15 +896,15 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   it: {
     metaTitle: 'Informativa sulla privacy | Image Solutions',
-    metaDescription: 'Scopri come Image Solutions protegge i tuoi dati con elaborazione locale al 100% nel browser per 107 strumenti su 110.',
+    metaDescription: 'Scopri come Image Solutions protegge i tuoi dati con elaborazione locale al 100% nel browser per 109 strumenti su 112.',
     eyebrow: 'Privacy e sicurezza',
     title: 'Informativa sulla privacy',
     lead: 'La tua privacy è la nostra priorità. Quasi tutti gli strumenti di Image Solutions elaborano i file direttamente nel browser senza mai caricarli su server esterni.',
     sections: [
       {
-        heading: '1. Elaborazione locale al 100% (107 strumenti)',
+        heading: '1. Elaborazione locale al 100% (109 strumenti)',
         paragraphs: [
-          '107 dei 110 strumenti attivi (immagini, PDF, Excel, testo, file e colori) vengono eseguiti interamente sul tuo dispositivo. I tuoi file non lasciano mai il browser.',
+          '109 dei 112 strumenti attivi (immagini, PDF, Excel, testo, file e colori) vengono eseguiti interamente sul tuo dispositivo. I tuoi file non lasciano mai il browser.',
         ],
       },
       {
@@ -933,15 +933,15 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   bn: {
     metaTitle: 'গোপনীয়তা নীতি | Image Solutions',
-    metaDescription: 'জানুন কীভাবে Image Solutions ১১০টি টুলের মধ্যে ১০৭টির জন্য ব্রাউজারে ১০০% লোকাল প্রসেসিংয়ের মাধ্যমে আপনার ডেটা সুরক্ষিত রাখে।',
+    metaDescription: 'জানুন কীভাবে Image Solutions ১১২টি টুলের মধ্যে ১০৯টির জন্য ব্রাউজারে ১০০% লোকাল প্রসেসিংয়ের মাধ্যমে আপনার ডেটা সুরক্ষিত রাখে।',
     eyebrow: 'গোপনীয়তা ও নিরাপত্তা',
     title: 'গোপনীয়তা নীতি',
     lead: 'আপনার গোপনীয়তা আমাদের সর্বোচ্চ অগ্রাধিকার। Image Solutions-এর অধিকাংশ টুল কোনো সার্ভারে ফাইল আপলোড ছাড়াই সরাসরি আপনার ব্রাউজারে কাজ করে।',
     sections: [
       {
-        heading: '১. ১০০% লোকাল প্রসেসিং (১০৭টি টুল)',
+        heading: '১. ১০০% লোকাল প্রসেসিং (১০৯টি টুল)',
         paragraphs: [
-          '১১০টি সক্রিয় টুলের মধ্যে ১০৭টি (ছবি, PDF, Excel, টেক্সট, ফাইল ও রঙ) সম্পূর্ণ আপনার ডিভাইসে প্রসেস হয়। আপনার ফাইল কখনোই আপনার ব্রাউজার ছেড়ে যায় না।',
+          '১১২টি সক্রিয় টুলের মধ্যে ১০৯টি (ছবি, PDF, Excel, টেক্সট, ফাইল ও রঙ) সম্পূর্ণ আপনার ডিভাইসে প্রসেস হয়। আপনার ফাইল কখনোই আপনার ব্রাউজার ছেড়ে যায় না।',
         ],
       },
       {
@@ -970,15 +970,15 @@ export const PRIVACY_POLICY_CONTENT: Record<Language, LegalPageContent> = {
   },
   id: {
     metaTitle: 'Kebijakan Privasi | Image Solutions',
-    metaDescription: 'Pelajari bagaimana Image Solutions menjaga privasi data Anda dengan pemrosesan 100% lokal di browser untuk 107 dari 110 alat.',
+    metaDescription: 'Pelajari bagaimana Image Solutions menjaga privasi data Anda dengan pemrosesan 100% lokal di browser untuk 109 dari 112 alat.',
     eyebrow: 'Privasi & Keamanan',
     title: 'Kebijakan Privasi',
     lead: 'Privasi Anda adalah prioritas utama kami. Sebagian besar alat Image Solutions memproses file langsung di browser Anda tanpa mengunggahnya ke server mana pun.',
     sections: [
       {
-        heading: '1. Pemrosesan 100% Lokal (107 Alat)',
+        heading: '1. Pemrosesan 100% Lokal (109 Alat)',
         paragraphs: [
-          '107 dari 110 alat aktif (gambar, PDF, Excel, teks, file, dan warna) berjalan sepenuhnya di perangkat Anda. File Anda tidak pernah meninggalkan browser.',
+          '109 dari 112 alat aktif (gambar, PDF, Excel, teks, file, dan warna) berjalan sepenuhnya di perangkat Anda. File Anda tidak pernah meninggalkan browser.',
         ],
       },
       {
@@ -1319,14 +1319,14 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
     metaDescription: 'تعرف على رؤية منصة Image Solutions – حلول الصور وأقسامها الستة وتواصل معنا للاستفسارات والشراكات.',
     eyebrow: 'عن المنصة',
     title: 'عن Image Solutions – حلول الصور وتواصل معنا',
-    lead: 'نسعى إلى توفير مساحة عمل رقمية موحدة وسريعة وآمنة تجمع 110 أداة احترافية للصور وPDF والملفات والنصوص وExcel والألوان والتصميم، لتنجز مهامك اليومية بخصوصية عالية ودون تثبيت برامج.',
+    lead: 'نسعى إلى توفير مساحة عمل رقمية موحدة وسريعة وآمنة تجمع 112 أداة احترافية للصور وPDF والملفات والنصوص وExcel والألوان والتصميم، لتنجز مهامك اليومية بخصوصية عالية ودون تثبيت برامج.',
     pillars: [
       {
         title: 'الخصوصية أولاً',
-        body: '107 أداة تعمل محلياً 100% داخل متصفحك بحيث لا تغادر ملفاتك جهازك أبداً، مع إشعار واضح للأدوات السحابية الثلاث.',
+        body: '109 أداة تعمل محلياً 100% داخل متصفحك بحيث لا تغادر ملفاتك جهازك أبداً، مع إشعار واضح للأدوات السحابية الثلاث.',
       },
       {
-        title: '110 أداة في 6 أقسام',
+        title: '112 أداة في 6 أقسام',
         body: 'من تحرير وضغط الصور إلى PDF، تحويل البيانات، معالجة النصوص، استوديو Excel، ومختبر الألوان والتصميم.',
       },
       {
@@ -1341,17 +1341,17 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   en: {
     metaTitle: 'About & Contact | Image Solutions',
-    metaDescription: 'Learn about Image Solutions, our privacy-first vision across 110 tools, and how to contact our team.',
+    metaDescription: 'Learn about Image Solutions, our privacy-first vision across 112 tools, and how to contact our team.',
     eyebrow: 'About the Platform',
     title: 'About Image Solutions & Contact Us',
-    lead: 'Our goal is to provide one fast, clean, and privacy-respecting workspace uniting 110 practical tools for images, PDFs, files, text, Excel, and color design—without installing desktop software.',
+    lead: 'Our goal is to provide one fast, clean, and privacy-respecting workspace uniting 112 practical tools for images, PDFs, files, text, Excel, and color design—without installing desktop software.',
     pillars: [
       {
         title: 'Privacy by Design',
-        body: '107 active tools process data 100% locally in your browser so your files stay on your device, with clear labeling on our 3 server-assisted tools.',
+        body: '109 active tools process data 100% locally in your browser so your files stay on your device, with clear labeling on our 3 server-assisted tools.',
       },
       {
-        title: '110 Tools in 6 Divisions',
+        title: '112 Tools in 6 Divisions',
         body: 'Covering images, PDF documents, structured files, text utilities, Excel studio, and color & CSS design workflows.',
       },
       {
@@ -1366,13 +1366,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   es: {
     metaTitle: 'Acerca de y Contacto | Image Solutions',
-    metaDescription: 'Conoce la visión de Image Solutions, nuestras 110 herramientas y cómo contactar con nuestro equipo.',
+    metaDescription: 'Conoce la visión de Image Solutions, nuestras 112 herramientas y cómo contactar con nuestro equipo.',
     eyebrow: 'Sobre la plataforma',
     title: 'Acerca de Image Solutions y Contacto',
-    lead: 'Ofrecemos un espacio unificado, rápido y privado con 110 herramientas para imagen, PDF, archivos, texto, Excel y diseño de color.',
+    lead: 'Ofrecemos un espacio unificado, rápido y privado con 112 herramientas para imagen, PDF, archivos, texto, Excel y diseño de color.',
     pillars: [
-      { title: 'Privacidad primero', body: '107 herramientas se ejecutan 100% en tu navegador sin subir tus archivos.' },
-      { title: '110 herramientas en 6 áreas', body: 'Soluciones prácticas listas para usar sin instalar programas.' },
+      { title: 'Privacidad primero', body: '109 herramientas se ejecutan 100% en tu navegador sin subir tus archivos.' },
+      { title: '112 herramientas en 6 áreas', body: 'Soluciones prácticas listas para usar sin instalar programas.' },
       { title: '15 idiomas globales', body: 'Disponible en árabe, inglés, español, francés, alemán, italiano, portugués, ruso, chino, japonés, coreano, hindi, bengalí, turco e indonesio.' },
     ],
     visionHeading: 'Nuestra visión',
@@ -1382,13 +1382,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   fr: {
     metaTitle: 'À propos et Contact | Image Solutions',
-    metaDescription: 'Découvrez la mission d’Image Solutions, ses 110 outils et nos coordonnées de contact.',
+    metaDescription: 'Découvrez la mission d’Image Solutions, ses 112 outils et nos coordonnées de contact.',
     eyebrow: 'À propos',
     title: 'À propos d’Image Solutions et Contact',
-    lead: 'Un espace unifié, rapide et respectueux de la vie privée réunissant 110 outils pour l’image, le PDF, les fichiers, le texte, Excel et le design couleur.',
+    lead: 'Un espace unifié, rapide et respectueux de la vie privée réunissant 112 outils pour l’image, le PDF, les fichiers, le texte, Excel et le design couleur.',
     pillars: [
-      { title: 'Confidentialité native', body: '107 outils fonctionnent 100% localement dans votre navigateur.' },
-      { title: '110 outils en 6 divisions', body: 'Des outils prêts à l’emploi sans installation logicielle.' },
+      { title: 'Confidentialité native', body: '109 outils fonctionnent 100% localement dans votre navigateur.' },
+      { title: '112 outils en 6 divisions', body: 'Des outils prêts à l’emploi sans installation logicielle.' },
       { title: '15 langues mondiales', body: 'Interface complète en arabe, anglais, espagnol, français, allemand, italien, portugais, russe, chinois, japonais, coréen, hindi, bengali, turc et indonésien.' },
     ],
     visionHeading: 'Notre vision',
@@ -1398,13 +1398,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   de: {
     metaTitle: 'Über uns & Kontakt | Image Solutions',
-    metaDescription: 'Erfahren Sie mehr über Image Solutions, unsere 110 Tools und Kontaktmöglichkeiten.',
+    metaDescription: 'Erfahren Sie mehr über Image Solutions, unsere 112 Tools und Kontaktmöglichkeiten.',
     eyebrow: 'Über die Plattform',
     title: 'Über Image Solutions & Kontakt',
-    lead: 'Ein schneller, übersichtlicher und datenschutzfreundlicher Arbeitsbereich mit 110 praktischen Tools für Bilder, PDF, Dateien, Text, Excel und Farbdesign.',
+    lead: 'Ein schneller, übersichtlicher und datenschutzfreundlicher Arbeitsbereich mit 112 praktischen Tools für Bilder, PDF, Dateien, Text, Excel und Farbdesign.',
     pillars: [
-      { title: 'Datenschutz im Fokus', body: '107 Tools laufen 100% lokal im Browser ohne Datei-Upload.' },
-      { title: '110 Tools in 6 Bereichen', body: 'Sofort nutzbar ohne Installation zusätzlicher Software.' },
+      { title: 'Datenschutz im Fokus', body: '109 Tools laufen 100% lokal im Browser ohne Datei-Upload.' },
+      { title: '112 Tools in 6 Bereichen', body: 'Sofort nutzbar ohne Installation zusätzlicher Software.' },
       { title: '15 Weltsprachen', body: 'Verfügbar in Arabisch, Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Russisch, Chinesisch, Japanisch, Koreanisch, Hindi, Bengalisch, Türkisch und Indonesisch.' },
     ],
     visionHeading: 'Unsere Vision',
@@ -1414,13 +1414,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   pt: {
     metaTitle: 'Sobre e Contato | Image Solutions',
-    metaDescription: 'Conheça a visão da Image Solutions, suas 110 ferramentas e como entrar em contato.',
+    metaDescription: 'Conheça a visão da Image Solutions, suas 112 ferramentas e como entrar em contato.',
     eyebrow: 'Sobre a plataforma',
     title: 'Sobre a Image Solutions e Contato',
-    lead: 'Reunimos 110 ferramentas práticas para imagem, PDF, arquivos, texto, Excel e design de cores em um espaço rápido e focado em privacidade.',
+    lead: 'Reunimos 112 ferramentas práticas para imagem, PDF, arquivos, texto, Excel e design de cores em um espaço rápido e focado em privacidade.',
     pillars: [
-      { title: 'Privacidade em primeiro lugar', body: '107 ferramentas funcionam 100% no seu navegador sem enviar arquivos.' },
-      { title: '110 ferramentas em 6 divisões', body: 'Prontas para uso imediato sem instalar programas.' },
+      { title: 'Privacidade em primeiro lugar', body: '109 ferramentas funcionam 100% no seu navegador sem enviar arquivos.' },
+      { title: '112 ferramentas em 6 divisões', body: 'Prontas para uso imediato sem instalar programas.' },
       { title: '15 idiomas globais', body: 'Disponível em árabe, inglês, espanhol, francês, alemão, italiano, português, russo, chinês, japonês, coreano, hindi, bengali, turco e indonésio.' },
     ],
     visionHeading: 'Nossa visão',
@@ -1430,13 +1430,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   hi: {
     metaTitle: 'हमारे बारे में और संपर्क | Image Solutions',
-    metaDescription: 'Image Solutions के उद्देश्य, 110 टूल और संपर्क जानकारी के बारे में जानें।',
+    metaDescription: 'Image Solutions के उद्देश्य, 112 टूल और संपर्क जानकारी के बारे में जानें।',
     eyebrow: 'प्लेटफ़ॉर्म के बारे में',
     title: 'Image Solutions के बारे में और संपर्क करें',
-    lead: 'हम इमेज, PDF, फ़ाइल, टेक्स्ट, Excel और कलर डिज़ाइन के 110 उपयोगी टूल को एक तेज़, स्वच्छ और सुरक्षित वर्कस्पेस में उपलब्ध कराते हैं।',
+    lead: 'हम इमेज, PDF, फ़ाइल, टेक्स्ट, Excel और कलर डिज़ाइन के 112 उपयोगी टूल को एक तेज़, स्वच्छ और सुरक्षित वर्कस्पेस में उपलब्ध कराते हैं।',
     pillars: [
-      { title: 'गोपनीयता सर्वोपरि', body: '107 टूल 100% आपके ब्राउज़र में लोकल रूप से चलते हैं और फ़ाइलें अपलोड नहीं होतीं।' },
-      { title: '6 विभागों में 110 टूल', body: 'बिना किसी सॉफ़्टवेयर इंस्टॉलेशन के तुरंत उपयोग के लिए तैयार।' },
+      { title: 'गोपनीयता सर्वोपरि', body: '109 टूल 100% आपके ब्राउज़र में लोकल रूप से चलते हैं और फ़ाइलें अपलोड नहीं होतीं।' },
+      { title: '6 विभागों में 112 टूल', body: 'बिना किसी सॉफ़्टवेयर इंस्टॉलेशन के तुरंत उपयोग के लिए तैयार।' },
       { title: '15 वैश्विक भाषाएं', body: 'अरबी, अंग्रेज़ी, स्पेनिश, फ्रेंच, जर्मन, इतालवी, पुर्तगाली, रूसी, चीनी, जापानी, कोरियाई, हिंदी, बंगाली, तुर्की और इंडोनेशियाई में उपलब्ध।' },
     ],
     visionHeading: 'हमारा उद्देश्य',
@@ -1446,13 +1446,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   ru: {
     metaTitle: 'О платформе и контакты | Image Solutions',
-    metaDescription: 'Узнайте о миссии Image Solutions, 110 инструментах и способах связи с командой.',
+    metaDescription: 'Узнайте о миссии Image Solutions, 112 инструментах и способах связи с командой.',
     eyebrow: 'О платформе',
     title: 'Об Image Solutions и контакты',
-    lead: 'Единое быстрое и приватное пространство со 110 инструментами для изображений, PDF, файлов, текста, Excel и дизайна цвета.',
+    lead: 'Единое быстрое и приватное пространство со 112 инструментами для изображений, PDF, файлов, текста, Excel и дизайна цвета.',
     pillars: [
-      { title: 'Приватность прежде всего', body: '107 инструментов работают на 100% локально в вашем браузере без загрузки файлов.' },
-      { title: '110 инструментов в 6 разделах', body: 'Готовы к работе сразу без установки программ.' },
+      { title: 'Приватность прежде всего', body: '109 инструментов работают на 100% локально в вашем браузере без загрузки файлов.' },
+      { title: '112 инструментов в 6 разделах', body: 'Готовы к работе сразу без установки программ.' },
       { title: '15 мировых языков', body: 'Полная поддержка RTL/LTR: арабский, английский, испанский, французский, немецкий, итальянский, португальский, русский, китайский, японский, корейский, хинди, бенгальский, турецкий и индонезийский.' },
     ],
     visionHeading: 'Наша миссия',
@@ -1462,13 +1462,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   zh: {
     metaTitle: '关于我们与联系 | Image Solutions',
-    metaDescription: '了解 Image Solutions 的愿景、110 款实用工具以及联系我们的方法。',
+    metaDescription: '了解 Image Solutions 的愿景、112 款实用工具以及联系我们的方法。',
     eyebrow: '关于平台',
     title: '关于 Image Solutions 与联系我们',
-    lead: '我们打造了一个高速、清爽、重视隐私的一站式工作台，汇聚 110 款图片、PDF、文件、文本、Excel 与色彩设计工具。',
+    lead: '我们打造了一个高速、清爽、重视隐私的一站式工作台，汇聚 112 款图片、PDF、文件、文本、Excel 与色彩设计工具。',
     pillars: [
-      { title: '隐私优先设计', body: '107 款工具 100% 在浏览器本地处理，文件绝不离开您的设备。' },
-      { title: '6 大板块共 110 款工具', body: '无需安装任何桌面软件，打开浏览器即刻使用。' },
+      { title: '隐私优先设计', body: '109 款工具 100% 在浏览器本地处理，文件绝不离开您的设备。' },
+      { title: '6 大板块共 112 款工具', body: '无需安装任何桌面软件，打开浏览器即刻使用。' },
       { title: '支持 15 种全球语言', body: '完整 RTL/LTR 支持：阿拉伯语、英语、西班牙语、法语、德语、意大利语、葡萄牙语、俄语、中文、日语、韩语、印地语、孟加拉语、土耳其语与印度尼西亚语。' },
     ],
     visionHeading: '我们的愿景',
@@ -1478,13 +1478,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   ja: {
     metaTitle: '当サイトについて・お問い合わせ | Image Solutions',
-    metaDescription: 'Image Solutions のビジョン、110種類のツール、お問い合わせ先をご案内します。',
+    metaDescription: 'Image Solutions のビジョン、112種類のツール、お問い合わせ先をご案内します。',
     eyebrow: 'プラットフォームについて',
     title: 'Image Solutions について・お問い合わせ',
-    lead: '画像・PDF・ファイル・テキスト・Excel・カラー設計の110ツールを、高速かつプライバシー重視のワークスペースに統合しました。',
+    lead: '画像・PDF・ファイル・テキスト・Excel・カラー設計の112ツールを、高速かつプライバシー重視のワークスペースに統合しました。',
     pillars: [
-      { title: 'プライバシー最優先', body: '107ツールがブラウザ内で100%ローカル動作し、ファイルは端末外へ送信されません。' },
-      { title: '6分野・110ツール', body: 'ソフトのインストール不要ですぐに使えます。' },
+      { title: 'プライバシー最優先', body: '109ツールがブラウザ内で100%ローカル動作し、ファイルは端末外へ送信されません。' },
+      { title: '6分野・112ツール', body: 'ソフトのインストール不要ですぐに使えます。' },
       { title: '世界15言語に対応', body: 'アラビア語・英語・スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語・ロシア語・中国語・日本語・韓国語・ヒンディー語・ベンガル語・トルコ語・インドネシア語に対応。' },
     ],
     visionHeading: '私たちのビジョン',
@@ -1494,13 +1494,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   ko: {
     metaTitle: '소개 및 문의 | Image Solutions',
-    metaDescription: 'Image Solutions의 비전, 110개 도구 및 문의 방법을 알아보세요.',
+    metaDescription: 'Image Solutions의 비전, 112개 도구 및 문의 방법을 알아보세요.',
     eyebrow: '플랫폼 소개',
     title: 'Image Solutions 소개 및 문의',
-    lead: '이미지, PDF, 파일, 텍스트, Excel, 컬러 디자인을 위한 110개의 실용 도구를 빠르고 안전한 단일 워크스페이스에 담았습니다.',
+    lead: '이미지, PDF, 파일, 텍스트, Excel, 컬러 디자인을 위한 112개의 실용 도구를 빠르고 안전한 단일 워크스페이스에 담았습니다.',
     pillars: [
-      { title: '개인정보 우선', body: '107개 도구가 업로드 없이 브라우저에서 100% 로컬로 작동합니다.' },
-      { title: '6개 분야 110개 도구', body: '별도 소프트웨어 설치 없이 바로 사용할 수 있습니다.' },
+      { title: '개인정보 우선', body: '109개 도구가 업로드 없이 브라우저에서 100% 로컬로 작동합니다.' },
+      { title: '6개 분야 112개 도구', body: '별도 소프트웨어 설치 없이 바로 사용할 수 있습니다.' },
       { title: '전 세계 15개 언어', body: '아랍어, 영어, 스페인어, 프랑스어, 독일어, 이탈리아어, 포르투갈어, 러시아어, 중국어, 일본어, 한국어, 힌디어, 벵골어, 튀르키예어, 인도네시아어를 완벽 지원합니다.' },
     ],
     visionHeading: '우리의 비전',
@@ -1510,13 +1510,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   tr: {
     metaTitle: 'Hakkımızda ve İletişim | Image Solutions',
-    metaDescription: 'Image Solutions vizyonu, 110 aracı ve iletişim kanallarımız hakkında bilgi edinin.',
+    metaDescription: 'Image Solutions vizyonu, 112 aracı ve iletişim kanallarımız hakkında bilgi edinin.',
     eyebrow: 'Platform Hakkında',
     title: 'Image Solutions Hakkında ve İletişim',
-    lead: 'Görsel, PDF, dosya, metin, Excel ve renk tasarımı için 110 pratik aracı hızlı, temiz ve gizlilik odaklı tek bir çalışma alanında sunuyoruz.',
+    lead: 'Görsel, PDF, dosya, metin, Excel ve renk tasarımı için 112 pratik aracı hızlı, temiz ve gizlilik odaklı tek bir çalışma alanında sunuyoruz.',
     pillars: [
-      { title: 'Önce Gizlilik', body: '107 araç dosyalarınız cihazınızdan çıkmadan tarayıcınızda %100 yerel çalışır.' },
-      { title: '6 Bölümde 110 Araç', body: 'Program kurmaya gerek kalmadan anında kullanıma hazır.' },
+      { title: 'Önce Gizlilik', body: '109 araç dosyalarınız cihazınızdan çıkmadan tarayıcınızda %100 yerel çalışır.' },
+      { title: '6 Bölümde 112 Araç', body: 'Program kurmaya gerek kalmadan anında kullanıma hazır.' },
       { title: '15 Küresel Dil', body: 'Arapça, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca, Portekizce, Rusça, Çince, Japonca, Korece, Hintçe, Bengalce, Türkçe ve Endonezce desteği.' },
     ],
     visionHeading: 'Vizyonumuz',
@@ -1526,13 +1526,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   it: {
     metaTitle: 'Chi siamo e contatti | Image Solutions',
-    metaDescription: 'Scopri la missione di Image Solutions, i suoi 110 strumenti e come contattare il team.',
+    metaDescription: 'Scopri la missione di Image Solutions, i suoi 112 strumenti e come contattare il team.',
     eyebrow: 'La piattaforma',
     title: 'Chi siamo e contatti – Image Solutions',
-    lead: 'Offriamo uno spazio di lavoro unico, rapido e attento alla privacy con 110 strumenti pratici per immagini, PDF, file, testo, Excel e design del colore.',
+    lead: 'Offriamo uno spazio di lavoro unico, rapido e attento alla privacy con 112 strumenti pratici per immagini, PDF, file, testo, Excel e design del colore.',
     pillars: [
-      { title: 'Privacy al primo posto', body: '107 strumenti funzionano al 100% in locale nel browser senza caricare file.' },
-      { title: '110 strumenti in 6 sezioni', body: 'Subito pronti all’uso senza installare alcun software.' },
+      { title: 'Privacy al primo posto', body: '109 strumenti funzionano al 100% in locale nel browser senza caricare file.' },
+      { title: '112 strumenti in 6 sezioni', body: 'Subito pronti all’uso senza installare alcun software.' },
       { title: '15 lingue globali', body: 'Supporto completo RTL/LTR in arabo, inglese, spagnolo, francese, tedesco, italiano, portoghese, russo, cinese, giapponese, coreano, hindi, bengalese, turco e indonesiano.' },
     ],
     visionHeading: 'La nostra visione',
@@ -1542,13 +1542,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   bn: {
     metaTitle: 'আমাদের সম্পর্কে ও যোগাযোগ | Image Solutions',
-    metaDescription: 'Image Solutions-এর লক্ষ্য, ১১০টি টুল এবং আমাদের টিমের সাথে যোগাযোগের উপায় জানুন।',
+    metaDescription: 'Image Solutions-এর লক্ষ্য, ১১২টি টুল এবং আমাদের টিমের সাথে যোগাযোগের উপায় জানুন।',
     eyebrow: 'প্ল্যাটফর্ম পরিচিতি',
     title: 'Image Solutions সম্পর্কে ও যোগাযোগ',
-    lead: 'আমরা ছবি, PDF, ফাইল, টেক্সট, Excel এবং রঙ ডিজাইনের ১১০টি কার্যকর টুল একটি দ্রুত, পরিচ্ছন্ন ও গোপনীয়তা-বান্ধব ওয়ার্কস্পেসে একত্র করেছি।',
+    lead: 'আমরা ছবি, PDF, ফাইল, টেক্সট, Excel এবং রঙ ডিজাইনের ১১২টি কার্যকর টুল একটি দ্রুত, পরিচ্ছন্ন ও গোপনীয়তা-বান্ধব ওয়ার্কস্পেসে একত্র করেছি।',
     pillars: [
-      { title: 'গোপনীয়তা অগ্রাধিকার', body: '১০৭টি টুল ফাইল আপলোড ছাড়াই আপনার ব্রাউজারে ১০০% লোকালি কাজ করে।' },
-      { title: '৬টি বিভাগে ১১০টি টুল', body: 'কোনো সফটওয়্যার ইনস্টল ছাড়াই তাৎক্ষণিক ব্যবহারের জন্য প্রস্তুত।' },
+      { title: 'গোপনীয়তা অগ্রাধিকার', body: '১০৯টি টুল ফাইল আপলোড ছাড়াই আপনার ব্রাউজারে ১০০% লোকালি কাজ করে।' },
+      { title: '৬টি বিভাগে ১১২টি টুল', body: 'কোনো সফটওয়্যার ইনস্টল ছাড়াই তাৎক্ষণিক ব্যবহারের জন্য প্রস্তুত।' },
       { title: '১৫টি বৈশ্বিক ভাষা', body: 'আরবি, ইংরেজি, স্প্যানিশ, ফরাসি, জার্মান, ইতালীয়, পর্তুগিজ, রুশ, চীনা, জাপানি, কোরিয়ান, হিন্দি, বাংলা, তুর্কি ও ইন্দোনেশীয় ভাষায় পূর্ণ সমর্থন।' },
     ],
     visionHeading: 'আমাদের লক্ষ্য',
@@ -1558,13 +1558,13 @@ export const ABOUT_CONTACT_CONTENT: Record<Language, AboutPageContent> = {
   },
   id: {
     metaTitle: 'Tentang & Kontak | Image Solutions',
-    metaDescription: 'Kenali visi Image Solutions, 110 alat kami, serta cara menghubungi tim kami.',
+    metaDescription: 'Kenali visi Image Solutions, 112 alat kami, serta cara menghubungi tim kami.',
     eyebrow: 'Tentang Platform',
     title: 'Tentang Image Solutions & Hubungi Kami',
-    lead: 'Kami menghadirkan ruang kerja terpadu yang cepat dan ramah privasi dengan 110 alat praktis untuk gambar, PDF, file, teks, Excel, dan desain warna.',
+    lead: 'Kami menghadirkan ruang kerja terpadu yang cepat dan ramah privasi dengan 112 alat praktis untuk gambar, PDF, file, teks, Excel, dan desain warna.',
     pillars: [
-      { title: 'Privasi Utama', body: '107 alat berjalan 100% secara lokal di browser Anda tanpa mengunggah file.' },
-      { title: '110 Alat di 6 Divisi', body: 'Siap digunakan seketika tanpa perlu memasang perangkat lunak.' },
+      { title: 'Privasi Utama', body: '109 alat berjalan 100% secara lokal di browser Anda tanpa mengunggah file.' },
+      { title: '112 Alat di 6 Divisi', body: 'Siap digunakan seketika tanpa perlu memasang perangkat lunak.' },
       { title: '15 Bahasa Global', body: 'Dukungan penuh RTL/LTR untuk Arab, Inggris, Spanyol, Prancis, Jerman, Italia, Portugis, Rusia, Mandarin, Jepang, Korea, Hindi, Bengali, Turki, dan Indonesia.' },
     ],
     visionHeading: 'Visi Kami',

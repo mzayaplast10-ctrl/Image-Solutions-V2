@@ -43,8 +43,8 @@ export const SECTIONS: SectionDefinition[] = [
     descriptionEn:
       'Complete client-side File Solutions suite: CSV ↔ JSON, Markdown, metadata audit, Office & ODF conversion, ZIP/TAR/TAR.GZ archives, EPUB eBooks, JSON ↔ YAML ↔ XML ↔ INI, plus SQL Dump ↔ CSV/JSON/Excel, Subtitle Time-Shift (SRT/VTT/ASS/LRC), and Hash Audit, Binary Diff & File Split/Merge.',
     iconName: 'FolderKanban',
-    stageLabelAr: '20 أداة نشطة الآن',
-    stageLabelEn: '20 active file tools ready',
+    stageLabelAr: '22 أداة نشطة الآن',
+    stageLabelEn: '22 active file tools ready',
   },
   {
     id: 'text',
@@ -9046,6 +9046,332 @@ export const TOOLS: ToolDefinition[] = [
         'أنشئ باركود المنتجات القياسي فردياً أو بالجملة مع اسم المنتج والسعر، اطبع ملصقات A4، صدّر SVG/PNG/ZIP، واقرأ صور الباركود محلياً.',
       descriptionEn:
         'Generate EAN-13, UPC-A, Code 128, Code 39 & ITF barcodes with price labels, batch A4 print sheets, ZIP export, and local scanning.',
+    },
+    lastVerified: '2026-12-24',
+  },
+  {
+    id: 'screen-audio-webcam-recorder',
+    slug: 'screen-audio-webcam-recorder',
+    section: 'file',
+    categoryAr: 'تسجيل الشاشة والوسائط',
+    categoryEn: 'Screen & Media Recording',
+    nameAr: 'مسجّل الشاشة والصوت والكاميرا الذكي',
+    nameEn: 'Smart Screen, Audio & Webcam Recorder',
+    altNamesAr: [
+      'مسجل الشاشة اون لاين بدون تحميل',
+      'تصوير الشاشة مع الصوت والكاميرا',
+      'مسجل شاشة المتصفح مجاني بدون علامة مائية',
+    ],
+    altNamesEn: [
+      'Online Screen Recorder No Watermark',
+      'Screen and Webcam PiP Recorder',
+      'Browser Screen Capture with Audio',
+    ],
+    shortDescAr:
+      'سجّل الشاشة الكاملة أو نافذة تطبيق أو تبويب متصفح مع المايكروفون وصوت النظام وكاميرا الويب (PiP) محلياً 100% وصدّر WebM/MP4.',
+    shortDescEn:
+      'Record your full screen, app window, or browser tab with microphone, system audio, and webcam PiP 100% locally. Export WebM/MP4.',
+    longDescAr:
+      'أداة تسجيل شاشة وصوت وكاميرا احترافية تعمل محلياً 100% داخل متصفحك دون رفع أي فيديو لأي خادم ودون علامات مائية. اختر بين الشاشة الكاملة أو نافذة تطبيق أو تبويب محدد، وادمج صوت المايكروفون مع صوت النظام الداخلي وكاميرا الويب المدمجة (Picture-in-Picture) مع اختيار موقعها وحجمها وشكل إطارها وعكسها أفقياً، وعد تنازلي 3-2-1 ومؤقت مباشر وإيقاف مؤقت واستئناف ومعاينة فورية وتنزيل مباشر.',
+    longDescEn:
+      'A 100% client-side screen, audio, and webcam recorder with zero uploads and zero watermarks. Capture your full screen, an application window, or a single browser tab, mix microphone audio with internal system audio, overlay a customizable Picture-in-Picture webcam bubble (corner position, size, shape, and mirror mode), use a 3-2-1 countdown, live timer, Pause/Resume controls, instant playback preview, and direct WebM/MP4 export.',
+    keywords: [
+      'مسجل الشاشة',
+      'تصوير الشاشة بالصوت',
+      'مسجل الشاشة والكاميرا',
+      'screen recorder online',
+      'screen and webcam recorder',
+      'client-side screen capture',
+      'webm mp4 recorder',
+    ],
+    synonyms: [
+      'تسجيل فيديو للشاشة بدون برامج',
+      'تسجيل شاشة الكمبيوتر بالصوت الداخلي',
+      'record browser tab with audio',
+      'pip webcam screen recorder',
+    ],
+    searchPhrases: [
+      'مسجل شاشة اون لاين مع كاميرا وصوت النظام',
+      'تصوير الشاشة بدون علامة مائية محلياً',
+      'record screen webcam microphone locally in browser',
+    ],
+    iconName: 'ScreenRecorderStudioCustom',
+    supportedInputFormats: ['Full Screen', 'App Window', 'Browser Tab', 'Microphone', 'Webcam'],
+    supportedOutputFormats: ['WebM', 'MP4'],
+    maxFileSizeMB: 0,
+    engineLocation: 'browser',
+    status: 'available',
+    isNew: true,
+    workbenchMode: 'screen-audio-webcam-recorder',
+    stepsAr: [
+      'اختر مصدر التسجيل (الشاشة الكاملة، نافذة تطبيق، أو تبويب متصفح) وحدد خيارات المايكروفون وصوت النظام وكاميرا الويب.',
+      'اضبط مكان وحجم وشكل إطار الكاميرا (PiP) ودقة التصدير (720p/1080p/Source) ومعدل الإطارات، ثم اضغط «ابدأ التسجيل».',
+      'استخدم أزرار الإيقاف المؤقت والاستئناف أو كتم المايك أثناء التسجيل، ثم اضغط «إيقاف ومعاينة» لتحميل الفيديو مباشرة بصيغة WebM أو MP4.',
+    ],
+    stepsEn: [
+      'Choose your capture source (Full Screen, App Window, or Browser Tab) and toggle Microphone, System Audio, and Webcam PiP.',
+      'Customize the webcam bubble position, size, shape, mirror toggle, resolution (720p/1080p/Source), and FPS, then click Start Recording.',
+      'Use Pause/Resume or Mute Mic anytime during capture, then click Stop & Preview to download your WebM or MP4 video immediately.',
+    ],
+    featuresAr: [
+      'تسجيل الشاشة الكاملة أو نافذة تطبيق أو تبويب متصفح محلياً 100% دون رفع أي بيانات أو علامات مائية.',
+      'دمج صوت المايكروفون مع صوت النظام الداخلي تلقائياً مع مؤشر حي لمستوى الصوت وزر كتم فوري.',
+      'كاميرا ويب مدمجة (Picture-in-Picture) مع اختيار الزاوية (4 مواضع)، الحجم (صغير/متوسط/كبير)، الشكل (دائري/دائري الحواف/مستطيل)، وخيار العكس الأفقي.',
+      'عد تنازلي اختياري (3 أو 5 ثوانٍ)، مؤقت مباشر، إيقاف مؤقت واستئناف، وسجل مقاطع متعددة في نفس الجلسة.',
+      'معاينة فورية داخل الصفحة وتصدير مباشر بصيغة WebM أو MP4 بدقة حتى 1080p و60 إطاراً/ثانية.',
+    ],
+    featuresEn: [
+      '100% browser-local full screen, app window, or browser tab recording with zero uploads and zero watermarks.',
+      'Automatic Web Audio mixing of microphone + system audio with live level meter and instant mute toggle.',
+      'Customizable Picture-in-Picture webcam bubble with 4 corner positions, 3 sizes, 3 frame shapes, and mirror flip.',
+      'Configurable 3s/5s countdown, live timer, Pause/Resume controls, and multi-take session clip history.',
+      'Instant in-page playback preview and direct WebM or MP4 download up to 1080p at 60 FPS.',
+    ],
+    limitationsAr: [
+      'بعض المتصفحات تتيح التقاط صوت النظام الداخلي بسهولة أكبر عند اختيار Chrome/Edge مع تفعيل «مشاركة الصوت» داخل نافذة الاختيار.',
+      'في المتصفحات التي لا تدعم ترميز MP4 مباشرةً عبر MediaRecorder، يتم التصدير تلقائياً بصيغة WebM عالية الجودة.',
+    ],
+    limitationsEn: [
+      'System audio capture works best on desktop Chrome/Edge when "Share audio" is enabled inside the browser picker dialog.',
+      'In browsers where MediaRecorder does not natively encode MP4, the tool automatically exports high-quality WebM.',
+    ],
+    relatedToolIds: ['video-to-audio', 'audio-trimmer-ringtone-maker', 'file-metadata-inspector'],
+    faqs: makeToolFaqs(
+      'مسجّل الشاشة والصوت والكاميرا الذكي',
+      'Smart Screen, Audio & Webcam Recorder',
+      [
+        [
+          'هل تُرفع مقاطع الفيديو المسجلة إلى أي خادم خارجي؟',
+          'Are recorded videos uploaded to any server?',
+          'لا إطلاقاً. تتم عملية التقاط الشاشة ودمج الصوت والكاميرا وتشفير الفيديو محلياً 100% داخل ذاكرة متصفحك دون إرسال أي بايت لأي خادم.',
+          'Never. Screen capture, audio mixing, webcam compositing, and video encoding execute 100% inside your browser memory with zero server uploads.',
+        ],
+        [
+          'هل يمكنني اختيار تسجيل نافذة واحدة أو تبويب فقط؟',
+          'Can I record a single app window or browser tab?',
+          'نعم، يمكنك الاختيار بين الشاشة الكاملة، أو نافذة تطبيق محدد، أو تبويب متصفح واحد مباشرة من لوحة التحكم.',
+          'Yes—pick Full Screen, App Window, or Browser Tab directly from the capture source controls.',
+        ],
+        [
+          'كيف أسجل صوت النظام الداخلي والمايكروفون معاً؟',
+          'How do I record system audio and microphone together?',
+          'فعّل خياري «المايكروفون» و«صوت النظام الداخلي»، ثم فعّل خيار «مشاركة الصوت» داخل نافذة اختيار الشاشة في المتصفح ليتم دمجهما تلقائياً.',
+          'Enable both Microphone and System Audio, then toggle "Share audio" inside the browser picker dialog; the built-in mixer combines both tracks automatically.',
+        ],
+        [
+          'هل تدعم الأداة إظهار كاميرا الويب فوق الشاشة (PiP)؟',
+          'Does it support a webcam Picture-in-Picture overlay?',
+          'نعم، يمكنك تفعيل كاميرا الويب واختيار مكانها في الزوايا الأربع وحجمها (صغير/متوسط/كبير) وشكل الإطار (دائري/دائري الحواف/مستطيل) وعكسها أفقياً.',
+          'Yes—toggle Webcam PiP and customize its corner position, size (sm/md/lg), frame shape (circle/rounded/rect), and horizontal mirror mode.',
+        ],
+        [
+          'هل يمكنني إيقاف التسجيل مؤقتاً ثم استئنافه؟',
+          'Can I pause and resume recording?',
+          'نعم، استخدم زر «إيقاف مؤقت / استئناف» في الشريط العلوي الملاصق لإيقاف الزمن والتسجيل مؤقتاً ثم المتابعة في نفس ملف الفيديو.',
+          'Yes—click Pause and Resume on the sticky top toolbar anytime to continue seamlessly inside the same video file.',
+        ],
+        [
+          'لماذا يُصدّر الفيديو أحياناً بصيغة WebM عند اختيار MP4؟',
+          'Why does MP4 sometimes fall back to WebM?',
+          'بعض المتصفحات لا تدعم ترميز MP4 مباشرة عبر واجهة MediaRecorder؛ في هذه الحالة تحفظ الأداة التسجيل تلقائياً بصيغة WebM عالية الجودة دون فقدان الفيديو.',
+          'Some browsers do not natively encode MP4 via MediaRecorder; when unsupported, the recorder automatically saves high-quality WebM without losing your clip.',
+        ],
+        [
+          'هل يضيف المسجل أي علامة مائية أو يضع حداً للمدة؟',
+          'Are there watermarks or recording time limits?',
+          'لا توجد أي علامات مائية أو قيود زمنية مصطنعة؛ يعتمد الحد العملي فقط على مساحة الذاكرة المتاحة في جهازك.',
+          'Zero watermarks and zero artificial limits—practical recording length depends only on your device memory.',
+        ],
+        [
+          'هل يوجد عد تنازلي قبل بدء التسجيل؟',
+          'Is there a countdown before recording begins?',
+          'نعم، يمكنك اختيار عد تنازلي لمدة 3 ثوانٍ أو 5 ثوانٍ أو إيقافه لبدء التسجيل فوراً.',
+          'Yes—choose a 3-second countdown, 5-second countdown, or turn it off for instant capture.',
+        ],
+        [
+          'هل يمكنني كتم المايكروفون أثناء التسجيل؟',
+          'Can I mute my microphone while recording?',
+          'نعم، يظهر زر سريع لكتم أو تشغيل المايكروفون داخل الشريط العلوي الملاصق مع مؤشر حي لمستوى الصوت.',
+          'Yes—use the quick Mute/Unmute Mic button right in the sticky toolbar alongside the live level meter.',
+        ],
+        [
+          'ما هي المتصفحات المدعومة؟',
+          'Which browsers are supported?',
+          'تعمل الأداة بأعلى كفاءة على الإصدارات الحديثة من Google Chrome وMicrosoft Edge وMozilla Firefox على أجهزة سطح المكتب.',
+          'It works best on modern desktop versions of Google Chrome, Microsoft Edge, and Mozilla Firefox.',
+        ],
+      ]
+    ),
+    seo: {
+      titleAr: 'مسجّل الشاشة والصوت والكاميرا اون لاين بدون علامة مائية | حلول الملفات',
+      titleEn: 'Screen, Audio & Webcam Recorder Online (100% Local, No Watermark)',
+      descriptionAr:
+        'سجّل الشاشة الكاملة أو نافذة تطبيق أو تبويب متصفح مع المايكروفون وصوت النظام وكاميرا الويب (PiP) محلياً 100% وصدّر WebM/MP4 بدون علامة مائية.',
+      descriptionEn:
+        'Record full screen, app windows, or browser tabs with mic, system audio, and webcam PiP 100% locally. Pause/resume, countdown, and export WebM/MP4.',
+    },
+    lastVerified: '2026-12-24',
+  },
+  {
+    id: 'video-trimmer-aspect-resizer',
+    slug: 'video-trimmer-aspect-resizer',
+    section: 'file',
+    categoryAr: 'تحرير وتقطيع الفيديو',
+    categoryEn: 'Video Trimming & Resizing',
+    nameAr: 'مُقطّع ومُغيّر أبعاد الفيديو الاحترافي',
+    nameEn: 'Smart Video Trimmer & Aspect Ratio Resizer',
+    altNamesAr: [
+      'قص الفيديو اون لاين بدون علامة مائية',
+      'تغيير مقاس الفيديو لريلز وتيك توك',
+      'تحويل فيديو 16:9 إلى 9:16 بخلفية ضبابية',
+    ],
+    altNamesEn: [
+      'Online Video Trimmer No Watermark',
+      'Video Aspect Ratio Converter 9:16',
+      'Crop & Resize Video in Browser',
+    ],
+    shortDescAr:
+      'قص الفيديو بدقة عبر خط زمني تفاعلي وغيّر أبعاده لـ YouTube وReels وTikTok وInstagram مع خلفية ضبابية ذكية أو لون أو ملء كامل محلياً 100%.',
+    shortDescEn:
+      'Trim videos with an interactive timeline and resize aspect ratios for YouTube, Reels, TikTok, and Instagram with smart blurred backdrop, solid pad, or crop—100% local.',
+    longDescAr:
+      'استوديو متكامل يعمل 100% محلياً داخل متصفحك بدون رفع أي فيديو أو علامة مائية: ارفع أي مقطع فيديو أو جرّب مقطعاً تجريبياً مدمجاً، حدّد نقطتي البداية والنهاية عبر خط زمني تفاعلي مع تشغيل المقطع المحدد ومعاينة حية، وغيّر نسبة الأبعاد فوراً لمقاسات 16:9 و9:16 و1:1 و4:5 أو أي مقاس مخصص. يدعم خلفية ضبابية ذكية (مع تحكم في شدة التمويه)، أو تعبئة بلون موحد، أو ملء/قص الإطار، بالإضافة إلى خيار الاحتفاظ بالصوت أو كتمه والتصدير المباشر بصيغة WebM أو MP4.',
+    longDescEn:
+      'A complete 100% browser-local video editing studio with zero uploads and zero watermarks. Load any video or launch the built-in demo clip, trim start and end points on an interactive timeline with selection playback and exact timecodes, and reframe instantly to 16:9, 9:16, 1:1, 4:5, original, or custom dimensions. Choose between a smart blurred backdrop (with adjustable blur strength), solid color padding, or fill/crop cover mode, keep or mute original audio, and export directly to WebM or MP4.',
+    keywords: [
+      'تقطيع الفيديو اون لاين',
+      'قص الفيديو بدون علامة مائية',
+      'تغيير ابعاد الفيديو ريلز تيك توك',
+      'video trimmer online',
+      'video aspect ratio resizer',
+      'convert 16:9 to 9:16 blurred background',
+      'قص وتعديل مقاس الفيديو محليا',
+    ],
+    synonyms: [
+      'قص مقطع فيديو من البداية والنهاية',
+      'تحويل فيديو عرضي إلى طولي للريلز',
+      'crop video aspect ratio online free',
+      'blur background vertical video converter',
+    ],
+    searchPhrases: [
+      'مقطع ومغير ابعاد الفيديو محليا بدون رفع',
+      'تحويل فيديو يوتيوب 16:9 الى ريلز 9:16 بخلفية ضبابية',
+      'trim and resize video aspect ratio in browser webm mp4',
+    ],
+    iconName: 'VideoTrimmerResizerCustom',
+    supportedInputFormats: ['MP4', 'WebM', 'MOV', 'MKV', 'OGV'],
+    supportedOutputFormats: ['WebM', 'MP4'],
+    maxFileSizeMB: 500,
+    engineLocation: 'browser',
+    status: 'available',
+    isNew: true,
+    workbenchMode: 'video-trimmer-aspect-resizer',
+    stepsAr: [
+      'ارفع ملف الفيديو من جهازك بالسحب والإفلات أو اضغط «فيديو تجريبي» لاختبار الأداة فوراً دون أي رفع خارجي.',
+      'حدد نقطتي البداية والنهاية على الخط الزمني التفاعلي، واختر نسبة الأبعاد (16:9، 9:16، 1:1، 4:5، مخصص) ونمط الخلفية والصوت.',
+      'اضغط «تصدير الفيديو» لمراقبة شريط التقدم، ثم عاين النتيجة مباشرةً وحمّل ملف WebM أو MP4 بدون علامة مائية.',
+    ],
+    stepsEn: [
+      'Drag and drop your video file or click Load Demo Clip to test immediately—everything stays strictly on your device.',
+      'Set exact start and end handles on the interactive timeline, choose an aspect preset (16:9, 9:16, 1:1, 4:5, custom), backdrop style, and audio toggle.',
+      'Click Export Video to track real-time progress, preview the finished clip inline, and download WebM or MP4 with zero watermark.',
+    ],
+    featuresAr: [
+      'معالجة محلية 100% داخل المتصفح عبر Canvas وMediaRecorder بدون رفع أي فيديو أو علامات مائية.',
+      'خط زمني تفاعلي مع مقابض البداية والنهاية، شريط التمرير، أزرار التعيين من الموضع الحالي، وتشغيل الجزء المحدد فقط.',
+      'قوالب أبعاد جاهزة للسوشيال ميديا: YouTube 16:9، Reels/TikTok/Shorts 9:16، Instagram 1:1 و4:5، الأصلي، أو مقاس مخصص.',
+      'ثلاثة أنماط احترافية للتأطير: خلفية ضبابية ذكية مع مؤشر تمويه، تعبئة بلون موحد، أو ملء وقص الإطار (Cover).',
+      'خيار الاحتفاظ بالصوت الأصلي أو كتمه، مع تقدير حجم الملف المصدّر وتصدير بصيغة WebM أو MP4.',
+    ],
+    featuresEn: [
+      '100% browser-local processing via Canvas & MediaRecorder with zero server uploads and zero watermarks.',
+      'Interactive timeline with start/end handles, seek bar, Set Start/End Here buttons, and Play Selection loop preview.',
+      'Ready social aspect presets: YouTube 16:9, Reels/TikTok/Shorts 9:16, Instagram 1:1 & 4:5, Original, or Custom W×H.',
+      'Three framing styles: Smart Blurred Backdrop with blur slider, Solid Color pad with swatches, or Fill/Crop cover mode.',
+      'Keep Original or Mute Audio toggle, live output size estimate, and direct WebM or MP4 export with cancel support.',
+    ],
+    limitationsAr: [
+      'يتم التصدير في الزمن الحقيقي داخل المتصفح للحفاظ على الدقة الكاملة وتزامن الصوت والصورة دون أي خوادم.',
+      'في المتصفحات التي لا تدعم ترميز MP4 مباشرةً عبر MediaRecorder، يتم التصدير تلقائياً بصيغة WebM عالية الجودة.',
+    ],
+    limitationsEn: [
+      'Browser-local export runs in real time to guarantee frame-accurate rendering and smooth audio-video sync with zero servers.',
+      'If your browser does not natively encode MP4 via MediaRecorder, the tool automatically exports high-quality WebM.',
+    ],
+    relatedToolIds: ['screen-audio-webcam-recorder', 'video-to-audio', 'audio-trimmer-ringtone-maker'],
+    faqs: makeToolFaqs(
+      'مُقطّع ومُغيّر أبعاد الفيديو الاحترافي',
+      'Smart Video Trimmer & Aspect Ratio Resizer',
+      [
+        [
+          'هل يُرفع ملف الفيديو الخاص بي إلى أي خادم خارجي؟',
+          'Is my video file uploaded to any external server?',
+          'لا إطلاقاً. تتم قراءة الفيديو وتقطيعه وتغيير أبعاده وتشفيره محلياً 100% داخل ذاكرة متصفحك دون إرسال أي بيانات للإنترنت.',
+          'Never. Video decoding, trimming, reframing, and encoding run 100% inside your browser memory with zero bytes sent over the network.',
+        ],
+        [
+          'كيف أحوّل فيديو عرضي (16:9) إلى طولي (9:16) لـ Reels وTikTok بدون قص المحتوى؟',
+          'How do I convert a 16:9 video to 9:16 for Reels/TikTok without cropping subjects?',
+          'اختر قالب 9:16 ثم فعّل نمط «خلفية ضبابية ذكية»؛ سيظهر الفيديو كاملاً في المنتصف فوق خلفية ضبابية متناسقة مأخوذة من نفس المشهد.',
+          'Pick the 9:16 preset and select Smart Blurred Backdrop; your entire video stays visible in the center over a soft blurred background derived from the same frame.',
+        ],
+        [
+          'ما هي مقاسات الأبعاد الجاهزة المدعومة؟',
+          'Which aspect ratio presets are included?',
+          'تدعم الأداة مقاسات YouTube (16:9)، وReels/TikTok/Shorts (9:16)، وInstagram Square (1:1)، وInstagram Feed (4:5)، والأبعاد الأصلية، بالإضافة إلى إدخال أي عرض وارتفاع مخصص.',
+          'It includes YouTube (16:9), Reels/TikTok/Shorts (9:16), Instagram Square (1:1), Instagram Feed (4:5), Original ratio, plus custom width and height inputs.',
+        ],
+        [
+          'هل يمكنني استخدام خلفية بلون موحد بدلاً من التمويه؟',
+          'Can I use a solid color background instead of blur?',
+          'نعم، اختر نمط «تعبئة بلون موحد» ثم اختر أي لون من الألوان السريعة الجاهزة أو عبر منتقي الألوان الحر.',
+          'Yes—switch to Solid Color Pad and pick one of the quick swatches or any custom hex color.',
+        ],
+        [
+          'هل يمكنني كتم صوت الفيديو عند التصدير؟',
+          'Can I mute the audio track when exporting?',
+          'نعم، يتوفر زر تبديل فوري بين «الاحتفاظ بالصوت الأصلي» و«كتم الصوت» لإنتاج مقاطع صامتة جاهزة للموسيقى أو الخلفيات.',
+          'Yes—toggle instantly between Keep Original Audio and Mute Audio to produce clean silent loops or clips.',
+        ],
+        [
+          'كيف يعمل خيار «تشغيل المقطع المحدد» قبل التصدير؟',
+          'How does Play Selection work before exporting?',
+          'يقوم هذا الزر بتشغيل الفيديو حصراً بين نقطتي البداية والنهاية المحددتين مع التكرار لمراجعة القطع بدقة قبل بدء التصدير.',
+          'It plays and loops exclusively between your Start and End handles so you can verify the exact cut before exporting.',
+        ],
+        [
+          'لماذا يتم تصدير الملف أحياناً بصيغة WebM عند اختيار MP4؟',
+          'Why does MP4 sometimes fall back to WebM?',
+          'بعض المتصفحات لا تدعم ترميز MP4 مباشرةً عبر واجهة MediaRecorder؛ في هذه الحالة تحفظ الأداة الفيديو تلقائياً بصيغة WebM عالية الجودة مع إشعار واضح.',
+          'Some browsers do not natively encode MP4 via MediaRecorder; when unavailable, the exporter cleanly falls back to high-quality WebM and displays a clear notice.',
+        ],
+        [
+          'هل يضيف التصدير أي علامة مائية؟',
+          'Does the exported video include any watermark?',
+          'لا توجد أي علامات مائية أو شعارات أو اشتراكات مخفية، ويمكنك تصدير عدد غير محدود من المقاطع مجاناً.',
+          'Zero watermarks, zero logos, and zero hidden subscriptions—export unlimited clips for free.',
+        ],
+        [
+          'هل يمكنني تجربة الأداة دون رفع فيديو من جهازي؟',
+          'Can I test the tool without uploading my own video?',
+          'نعم، اضغط زر «فيديو تجريبي» داخل مساحة العمل لتوليد مقطع فيديو تجريبي محلياً في المتصفح وتجربة التقطيع وتغيير الأبعاد فوراً.',
+          'Yes—click Load Demo Clip inside the workspace to synthesize a short sample video locally and try trimming and reframing right away.',
+        ],
+        [
+          'لماذا يستغرق التصدير وقتاً يعادل مدة المقطع المحدد؟',
+          'Why does export take roughly the duration of the trimmed clip?',
+          'لأن المتصفح يعيد رسم الإطارات ومزج الصوت محلياً في الزمن الحقيقي لضمان تزامن مثالي ودقة عالية بدون الحاجة لخوادم سحابية أو برامج ثقيلة.',
+          'Because local browser rendering captures frames and audio in real time to guarantee smooth audio-video sync without cloud servers or heavy software.',
+        ],
+      ]
+    ),
+    seo: {
+      titleAr: 'مُقطّع ومُغيّر أبعاد الفيديو اون لاين (محلي 100% بدون علامة مائية)',
+      titleEn: 'Video Trimmer & Aspect Ratio Resizer Online (100% Local, No Watermark)',
+      descriptionAr:
+        'قص الفيديو وغيّر أبعاده لـ YouTube وReels وTikTok وInstagram مع خلفية ضبابية ذكية أو لون موحد وكتم الصوت وتصدير WebM/MP4 محلياً 100%.',
+      descriptionEn:
+        'Trim videos on an interactive timeline and resize for YouTube, Reels, TikTok & Instagram with smart blur backdrop, solid pad, crop, mute toggle & WebM/MP4 export.',
     },
     lastVerified: '2026-12-24',
   },

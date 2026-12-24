@@ -113,6 +113,8 @@ import {
   AiBgRemoverStudioIcon,
   VideoCompressorAudioIcon,
 } from '../icons/Stage2ToolIcons.tsx';
+import { ScreenRecorderStudioIcon } from '../icons/ScreenRecorderIcon.tsx';
+import { VideoTrimmerResizerIcon } from '../icons/VideoTrimmerIcon.tsx';
 import type { Language, ToolDefinition } from '../../types/tools.ts';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -256,6 +258,10 @@ export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefi
             <AiBgRemoverStudioIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
           ) : tool.iconName === 'VideoCompressorAudioCustom' ? (
             <VideoCompressorAudioIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'ScreenRecorderStudioCustom' ? (
+            <ScreenRecorderStudioIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'VideoTrimmerResizerCustom' ? (
+            <VideoTrimmerResizerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
           ) : (
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--purple-panel)] text-[var(--accent-text)]">
               <Icon className="h-5 w-5" />

@@ -189,6 +189,14 @@ const AiBackgroundRemoverWorkbench = lazy(() =>
 const BarcodeGenScannerWorkbench = lazy(() =>
   import('../components/workspace/BarcodeGenScannerWorkbench.tsx').then((m) => ({ default: m.BarcodeGenScannerWorkbench }))
 );
+const ScreenRecorderWorkbench = lazy(() =>
+  import('../components/workspace/ScreenRecorderWorkbench.tsx').then((m) => ({ default: m.ScreenRecorderWorkbench }))
+);
+const VideoTrimmerResizerWorkbench = lazy(() =>
+  import('../components/workspace/VideoTrimmerResizerWorkbench.tsx').then((m) => ({
+    default: m.VideoTrimmerResizerWorkbench,
+  }))
+);
 const ColorContrastWorkbench = lazy(() =>
   import('../components/workspace/ColorContrastWorkbench.tsx').then((m) => ({ default: m.ColorContrastWorkbench }))
 );
@@ -260,6 +268,8 @@ import {
   AiBgRemoverStudioIcon,
   VideoCompressorAudioIcon,
 } from '../components/icons/Stage2ToolIcons.tsx';
+import { ScreenRecorderStudioIcon } from '../components/icons/ScreenRecorderIcon.tsx';
+import { VideoTrimmerResizerIcon } from '../components/icons/VideoTrimmerIcon.tsx';
 const BoxShadowNeumorphismWorkbench = lazy(() =>
   import('../components/workspace/BoxShadowNeumorphismWorkbench.tsx').then((m) => ({
     default: m.BoxShadowNeumorphismWorkbench,
@@ -875,6 +885,14 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       return <AiBackgroundRemoverWorkbench />;
     }
 
+    if (tool.workbenchMode === 'screen-audio-webcam-recorder') {
+      return <ScreenRecorderWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'video-trimmer-aspect-resizer') {
+      return <VideoTrimmerResizerWorkbench />;
+    }
+
     if (tool.workbenchMode === 'color-contrast-checker') {
       return <ColorContrastWorkbench />;
     }
@@ -1047,6 +1065,12 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
             {tool.iconName === 'VideoCompressorAudioCustom' && (
               <VideoCompressorAudioIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
             )}
+            {tool.iconName === 'ScreenRecorderStudioCustom' && (
+              <ScreenRecorderStudioIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'VideoTrimmerResizerCustom' && (
+              <VideoTrimmerResizerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
             {seoConfig && seoLocale ? (
               <p className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
                 {seoLocale.name}
@@ -1128,7 +1152,9 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
               <span>{ui.maxFileLimit}</span>
             </div>
             <p className="mt-1 font-mono-tabular text-xs font-bold text-[var(--text-primary)]">
-              {tool.maxFileSizeMB > 0
+              {tool.id === 'screen-audio-webcam-recorder'
+                ? t('غير محدود (ذاكرة الجهاز)', 'Unlimited (Browser Memory)')
+                : tool.maxFileSizeMB > 0
                 ? t(`${tool.maxFileSizeMB} ميجابايت للملف`, `${tool.maxFileSizeMB} MB per file`)
                 : t('إدخال نصي (حتى 2000 حرف)', 'Text prompt (up to 2000 chars)')}
             </p>
@@ -1202,7 +1228,9 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
               tool.id === 'pro-qr-generator-scanner' ||
               tool.id === 'barcode-generator-scanner' ||
               tool.id === 'remove-background' ||
-              tool.id === 'video-to-audio'
+              tool.id === 'video-to-audio' ||
+              tool.id === 'screen-audio-webcam-recorder' ||
+              tool.id === 'video-trimmer-aspect-resizer'
             }
           >
             {renderWorkspace()}

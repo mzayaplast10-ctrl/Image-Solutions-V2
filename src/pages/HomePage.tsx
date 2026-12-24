@@ -33,6 +33,8 @@ const SECTION_ICONS = {
 const INITIAL_VISIBLE_COUNT = 32;
 
 const FEATURED_TOOL_ORDER = [
+  'video-trimmer-aspect-resizer',
+  'screen-audio-webcam-recorder',
   'remove-background',
   'video-to-audio',
   'pro-qr-generator-scanner',

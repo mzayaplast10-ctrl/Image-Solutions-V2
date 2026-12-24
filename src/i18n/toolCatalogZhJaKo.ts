@@ -119,6 +119,8 @@ export const TOOL_CATALOG_ZH_JA_KO: Record<
     'bulk-text-list-transformer': ['批量文本与列表转换器', '排序、去重、添加前后缀并自动提取邮箱、链接与电话号码。'],
     'pro-qr-generator-scanner': ['带Logo专业二维码生成器与扫描器', '支持Logo、渐变色与自定义点型的QR码生成（网址、Wi-Fi、WhatsApp、名片）及本地扫码。'],
     'barcode-generator-scanner': ['全能商品条形码生成器与扫描器', '支持单个/批量EAN-13、UPC-A、Code 128、Code 39、ITF生成、A4标签排版与本地扫描。'],
+    'screen-audio-webcam-recorder': ['智能屏幕、音频与摄像头录制器', '100% 本地录制全屏、窗口或标签页，支持麦克风、系统声音与画中画摄像头，导出 WebM/MP4。'],
+    'video-trimmer-aspect-resizer': ['智能视频裁剪与比例缩放器', '通过交互式时间轴精准剪辑视频，支持 16:9、9:16、1:1、4:5 及自定义比例、智能模糊背景、纯色填充与本地 WebM/MP4 导出。'],
   },
   ja: {
     'resize-image': ['画像リサイズ', 'ピクセル・割合・SNSプリセットで正確にサイズ変更。'],
@@ -233,6 +235,8 @@ export const TOOL_CATALOG_ZH_JA_KO: Record<
     'bulk-text-list-transformer': ['一括テキスト・リスト変換ツール', '並べ替え、重複削除、接頭辞/接尾辞、メール・URL・電話抽出に対応。'],
     'pro-qr-generator-scanner': ['ロゴ入りプロQRコード作成・スキャナー', 'ロゴ・グラデーション・カスタム形状のQRコード（URL、Wi-Fi、WhatsApp、vCard）を作成しローカルで読み取り。'],
     'barcode-generator-scanner': ['万能バーコード作成・スキャナー', 'EAN-13・UPC-A・Code 128・Code 39・ITFの単体/一括生成、A4ラベル印刷、ローカル読み取りに対応。'],
+    'screen-audio-webcam-recorder': ['スマート画面・音声・カメラ録画ツール', '画面全体・ウィンドウ・タブをマイク、システム音声、WebカメラPiP付きで100%ローカル録画（WebM/MP4）。'],
+    'video-trimmer-aspect-resizer': ['スマート動画トリマー＆縦横比リサイズ', '対話型タイムラインで動画をカットし、ぼかし背景・単色・クロップ対応で16:9・9:16・1:1・4:5へ100%ローカル変換。'],
   },
   ko: {
     'resize-image': ['이미지 크기 조정', '픽셀, 비율, SNS 프리셋으로 가로·세로를 정확히 조정합니다.'],
@@ -347,5 +351,7 @@ export const TOOL_CATALOG_ZH_JA_KO: Record<
     'bulk-text-list-transformer': ['대량 텍스트·목록 변환기', '정렬, 중복 제거, 접두/접미사 추가 및 이메일·URL·전화번호 자동 추출.'],
     'pro-qr-generator-scanner': ['로고 삽입 프로 QR 코드 생성기 및 스캐너', '로고·그라디언트·맞춤 스타일 QR 코드(URL, Wi-Fi, WhatsApp, vCard)를 생성하고 로컬에서 스캔하세요.'],
     'barcode-generator-scanner': ['범용 바코드 생성기 및 스캐너', '단일/일괄 EAN-13, UPC-A, Code 128, Code 39, ITF 생성, A4 라벨 인쇄 및 로컬 스캔 지원.'],
+    'screen-audio-webcam-recorder': ['스마트 화면·오디오·웹캠 녹화기', '전체 화면·창·탭을 마이크, 시스템 오디오, 웹캠 PiP와 함께 100% 로컬 녹화하고 WebM/MP4로 저장하세요.'],
+    'video-trimmer-aspect-resizer': ['스마트 영상 자르기 및 비율 변환기', '대화형 타임라인으로 영상을 자르고 흐림 배경·단색·크롭 모드로 16:9, 9:16, 1:1, 4:5 비율로 100% 로컬 변환하세요.'],
   },
 };

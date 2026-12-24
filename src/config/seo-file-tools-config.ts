@@ -1667,4 +1667,168 @@ export const SEO_FILE_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
       ],
     },
   },
+  'screen-audio-webcam-recorder': {
+    slug: 'screen-audio-webcam-recorder',
+    category: 'files',
+    toolId: 'screen-audio-webcam-recorder',
+    relatedSlugs: ['video-to-audio', 'audio-trimmer-ringtone-maker', 'file-metadata-inspector'],
+    ar: {
+      name: 'مسجّل الشاشة والصوت والكاميرا الذكي',
+      title: 'مسجّل الشاشة والصوت والكاميرا أون لاين (محلي 100% بدون علامة مائية)',
+      description:
+        'سجّل الشاشة الكاملة أو نافذة تطبيق أو تبويب متصفح مع المايكروفون وصوت النظام وكاميرا الويب (PiP) محلياً 100% بدون رفع وصدّر WebM/MP4.',
+      keywords: [
+        'مسجل الشاشة اون لاين',
+        'تصوير الشاشة مع الصوت والكاميرا',
+        'مسجل شاشة بدون علامة مائية',
+        'تسجيل الشاشة صوت النظام',
+        'مسجل شاشة محلي في المتصفح',
+      ],
+      h1: 'مسجّل الشاشة والصوت والكاميرا الذكي (محلي 100% بدون رفع)',
+      intro:
+        'سجّل شروحاتك واجتماعاتك وعروضك التقديمية مباشرة داخل متصفحك بدون تثبيت برامج وبدون علامات مائية. يدعم اختيار الشاشة أو النافذة أو التبويب، دمج المايكروفون وصوت النظام، كاميرا ويب مدمجة (PiP) قابلة للتخصيص، عد تنازلي 3-2-1، إيقاف مؤقت واستئناف، ومعاينة وتصدير فوري بصيغة WebM أو MP4.',
+      steps: [
+        'اختر مصدر التسجيل (الشاشة الكاملة، نافذة تطبيق، أو تبويب متصفح) وفعّل المايكروفون أو صوت النظام أو كاميرا الويب.',
+        'اضبط مكان وحجم وشكل نافذة الكاميرا (PiP) ودقة التصدير (720p/1080p/Source) ومعدل الإطارات، ثم اضغط «ابدأ التسجيل».',
+        'تحكم بالتسجيل عبر أزرار الإيقاف المؤقت والاستئناف أو كتم المايك، ثم اضغط «إيقاف ومعاينة» لتحميل الفيديو مباشرة.',
+      ],
+      faqs: [
+        {
+          question: 'هل تُرفع التسجيلات إلى أي خادم خارجي؟',
+          answer:
+            'لا إطلاقاً؛ يعمل المسجل 100% محلياً داخل ذاكرة المتصفح ولا يغادر أي مقطع فيديو جهازك.',
+        },
+        {
+          question: 'كيف أسجل صوت النظام الداخلي والمايكروفون معاً؟',
+          answer:
+            'فعّل الخيارين في اللوحة الجانبية ثم فعّل خيار «مشاركة الصوت» داخل نافذة اختيار الشاشة في Chrome أو Edge ليتم دمجهما تلقائياً.',
+        },
+        {
+          question: 'هل يدعم التصدير بصيغة MP4 وWebM؟',
+          answer:
+            'نعم، يمكنك اختيار WebM أو MP4، وإذا لم يدعم متصفحك ترميز MP4 مباشرةً عبر MediaRecorder سيتم التصدير تلقائياً بصيغة WebM عالية الجودة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Smart Screen, Audio & Webcam Recorder',
+      title: 'Free Screen, Audio & Webcam Recorder Online (100% Local, No Watermark)',
+      description:
+        'Record full screen, app window, or browser tab with mic, system audio, and webcam PiP 100% locally in your browser. Export WebM/MP4 with zero watermarks.',
+      keywords: [
+        'online screen recorder',
+        'screen and webcam recorder',
+        'screen recorder no watermark',
+        'record browser tab with audio',
+        'client-side screen capture webm mp4',
+      ],
+      h1: 'Smart Screen, Audio & Webcam Recorder (100% Local & Private)',
+      intro:
+        'Capture tutorials, product demos, and presentations right inside your browser with zero software installs and zero watermarks. Pick full screen, window, or tab capture, mix microphone and system audio, overlay a customizable webcam PiP bubble, enjoy 3-2-1 countdown and Pause/Resume controls, and download WebM or MP4 immediately.',
+      steps: [
+        'Select your capture source (Full Screen, App Window, or Browser Tab) and toggle Microphone, System Audio, or Webcam PiP.',
+        'Adjust PiP corner position, size, frame shape, mirror flip, resolution (720p/1080p/Source), and FPS, then click Start Recording.',
+        'Use Pause/Resume or Mute Mic during capture, then click Stop & Preview to play back and download your video immediately.',
+      ],
+      faqs: [
+        {
+          question: 'Are my screen recordings uploaded to any server?',
+          answer:
+            'Never. Capture, audio mixing, webcam compositing, and encoding happen 100% inside your browser memory.',
+        },
+        {
+          question: 'How do I capture both system audio and my microphone?',
+          answer:
+            'Toggle both options on and check "Share audio" in the browser picker dialog; the local Web Audio mixer blends them automatically.',
+        },
+        {
+          question: 'Does it export both WebM and MP4?',
+          answer:
+            'Yes—choose WebM or MP4. If your browser does not natively encode MP4 via MediaRecorder, it automatically falls back to high-quality WebM.',
+        },
+      ],
+    },
+  },
+  'video-trimmer-aspect-resizer': {
+    slug: 'video-trimmer-aspect-resizer',
+    category: 'files',
+    toolId: 'video-trimmer-aspect-resizer',
+    relatedSlugs: ['screen-audio-webcam-recorder', 'video-to-audio', 'audio-trimmer-ringtone-maker'],
+    ar: {
+      name: 'مُقطّع ومُغيّر أبعاد الفيديو الاحترافي',
+      title: 'مُقطّع ومُغيّر أبعاد الفيديو أون لاين (16:9، 9:16، 1:1 محلي 100%)',
+      description:
+        'قص الفيديو بدقة عبر خط زمني تفاعلي وغيّر أبعاده لـ YouTube وReels وTikTok مع خلفية ضبابية ذكية أو لون موحد وتصدير WebM/MP4 محلياً بدون علامة مائية.',
+      keywords: [
+        'تقطيع الفيديو اون لاين',
+        'تغيير ابعاد الفيديو ريلز تيك توك',
+        'قص الفيديو بدون علامة مائية',
+        'تحويل فيديو 16:9 الى 9:16',
+        'مقطع فيديو محلي في المتصفح',
+      ],
+      h1: 'مُقطّع ومُغيّر أبعاد الفيديو الاحترافي (محلي 100% بدون رفع)',
+      intro:
+        'قص مقاطع الفيديو وغيّر نسب أبعادها فوراً لمنصات YouTube وInstagram وTikTok وShorts مباشرة داخل متصفحك بدون رفع وبدون علامات مائية. يضم خطاً زمنياً تفاعلياً مع تشغيل المقطع المحدد، وخلفية ضبابية ذكية، وتعبئة بلون موحد، وقص ملء الإطار، وخيار كتم الصوت، وتصدير WebM/MP4.',
+      steps: [
+        'ارفع الفيديو بالسحب والإفلات أو اضغط «فيديو تجريبي» لإنشاء مقطع فوري محلياً بدون أي رفع لخادم.',
+        'حدد نقطتي البداية والنهاية على الخط الزمني التفاعلي واختر نسبة الأبعاد (16:9، 9:16، 1:1، 4:5، مخصص) ونمط الخلفية والصوت.',
+        'اضغط «تصدير الفيديو» لمشاهدة التقدم المباشر، ثم عاين المقطع النهائي وحمّله بصيغة WebM أو MP4.',
+      ],
+      faqs: [
+        {
+          question: 'هل تُرفع الفيديوهات إلى أي خادم خارجي؟',
+          answer:
+            'لا إطلاقاً؛ تتم معالجة وتقطيع وتغيير أبعاد وتصدير الفيديو 100% محلياً داخل ذاكرة المتصفح.',
+        },
+        {
+          question: 'كيف أحوّل فيديو أفقي 16:9 إلى 9:16 دون قص المشهد؟',
+          answer:
+            'اختر قالب 9:16 ونمط «خلفية ضبابية ذكية» ليظهر الفيديو كاملاً في المنتصف فوق خلفية متناسقة مموهة.',
+        },
+        {
+          question: 'هل يدعم التصدير بصيغة MP4 وWebM بدون علامة مائية؟',
+          answer:
+            'نعم، يدعم التصدير بصيغتي WebM وMP4 بدون أي علامة مائية، مع تحويل تلقائي إلى WebM إن لم يدعم المتصفح ترميز MP4 مباشرة.',
+        },
+      ],
+    },
+    en: {
+      name: 'Smart Video Trimmer & Aspect Ratio Resizer',
+      title: 'Free Video Trimmer & Aspect Ratio Resizer Online (100% Local, No Watermark)',
+      description:
+        'Trim videos on an interactive timeline and resize for YouTube, Reels, TikTok & Instagram with smart blur backdrop, solid color pad, or crop—export WebM/MP4 locally.',
+      keywords: [
+        'online video trimmer',
+        'video aspect ratio resizer',
+        'convert 16:9 to 9:16 online',
+        'client-side video editor no watermark',
+        'trim resize video webm mp4',
+      ],
+      h1: 'Smart Video Trimmer & Aspect Ratio Resizer (100% Local & Private)',
+      intro:
+        'Trim clips and reframe aspect ratios for YouTube, Reels, TikTok, Shorts, and Instagram right in your browser with zero uploads and zero watermarks. Includes an interactive timeline with selection playback, smart blurred backdrop, solid color padding, cover crop, audio mute toggle, and direct WebM/MP4 export.',
+      steps: [
+        'Drag and drop your video file or click Load Demo Clip to generate a local sample clip immediately.',
+        'Set Start and End handles on the interactive timeline, pick an aspect preset (16:9, 9:16, 1:1, 4:5, custom), backdrop style, and audio setting.',
+        'Click Export Video to track live progress, preview the finished clip inline, and download WebM or MP4.',
+      ],
+      faqs: [
+        {
+          question: 'Are my videos uploaded to any external server?',
+          answer:
+            'Never. Decoding, trimming, aspect-ratio reframing, and encoding all run 100% locally inside your browser.',
+        },
+        {
+          question: 'How do I convert 16:9 footage into 9:16 without cutting off subjects?',
+          answer:
+            'Choose the 9:16 preset and enable Smart Blurred Backdrop so the full frame stays centered over a matching blurred canvas.',
+        },
+        {
+          question: 'Can I export both WebM and MP4 with no watermark?',
+          answer:
+            'Yes—choose WebM or MP4 with zero watermarks. If your browser cannot natively encode MP4 via MediaRecorder, it automatically falls back to high-quality WebM.',
+        },
+      ],
+    },
+  },
 };

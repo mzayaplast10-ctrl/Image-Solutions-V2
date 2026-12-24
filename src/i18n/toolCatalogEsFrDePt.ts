@@ -119,6 +119,8 @@ export const TOOL_CATALOG_ES_FR_DE_PT: Record<
     'bulk-text-list-transformer': ['Organizador masivo de listas y textos', 'Ordena, deduplica, añade prefijos/sufijos y extrae correos, URLs y teléfonos localmente.'],
     'pro-qr-generator-scanner': ['Generador y escáner QR Pro con logotipo', 'Crea códigos QR con logotipo, degradado y formas personalizadas (URL, Wi-Fi, WhatsApp, vCard) y escanéalos en tu navegador.'],
     'barcode-generator-scanner': ['Generador y escáner universal de códigos de barras', 'Genera códigos EAN-13, UPC-A, Code 128, Code 39 e ITF individuales o por lotes, hojas A4 imprimibles y escaneo local.'],
+    'screen-audio-webcam-recorder': ['Grabador de pantalla, audio y cámara web', 'Graba pantalla completa, ventana o pestaña con micrófono, audio del sistema y cámara PiP 100% local en WebM/MP4.'],
+    'video-trimmer-aspect-resizer': ['Recortador y redimensionador de vídeo inteligente', 'Recorta vídeo en línea de tiempo interactiva y cambia a 16:9, 9:16, 1:1 o 4:5 con fondo difuminado, color sólido o recorte 100% local.'],
   },
   fr: {
     'resize-image': ['Redimensionner une image', 'Modifiez largeur et hauteur en pixels, pourcentage ou formats sociaux.'],
@@ -233,6 +235,8 @@ export const TOOL_CATALOG_ES_FR_DE_PT: Record<
     'bulk-text-list-transformer': ['Transformateur de listes en masse', 'Triez, dédoublonnez, ajoutez préfixes/suffixes et extrayez emails, URL et numéros.'],
     'pro-qr-generator-scanner': ['Générateur et scanner QR Pro avec logo', 'Créez des QR codes avec logo, dégradés et styles personnalisés (URL, Wi-Fi, WhatsApp, vCard) et scannez-les localement.'],
     'barcode-generator-scanner': ['Générateur et scanner de codes-barres universel', 'Générez des codes EAN-13, UPC-A, Code 128, Code 39 et ITF (unitaire/lot), planches A4 et scan local.'],
+    'screen-audio-webcam-recorder': ['Enregistreur d’écran, audio et webcam', 'Capturez écran entier, fenêtre ou onglet avec micro, audio système et webcam PiP 100% local en WebM/MP4.'],
+    'video-trimmer-aspect-resizer': ['Découpeur et redimensionneur vidéo intelligent', 'Coupez vos vidéos sur une timeline interactive et adaptez-les en 16:9, 9:16, 1:1 ou 4:5 avec fond flou, couleur unie ou recadrage local.'],
   },
   de: {
     'resize-image': ['Bildgröße ändern', 'Breite und Höhe exakt in Pixeln, Prozent oder Social-Presets ändern.'],
@@ -347,6 +351,8 @@ export const TOOL_CATALOG_ES_FR_DE_PT: Record<
     'bulk-text-list-transformer': ['Massen-Text- & Listentransformator', 'Listen sortieren, deduplizieren, Präfixe/Suffixe ergänzen und E-Mails/URLs extrahieren.'],
     'pro-qr-generator-scanner': ['Pro QR-Code-Generator & -Scanner mit Logo', 'QR-Codes mit Logo, Farbverlauf und Formen erstellen (URL, WLAN, WhatsApp, vCard) und direkt im Browser scannen.'],
     'barcode-generator-scanner': ['Universeller Barcode-Generator & -Scanner', 'EAN-13, UPC-A, Code 128, Code 39 & ITF einzeln oder im Stapel erstellen, A4-Etiketten drucken und lokal scannen.'],
+    'screen-audio-webcam-recorder': ['Bildschirm-, Audio- & Webcam-Rekorder', 'Gesamten Bildschirm, Fenster oder Tab mit Mikrofon, Systemton und Webcam-PiP 100% lokal als WebM/MP4 aufnehmen.'],
+    'video-trimmer-aspect-resizer': ['Video-Trimmer & Seitenverhältnis-Resizer', 'Videos per interaktiver Timeline schneiden und auf 16:9, 9:16, 1:1 oder 4:5 mit Weichzeichner, Farbe oder Zuschnitt 100% lokal anpassen.'],
   },
   pt: {
     'resize-image': ['Redimensionar imagem', 'Altere largura e altura por pixels, porcentagem ou redes sociais.'],
@@ -461,5 +467,7 @@ export const TOOL_CATALOG_ES_FR_DE_PT: Record<
     'bulk-text-list-transformer': ['Transformador de listas e textos em massa', 'Ordene, remova duplicados, adicione prefixos/sufixos e extraia e-mails, URLs e telefones.'],
     'pro-qr-generator-scanner': ['Gerador e scanner QR Pro com logotipo', 'Crie códigos QR com logotipo, degradês e formas personalizadas (URL, Wi-Fi, WhatsApp, vCard) e escaneie localmente.'],
     'barcode-generator-scanner': ['Gerador e scanner universal de códigos de barras', 'Gere EAN-13, UPC-A, Code 128, Code 39 e ITF avulsos ou em lote, folhas A4 imprimíveis e leitura local.'],
+    'screen-audio-webcam-recorder': ['Gravador de tela, áudio e webcam', 'Grave tela cheia, janela ou aba com microfone, áudio do sistema e webcam PiP 100% local em WebM/MP4.'],
+    'video-trimmer-aspect-resizer': ['Cortador e redimensionador de vídeo inteligente', 'Corte vídeos na linha do tempo interativa e ajuste para 16:9, 9:16, 1:1 ou 4:5 com fundo desfocado, cor sólida ou corte 100% local.'],
   },
 };

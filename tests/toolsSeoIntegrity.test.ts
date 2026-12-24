@@ -143,10 +143,10 @@ describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
     assert.equal(howToNode.step[0].text, wordToPdfSeo.en.steps[0]);
   });
 
-  it('verifies unified bilingual SEO registry covers all 110 active tools + 9 sub-routes cleanly', () => {
+  it('verifies unified bilingual SEO registry covers all 112 active tools + 9 sub-routes cleanly', () => {
     const activeTools = TOOLS.filter((t) => t.status === 'available');
-    assert.equal(activeTools.length, 110, `Expected 110 active tools, found ${activeTools.length}`);
-    assert.equal(SEO_TOOLS_LIST.length, 119, `Expected 119 SEO routes (110 tools + 9 sub-routes), found ${SEO_TOOLS_LIST.length}`);
+    assert.equal(activeTools.length, 112, `Expected 112 active tools, found ${activeTools.length}`);
+    assert.equal(SEO_TOOLS_LIST.length, 121, `Expected 121 SEO routes (112 tools + 9 sub-routes), found ${SEO_TOOLS_LIST.length}`);
 
     const seenSlugs = new Set<string>();
     const seenPrimaryToolIds = new Set<string>();
@@ -232,6 +232,10 @@ describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
     assert.ok(locs.includes(`${origin}/ar/remove-background`));
     assert.ok(locs.includes(`${origin}/en/video-to-audio`));
     assert.ok(locs.includes(`${origin}/ar/pro-qr-generator-scanner`));
+    assert.ok(locs.includes(`${origin}/ar/screen-audio-webcam-recorder`));
+    assert.ok(locs.includes(`${origin}/en/screen-audio-webcam-recorder`));
+    assert.ok(locs.includes(`${origin}/ar/video-trimmer-aspect-resizer`));
+    assert.ok(locs.includes(`${origin}/en/video-trimmer-aspect-resizer`));
     assert.ok(locs.includes(`${origin}/en/barcode-generator-scanner`));
     assert.ok(locs.includes(`${origin}/ar/cv-resume-builder`));
     assert.ok(locs.includes(`${origin}/ar/smart-text-diff-similarity`));

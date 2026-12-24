@@ -119,6 +119,8 @@ export const TOOL_CATALOG_RU_TR_HI: Record<
     'bulk-text-list-transformer': ['Массовый преобразователь списков', 'Сортировка, удаление дублей, префиксы/суффиксы и извлечение email, URL и телефонов.'],
     'pro-qr-generator-scanner': ['Pro генератор и сканер QR-кодов с логотипом', 'Создавайте QR-коды с логотипом, градиентом и формами (URL, Wi-Fi, WhatsApp, vCard) и сканируйте локально.'],
     'barcode-generator-scanner': ['Универсальный генератор и сканер штрихкодов', 'EAN-13, UPC-A, Code 128, Code 39 и ITF: поштучно и пакетами, печать на A4 и локальное сканирование.'],
+    'screen-audio-webcam-recorder': ['Запись экрана, звука и вебкамеры', 'Записывайте экран, окно или вкладку с микрофоном, системным звуком и камерой PiP локально 100% в WebM/MP4.'],
+    'video-trimmer-aspect-resizer': ['Обрезка и изменение пропорций видео', 'Точно обрезайте видео на шкале времени и меняйте формат на 16:9, 9:16, 1:1 или 4:5 с размытым фоном, заливкой или кадрированием локально.'],
   },
   tr: {
     'resize-image': ['Görsel Boyutlandır', 'Genişlik ve yüksekliği piksel, yüzde veya sosyal şablonlarla değiştirin.'],
@@ -233,6 +235,8 @@ export const TOOL_CATALOG_RU_TR_HI: Record<
     'bulk-text-list-transformer': ['Toplu Metin ve Liste Düzenleyici', 'Sıralama, yineleme silme, ön/son ek ve e-posta, URL, telefon çıkarma araçları.'],
     'pro-qr-generator-scanner': ['Logolu Pro QR Kod Oluşturucu ve Tarayıcı', 'Logo, gradyan ve özel stillerle QR kodlar (URL, Wi-Fi, WhatsApp, vCard) üretin ve tarayıcıda tarayın.'],
     'barcode-generator-scanner': ['Evrensel Barkod Oluşturucu ve Tarayıcı', 'Tekli ve toplu EAN-13, UPC-A, Code 128, Code 39, ITF üretimi, A4 etiket yazdırma ve yerel tarama.'],
+    'screen-audio-webcam-recorder': ['Ekran, Ses ve Kamera Kaydedici', 'Tam ekran, pencere veya sekmeyi mikrofon, sistem sesi ve webcam PiP ile %100 yerel kaydedip WebM/MP4 indirin.'],
+    'video-trimmer-aspect-resizer': ['Akıllı Video Kırpıcı ve Boyutlandırıcı', 'Etkileşimli zaman çizelgesinde video kırpın; bulanık arka plan, düz renk veya kırpma ile 16:9, 9:16, 1:1 ve 4:5 oranlarına yerel dönüştürün.'],
   },
   hi: {
     'resize-image': ['इमेज रीसाइज़ करें', 'पिक्सेल, प्रतिशत या सोशल प्रीसेट से चौड़ाई और ऊँचाई बदलें।'],
@@ -347,5 +351,7 @@ export const TOOL_CATALOG_RU_TR_HI: Record<
     'bulk-text-list-transformer': ['बल्क टेक्स्ट और सूची ट्रांसफ़ॉर्मर', 'सॉर्ट, डुप्लीकेट सफ़ाई, प्रीफ़िक्स/सफ़िक्स और ईमेल, URL व फ़ोन निष्कर्षण।'],
     'pro-qr-generator-scanner': ['लोगो के साथ प्रो QR कोड जनरेटर और स्कैनर', 'लोगो, ग्रेडिएंट और कस्टम शैलियों के साथ QR कोड (URL, Wi-Fi, WhatsApp, vCard) बनाएं और लोकली स्कैन करें।'],
     'barcode-generator-scanner': ['यूनिवर्सल बारकोड जनरेटर और स्कैनर', 'एकल व बैच EAN-13, UPC-A, Code 128, Code 39 और ITF बनाएं, A4 लेबल प्रिंट करें और लोकली स्कैन करें।'],
+    'screen-audio-webcam-recorder': ['स्मार्ट स्क्रीन, ऑडियो और वेबकैम रिकॉर्डर', 'पूरी स्क्रीन, विंडो या टैब को माइक, सिस्टम ऑडियो और वेबकैम PiP के साथ 100% लोकली WebM/MP4 में रिकॉर्ड करें।'],
+    'video-trimmer-aspect-resizer': ['स्मार्ट वीडियो ट्रिमर और अनुपात रीसाइज़र', 'इंटरैक्टिव टाइमलाइन से वीडियो काटें और स्मार्ट ब्लर, सॉलिड रंग या क्रॉप के साथ 16:9, 9:16, 1:1 या 4:5 में 100% लोकली बदलें।'],
   },
 };

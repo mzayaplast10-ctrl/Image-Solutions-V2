@@ -116,6 +116,8 @@ export const TOOL_CATALOG_IT_BN_ID: Record<ItBnIdLang, Record<string, [string, s
     'bulk-text-list-transformer': ['Trasformatore Liste e Testi di Massa', 'Ordina, rimuovi duplicati, aggiungi prefissi/suffissi ed estrai email, URL e numeri di telefono.'],
     'pro-qr-generator-scanner': ['Generatore e Scanner QR Pro con Logo', 'Crea codici QR con logo, sfumature e forme personalizzate (URL, Wi-Fi, WhatsApp, vCard) e scansiona in locale.'],
     'barcode-generator-scanner': ['Generatore e Scanner Universale di Codici a Barre', 'Genera codici EAN-13, UPC-A, Code 128, Code 39 e ITF singoli o in blocco, fogli A4 stampabili e scansione locale.'],
+    'screen-audio-webcam-recorder': ['Registratore Schermo, Audio e Webcam', 'Registra schermo intero, finestra o scheda con microfono, audio di sistema e webcam PiP in locale al 100% (WebM/MP4).'],
+    'video-trimmer-aspect-resizer': ['Taglia Video e Ridimensionatore Proporzioni', 'Ritaglia video sulla timeline interattiva e adatta a 16:9, 9:16, 1:1 o 4:5 con sfondo sfocato, colore pieno o ritaglio locale al 100%.'],
   },
   bn: {
     'resize-image': ['ছবির আকার পরিবর্তন', 'নির্দিষ্ট পিক্সেল, শতাংশ বা সোশ্যাল মিডিয়া প্রিসেট অনুযায়ী ছবির প্রস্থ ও উচ্চতা বদলান।'],
@@ -230,6 +232,8 @@ export const TOOL_CATALOG_IT_BN_ID: Record<ItBnIdLang, Record<string, [string, s
     'bulk-text-list-transformer': ['বাল্ক টেক্সট ও তালিকা রূপান্তরকারী', 'সাজানো, ডুপ্লিকেট বাদ দেওয়া, প্রিফিক্স/সাফিক্স ও ইমেইল, URL এবং ফোন নম্বর সংগ্রহ করুন।'],
     'pro-qr-generator-scanner': ['লোগোসহ প্রো QR কোড জেনারেটর ও স্ক্যানার', 'লোগো, গ্র্যাডিয়েন্ট ও কাস্টম স্টাইলে QR কোড (URL, Wi-Fi, WhatsApp, vCard) তৈরি করুন এবং লোকালি স্ক্যান করুন।'],
     'barcode-generator-scanner': ['সার্বজনীন বারকোড জেনারেটর ও স্ক্যানার', 'একক ও ব্যাচ EAN-13, UPC-A, Code 128, Code 39 ও ITF তৈরি, A4 লেবেল প্রিন্ট এবং লোকাল স্ক্যানিং।'],
+    'screen-audio-webcam-recorder': ['স্মার্ট স্ক্রিন, অডিও ও ওয়েবক্যাম রেকর্ডার', 'মাইক, সিস্টেম অডিও ও ওয়েবক্যাম PiP সহ পূর্ণ স্ক্রিন, উইন্ডো বা ট্যাব ১০০% লোকালি WebM/MP4-এ রেকর্ড করুন।'],
+    'video-trimmer-aspect-resizer': ['স্মার্ট ভিডিও ট্রিমার ও অনুপাত রিসাইজার', 'ইন্টারঅ্যাক্টিভ টাইমলাইনে ভিডিও কেটে স্মার্ট ব্লার, সলিড রঙ বা ক্রপসহ 16:9, 9:16, 1:1 ও 4:5 অনুপাতে ১০০% লোকালি রিসাইজ করুন।'],
   },
   id: {
     'resize-image': ['Ubah Ukuran Gambar', 'Ubah lebar dan tinggi gambar dengan piksel tepat, persentase, atau preset media sosial.'],
@@ -344,5 +348,7 @@ export const TOOL_CATALOG_IT_BN_ID: Record<ItBnIdLang, Record<string, [string, s
     'bulk-text-list-transformer': ['Pengatur & Pengubah Daftar Teks Massal', 'Urutkan, hapus duplikat, tambah awalan/akhiran, serta ekstrak email, URL, dan nomor telepon.'],
     'pro-qr-generator-scanner': ['Generator & Pemindai QR Pro dengan Logo', 'Buat kode QR dengan logo, gradasi, dan gaya kustom (URL, Wi-Fi, WhatsApp, vCard) serta pindai secara lokal.'],
     'barcode-generator-scanner': ['Generator & Pemindai Barcode Universal', 'Buat EAN-13, UPC-A, Code 128, Code 39, dan ITF satuan/massal, lembar label A4, serta pemindaian lokal.'],
+    'screen-audio-webcam-recorder': ['Perekam Layar, Audio & Webcam', 'Rekam layar penuh, jendela, atau tab dengan mikrofon, audio sistem, dan webcam PiP 100% lokal (WebM/MP4).'],
+    'video-trimmer-aspect-resizer': ['Pemotong Video & Pengubah Rasio Aspek', 'Potong video di timeline interaktif dan ubah ke 16:9, 9:16, 1:1, atau 4:5 dengan latar blur, warna solid, atau crop 100% lokal.'],
   },
 };

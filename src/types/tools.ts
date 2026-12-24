@@ -164,7 +164,9 @@ export interface ToolDefinition {
     | 'bulk-text-list-transformer'
     | 'pro-qr-generator-scanner'
     | 'barcode-generator-scanner'
-    | 'ai-background-remover';
+    | 'ai-background-remover'
+    | 'screen-audio-webcam-recorder'
+    | 'video-trimmer-aspect-resizer';
   stepsAr: string[];
   stepsEn: string[];
   featuresAr: string[];
