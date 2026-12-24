@@ -541,7 +541,7 @@ export function KenBurnsMotionWorkbench() {
       </div>
 
       {/* Main Split Workspace */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Controls Column */}
         <div className="space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
           {/* 1. Aspect Ratio */}
@@ -825,7 +825,7 @@ export function KenBurnsMotionWorkbench() {
         </div>
 
         {/* Live Canvas Preview & Exported Result Column */}
-        <div className="space-y-4 lg:col-span-7">
+        <div className="space-y-4 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-bold text-[var(--text-primary)]">

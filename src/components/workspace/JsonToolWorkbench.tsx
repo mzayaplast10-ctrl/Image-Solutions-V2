@@ -449,9 +449,13 @@ export function JsonToolWorkbench() {
         </div>
       )}
 
-      {/* Editor or Interactive Collapsible Tree View */}
-      {viewMode === 'editor' ? (
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      {/* Editor & Live Interactive Collapsible Tree Split View */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+        <div
+          className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:col-span-6 ${
+            viewMode === 'editor' ? 'block' : 'hidden lg:block'
+          }`}
+        >
           <textarea
             value={rawInput}
             onChange={(e) => {
@@ -462,11 +466,15 @@ export function JsonToolWorkbench() {
             spellCheck={false}
             placeholder='{"example": true}'
             aria-label={t('محرر نصوص JSON', 'JSON text editor')}
-            className="h-[420px] w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 font-mono-tabular text-xs leading-relaxed text-[var(--text-primary)] focus:border-[var(--btn-primary)] focus:outline-none"
+            className="h-[460px] w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 font-mono-tabular text-xs leading-relaxed text-[var(--text-primary)] focus:border-[var(--btn-primary)] focus:outline-none"
           />
         </div>
-      ) : (
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+
+        <div
+          className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3 lg:sticky lg:top-[72px] lg:col-span-6 lg:self-start ${
+            viewMode === 'tree' ? 'block' : 'hidden lg:block'
+          }`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
             <span className="text-xs font-bold text-[var(--text-primary)]">
               {t('عرض الشجرة التفاعلي القابل للطي', 'Interactive Collapsible JSON Tree')}
@@ -490,7 +498,7 @@ export function JsonToolWorkbench() {
           </div>
 
           {validation.ok ? (
-            <div dir="ltr" className="max-h-[440px] overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4">
+            <div dir="ltr" className="h-[404px] overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4">
               <JsonTreeNode
                 name={null}
                 value={validation.value}
@@ -509,7 +517,7 @@ export function JsonToolWorkbench() {
             </p>
           )}
         </div>
-      )}
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5">
         <span className="text-xs text-[var(--text-secondary)]">

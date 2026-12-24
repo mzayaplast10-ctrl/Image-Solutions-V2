@@ -232,8 +232,8 @@ export function MeshGradientGlassWorkbench() {
       </div>
 
       {/* Live Preview Stage (Shared across both Mesh & Glass tabs!) */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 space-y-4">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start space-y-4">
           <div
             ref={stageRef}
             onPointerMove={(e) => {

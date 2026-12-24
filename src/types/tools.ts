@@ -158,7 +158,13 @@ export interface ToolDefinition {
     | 'name-id-sorter'
     | 'excel-duplicate-comparator'
     | 'arabic-name-splitter'
-    | 'excel-sheet-splitter-merger';
+    | 'excel-sheet-splitter-merger'
+    | 'smart-text-diff-similarity'
+    | 'slug-hashtag-seo-optimizer'
+    | 'bulk-text-list-transformer'
+    | 'pro-qr-generator-scanner'
+    | 'barcode-generator-scanner'
+    | 'ai-background-remover';
   stepsAr: string[];
   stepsEn: string[];
   featuresAr: string[];

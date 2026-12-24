@@ -13,6 +13,7 @@ import {
   buildSitemapXml,
   buildToolStructuredData,
 } from '../src/lib/seo.ts';
+import { SUPPORTED_LANG_CODES } from '../src/i18n/languages.ts';
 
 describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
   it('verifies all tools have completely unique identifiers, names, descriptions, and SEO tags', () => {
@@ -142,10 +143,10 @@ describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
     assert.equal(howToNode.step[0].text, wordToPdfSeo.en.steps[0]);
   });
 
-  it('verifies unified bilingual SEO registry covers all 86 active tools + 9 sub-routes cleanly', () => {
+  it('verifies unified bilingual SEO registry covers all 110 active tools + 9 sub-routes cleanly', () => {
     const activeTools = TOOLS.filter((t) => t.status === 'available');
-    assert.equal(activeTools.length, 86, `Expected 86 active tools, found ${activeTools.length}`);
-    assert.equal(SEO_TOOLS_LIST.length, 95, `Expected 95 SEO routes (86 tools + 9 sub-routes), found ${SEO_TOOLS_LIST.length}`);
+    assert.equal(activeTools.length, 110, `Expected 110 active tools, found ${activeTools.length}`);
+    assert.equal(SEO_TOOLS_LIST.length, 119, `Expected 119 SEO routes (110 tools + 9 sub-routes), found ${SEO_TOOLS_LIST.length}`);
 
     const seenSlugs = new Set<string>();
     const seenPrimaryToolIds = new Set<string>();
@@ -200,71 +201,48 @@ describe('Tool Pages, Uniqueness, FAQs & SEO Integrity (Stage I-8)', () => {
     }
   });
 
-  it('builds valid bilingual sitemap.xml and robots.txt covering all sections, SEO routes, and roadmap tools', () => {
+  it('builds valid multilingual sitemap.xml with hreflang alternates and robots.txt covering all 15 languages, sections, and active tools', () => {
     const origin = 'https://image-solutions.example';
     const xml = buildSitemapXml(origin);
     assert.ok(xml.startsWith('<?xml version="1.0"'));
+    assert.ok(xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
     const locs = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1]);
-    const unmappedTools = TOOLS.filter((tool) => !getSeoToolByToolId(tool.id));
-    const expectedCount = 3 + 3 + SECTIONS.length * 3 + SEO_TOOLS_LIST.length * 3 + unmappedTools.length;
+    const activeSeoEntries = SEO_TOOLS_LIST.filter((entry) => {
+      const tool = TOOLS.find((t) => t.id === entry.toolId);
+      return !tool || tool.status === 'available';
+    });
+    const unmappedActiveTools = TOOLS.filter((tool) => tool.status === 'available' && !getSeoToolByToolId(tool.id));
+    const perGroup = 1 + SUPPORTED_LANG_CODES.length;
+    const expectedCount =
+      (1 + 1 + 3 + SECTIONS.length + activeSeoEntries.length) * perGroup + unmappedActiveTools.length;
     assert.equal(locs.length, expectedCount);
     assert.equal(new Set(locs).size, expectedCount);
+    const hreflangMatches = xml.match(/<xhtml:link rel="alternate" hreflang="/g) || [];
+    assert.equal(hreflangMatches.length, (expectedCount - unmappedActiveTools.length) * perGroup);
 
-    assert.ok(locs.includes(`${origin}/ai-governance`));
-    assert.ok(locs.includes(`${origin}/ar/remove-exif`));
-    assert.ok(locs.includes(`${origin}/ar/favicon-generator`));
-    assert.ok(locs.includes(`${origin}/en/remove-solid-background`));
-    assert.ok(locs.includes(`${origin}/ar/image-shadow-mockup`));
-    assert.ok(locs.includes(`${origin}/en/instagram-grid-splitter`));
-    assert.ok(locs.includes(`${origin}/ar/image-to-sketch-pixel`));
-    assert.ok(locs.includes(`${origin}/en/qr-code-image-generator`));
-    assert.ok(locs.includes(`${origin}/ar/image-compare-slider`));
-    assert.ok(locs.includes(`${origin}/en/image-to-base64`));
-    assert.ok(locs.includes(`${origin}/ar/website-image-savings`));
-    assert.ok(locs.includes(`${origin}/ar/image-to-link`));
-    assert.ok(locs.includes(`${origin}/ar/word-character-counter`));
-    assert.ok(locs.includes(`${origin}/en/text-cleaner-formatter`));
-    assert.ok(locs.includes(`${origin}/ar/text-diff-checker`));
-    assert.ok(locs.includes(`${origin}/en/text-case-converter`));
-    assert.ok(locs.includes(`${origin}/ar/image-to-text-ocr`));
-    assert.ok(locs.includes(`${origin}/en/lorem-ipsum-generator`));
-    assert.ok(locs.includes(`${origin}/ar/text-encoder-decoder`));
-    assert.ok(locs.includes(`${origin}/en/text-data-extractor`));
-    assert.ok(locs.includes(`${origin}/en/word-to-pdf`));
-    assert.ok(locs.includes(`${origin}/ar/pdf-to-excel`));
-    assert.ok(locs.includes(`${origin}/en/csv-to-json`));
-    assert.ok(locs.includes(`${origin}/ar/flatten-pdf`));
-    assert.ok(locs.includes(`${origin}/en/json-formatter-validator`));
-    assert.ok(locs.includes(`${origin}/ar/password-generator-checker`));
-    assert.ok(locs.includes(`${origin}/ar/qr-barcode-reader`));
-    assert.ok(locs.includes(`${origin}/en/regex-tester`));
-    assert.ok(locs.includes(`${origin}/ar/unix-timestamp-converter`));
-    assert.ok(locs.includes(`${origin}/en/fake-test-data-generator`));
-    assert.ok(locs.includes(`${origin}/ar/invoice-quote-generator`));
-    assert.ok(locs.includes(`${origin}/en/cv-resume-builder`));
-    assert.ok(locs.includes(`${origin}/ar/csv-list-cleaner`));
-    assert.ok(locs.includes(`${origin}/en/live-markdown-editor`));
-    assert.ok(locs.includes(`${origin}/ar/video-to-audio`));
-    assert.ok(locs.includes(`${origin}/en/url-jwt-inspector`));
-    assert.ok(locs.includes(`${origin}/ar/whatsapp-sticker-maker`));
-    assert.ok(locs.includes(`${origin}/en/photo-colorizer-restorer`));
-    assert.ok(locs.includes(`${origin}/ar/passport-id-photo-maker`));
-    assert.ok(locs.includes(`${origin}/en/images-to-gif-maker`));
-    assert.ok(locs.includes(`${origin}/ar/electronic-signature-maker`));
-    assert.ok(locs.includes(`${origin}/en/audio-trimmer-ringtone-maker`));
-    assert.ok(locs.includes(`${origin}/ar/printable-tear-off-flyer-maker`));
-    assert.ok(locs.includes(`${origin}/sections/excel`));
-    assert.ok(locs.includes(`${origin}/ar/excel-table-studio`));
-    assert.ok(locs.includes(`${origin}/split-merge-files`));
-
-    for (const seoEntry of SEO_TOOLS_LIST) {
-      assert.ok(locs.includes(`${origin}/${seoEntry.slug}`));
-      assert.ok(locs.includes(`${origin}/ar/${seoEntry.slug}`));
-      assert.ok(locs.includes(`${origin}/en/${seoEntry.slug}`));
+    // Ensure noindex upcoming tools are excluded from sitemap
+    for (const upcoming of TOOLS.filter((t) => t.status !== 'available')) {
+      assert.ok(!locs.includes(`${origin}/tools/${upcoming.section}/${upcoming.slug}`));
     }
 
-    for (const tool of unmappedTools) {
-      assert.ok(locs.includes(`${origin}/tools/${tool.section}/${tool.slug}`));
+    assert.ok(locs.includes(`${origin}/ai-governance`));
+    assert.ok(locs.includes(`${origin}/it/sections/image`));
+    assert.ok(locs.includes(`${origin}/bn/excel-table-studio`));
+    assert.ok(locs.includes(`${origin}/id/remove-background`));
+    assert.ok(locs.includes(`${origin}/ar/remove-background`));
+    assert.ok(locs.includes(`${origin}/en/video-to-audio`));
+    assert.ok(locs.includes(`${origin}/ar/pro-qr-generator-scanner`));
+    assert.ok(locs.includes(`${origin}/en/barcode-generator-scanner`));
+    assert.ok(locs.includes(`${origin}/ar/cv-resume-builder`));
+    assert.ok(locs.includes(`${origin}/ar/smart-text-diff-similarity`));
+    assert.ok(locs.includes(`${origin}/sections/excel`));
+    assert.ok(locs.includes(`${origin}/split-merge-files`));
+
+    for (const seoEntry of activeSeoEntries) {
+      assert.ok(locs.includes(`${origin}/${seoEntry.slug}`));
+      for (const code of SUPPORTED_LANG_CODES) {
+        assert.ok(locs.includes(`${origin}/${code}/${seoEntry.slug}`));
+      }
     }
 
     const robots = buildRobotsTxt(origin);

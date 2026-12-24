@@ -100,6 +100,19 @@ import {
   NameIdSorterIcon,
   SheetSplitterMergerIcon,
 } from '../icons/ExcelToolIcons.tsx';
+import {
+  BulkListTransformerIcon,
+  SlugSeoOptimizerIcon,
+  SmartTextDiffIcon,
+} from '../icons/TextToolIcons.tsx';
+import {
+  BarcodeStudioIcon,
+  ProQrStudioIcon,
+} from '../icons/ProCodeToolIcons.tsx';
+import {
+  AiBgRemoverStudioIcon,
+  VideoCompressorAudioIcon,
+} from '../icons/Stage2ToolIcons.tsx';
 import type { Language, ToolDefinition } from '../../types/tools.ts';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -229,6 +242,20 @@ export function ToolCard({ tool, langPrefix }: { tool: ToolDefinition; langPrefi
             <ArabicNameSplitterIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
           ) : tool.iconName === 'SheetSplitterMergerCustom' ? (
             <SheetSplitterMergerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'SmartTextDiffCustom' ? (
+            <SmartTextDiffIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'SlugSeoOptimizerCustom' ? (
+            <SlugSeoOptimizerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'BulkListTransformerCustom' ? (
+            <BulkListTransformerIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'ProQrStudioCustom' ? (
+            <ProQrStudioIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'BarcodeStudioCustom' ? (
+            <BarcodeStudioIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'AiBgRemoverStudioCustom' ? (
+            <AiBgRemoverStudioIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
+          ) : tool.iconName === 'VideoCompressorAudioCustom' ? (
+            <VideoCompressorAudioIcon className="h-10 w-10 shrink-0 drop-shadow-sm" />
           ) : (
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--purple-panel)] text-[var(--accent-text)]">
               <Icon className="h-5 w-5" />

@@ -872,4 +872,466 @@ export const SEO_TEXT_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
       ],
     },
   },
+
+  'smart-text-diff-similarity': {
+    slug: 'smart-text-diff-similarity',
+    category: 'text',
+    toolId: 'smart-text-diff-similarity',
+    relatedSlugs: ['text-diff-checker', 'text-cleaner-formatter', 'bulk-text-list-transformer'],
+    ar: {
+      name: 'كاشف ومُقارن النصوص والفروقات الذكي',
+      title: 'كاشف ومُقارن النصوص والفروقات الذكي | نسبة التطابق وInline Diff',
+      description:
+        'قارن نصين بالكلمات والحروف أو سطر بسطر مع تجاهل ذكي للمسافات والحالة والتشكيل والهمزات، واحسب نسبة التطابق (%) مع تصدير TXT وHTML محلياً.',
+      keywords: [
+        'مقارنة نصين وإظهار الفروقات',
+        'حساب نسبة التطابق بين نصين',
+        'مقارنة النصوص العربية مع تجاهل التشكيل',
+        'inline diff tool',
+        'side by side line diff',
+      ],
+      h1: 'كاشف ومُقارن النصوص والفروقات الذكي',
+      intro:
+        'أداة محلية 100% لمقارنة النصوص بالكلمات والحروف أو سطر بسطر جنباً إلى جنب مع خيارات تجاهل المسافات الزائدة وحالة الأحرف والتشكيل والهمزات العربية وحساب نسبة التطابق المئوية بدقة.',
+      steps: [
+        'الصق النص الأصلي (A) والنص المعدّل (B) في المحررين المتجاورين أو حمّل النص التجريبي.',
+        'اختر المقارنة المدمجة أو سطر بسطر وحدد مستوى المقارنة وخيارات التجاهل الذكية.',
+        'راجع نسبة التطابق (%) والكلمات المضافة والمحذوفة، وانسخ التقرير أو صدّره كملف TXT أو HTML.',
+      ],
+      faqs: [
+        {
+          question: 'هل تتجاهل الأداة التشكيل واختلاف الهمزات في العربية؟',
+          answer: 'نعم، تتوفر أزرار فورية لتجاهل التشكيل وتوحيد (أ/إ/آ ← ا وة ← هـ) أثناء المقارنة.',
+        },
+        {
+          question: 'هل يمكن عرض الأسطر المختلفة فقط؟',
+          answer: 'نعم، في وضع «سطر بسطر» اضغط «الفروقات فقط» لإخفاء الأسطر المتطابقة.',
+        },
+        {
+          question: 'هل يتم رفع النصوص إلى أي سيرفر؟',
+          answer: 'لا إطلاقاً؛ تعمل الأداة بالكامل داخل المتصفح دون أي إرسال خارجي.',
+        },
+      ],
+    },
+    en: {
+      name: 'Smart Text Diff & Similarity Comparator',
+      title: 'Smart Text Diff & Similarity Comparator — Inline & Side-by-Side Diff',
+      description:
+        'Compare two texts inline (words/chars) or side-by-side with similarity %, smart ignores for whitespace, case, and Arabic diacritics/hamzas, and TXT/HTML reports.',
+      keywords: [
+        'smart text diff comparator',
+        'text similarity percentage',
+        'inline word char diff',
+        'side by side line diff',
+        'arabic diff normalizer',
+      ],
+      h1: 'Smart Text Diff & Similarity Comparator',
+      intro:
+        'A 100% browser-local text diff workspace offering inline word/character diffs, side-by-side line diffs, smart ignore rules including Arabic normalization, similarity %, and TXT/HTML report exports.',
+      steps: [
+        'Paste Original Text (A) and Modified Text (B) side-by-side or load Sample text.',
+        'Choose Inline or Side-by-Side mode, word or char precision, and smart ignore toggles.',
+        'Inspect similarity %, added/removed counts, and copy or export TXT/HTML reports.',
+      ],
+      faqs: [
+        {
+          question: 'Can it ignore Arabic diacritics and hamza variants?',
+          answer: 'Yes—toggle Ignore Diacritics and Normalize أ/إ/آ → ا & ة → ه right above the editors.',
+        },
+        {
+          question: 'Can I filter out unchanged lines?',
+          answer: 'Yes—switch to Side-by-Side mode and click Changes Only.',
+        },
+        {
+          question: 'Are my compared texts uploaded anywhere?',
+          answer: 'Never. All diffing runs 100% client-side inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'slug-hashtag-seo-optimizer': {
+    slug: 'slug-hashtag-seo-optimizer',
+    category: 'text',
+    toolId: 'slug-hashtag-seo-optimizer',
+    relatedSlugs: ['word-character-counter', 'text-cleaner-formatter', 'bulk-text-list-transformer'],
+    ar: {
+      name: 'مُولّد الروابط الذكية والهاشتاجات وتحسين السيو للنصوص',
+      title: 'مُولّد الروابط الذكية والهاشتاجات وتحسين السيو | URL Slug & SEO',
+      description:
+        'حوّل العناوين العربية والإنجليزية إلى روابط صديقة للسيو (URL Slugs) واستخرج الكلمات المفتاحية والهاشتاجات واحسب الكثافة (%) ووقت القراءة محلياً 100%.',
+      keywords: [
+        'مولد روابط صديقة للسيو',
+        'تحويل عنوان عربي الى slug انجليزي',
+        'مولد هاشتاجات تلقائي',
+        'كثافة الكلمات المفتاحية',
+        'حساب وقت القراءة',
+      ],
+      h1: 'مُولّد الروابط الذكية والهاشتاجات وتحسين السيو للنصوص',
+      intro:
+        'أداة سيو محلية 100% تولّد روابط URL Slugs نظيفة (مع التحويل الصوتي اللاتيني أو الإبقاء على العربية) وتعرض معاينة جوجل، وتستخرج الهاشتاجات والكلمات المفتاحية مع حساب الكثافة (%) ووقت القراءة.',
+      steps: [
+        'أدخل عنوان المقال والنص الكامل أو حمّل المقال التجريبي.',
+        'اختر التحويل الصوتي اللاتيني أو الإبقاء على العربية واضبط الفاصل والطول الأقصى.',
+        'انسخ الرابط أو الهاشتاجات أو صدّر جدول كثافة الكلمات بصيغة CSV.',
+      ],
+      faqs: [
+        {
+          question: 'هل يدعم المولّد التحويل الصوتي للعناوين العربية؟',
+          answer: 'نعم، يحوّل العنوان العربي تلقائياً إلى رابط لاتيني مقروء وصديق لمحركات البحث مع خيار الإبقاء على العربية.',
+        },
+        {
+          question: 'كيف تتجنب الأداة حشو الكلمات المفتاحية؟',
+          answer: 'تعرض جدولاً دقيقاً لكثافة كل كلمة وتنبّه باللون الكهرماني لأي كلمة تتجاوز 3%.',
+        },
+        {
+          question: 'هل تبقى مقالاتي خاصة؟',
+          answer: 'نعم 100%؛ جميع التحليلات تجري محلياً داخل متصفحك دون رفع.',
+        },
+      ],
+    },
+    en: {
+      name: 'Slug, Hashtag & SEO Text Optimizer',
+      title: 'Slug, Hashtag & SEO Text Optimizer — Transliterated URL Slugs & Density',
+      description:
+        'Build SEO-friendly URL slugs from Arabic & English titles, extract keywords & hashtags, preview search snippets, and measure keyword density % locally.',
+      keywords: [
+        'url slug generator',
+        'arabic transliteration slug',
+        'hashtag generator from text',
+        'keyword density analyzer',
+        'seo text optimizer',
+      ],
+      h1: 'Slug, Hashtag & SEO Text Optimizer',
+      intro:
+        'A 100% local SEO text workspace combining Arabic/English URL slug generation, live SERP preview, automated hashtag & phrase extraction, keyword density %, and reading time estimates.',
+      steps: [
+        'Type your title and paste article body copy or click Sample Article.',
+        'Pick Transliterate Arabic or Keep Arabic, separator, stop-word filter, and max length.',
+        'Copy the slug, hashtags, or SEO summary report, or export keywords as CSV.',
+      ],
+      faqs: [
+        {
+          question: 'Does it support both Arabic and transliterated Latin URL slugs?',
+          answer: 'Yes—switch between Transliterate Arabic and Keep Arabic with one click.',
+        },
+        {
+          question: 'How does it flag keyword stuffing?',
+          answer: 'Any keyword exceeding 3% density is automatically highlighted as High.',
+        },
+        {
+          question: 'Is my content uploaded to any server?',
+          answer: 'Never. Everything runs 100% client-side inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'bulk-text-list-transformer': {
+    slug: 'bulk-text-list-transformer',
+    category: 'text',
+    toolId: 'bulk-text-list-transformer',
+    relatedSlugs: ['text-cleaner-formatter', 'text-data-extractor', 'smart-text-diff-similarity'],
+    ar: {
+      name: 'منظّم ومحوّل القوائم والنصوص الجماعية',
+      title: 'منظّم ومحوّل القوائم والنصوص الجماعية | فرز وحذف المكرر واستخراج البيانات',
+      description:
+        'رتّب القوائم أبجدياً، واحذف المكرر والفارغ، وأضف بادئة/لاحقة وترقيماً لكل سطر، أو استخرج الإيميلات والروابط والأرقام تلقائياً مع تصدير TXT/CSV محلياً.',
+      keywords: [
+        'ترتيب القوائم أبجدياً',
+        'حذف السطور المكررة والفارغة',
+        'إضافة بادئة ولاحقة لكل سطر',
+        'استخراج الإيميلات والروابط والأرقام',
+        'منظم القوائم الجماعية',
+      ],
+      h1: 'منظّم ومحوّل القوائم والنصوص الجماعية',
+      intro:
+        'مساحة عمل محلية 100% لتنظيم القوائم والنصوص الجماعية: فرز أبجدي، حذف التكرار والأسطر الفارغة، بادئة/لاحقة، ترقيم، بحث واستبدال، واستخراج تلقائي للإيميلات والروابط والهواتف.',
+      steps: [
+        'اختر تنظيم القوائم أو استخراج البيانات والصق قائمتك أو النص الفوضوي.',
+        'فعّل الفرز، حذف المكرر، البادئة/اللاحقة، أو تصفح الإيميلات والروابط والأرقام المستخرجة.',
+        'انسخ النتيجة أو صدّرها مباشرة كملف TXT أو CSV جاهز لـ Excel.',
+      ],
+      faqs: [
+        {
+          question: 'هل يدعم حذف المكرر توحيد الهمزات العربية؟',
+          answer: 'نعم، خيار «توحيد الهمزات بالتكرار» يتعامل مع (أحمد/احمد) و(الإسكندرية/الاسكندرية) كعنصر واحد مكرر.',
+        },
+        {
+          question: 'هل يمكن تصدير البيانات المستخرجة إلى Excel؟',
+          answer: 'نعم، زر «تصدير CSV» ينشئ ملفاً بترميز UTF-8 BOM يفتح مباشرة في Excel دون تشويه الأحرف العربية.',
+        },
+        {
+          question: 'هل تُرفع القوائم وأرقام الهواتف للخادم؟',
+          answer: 'لا إطلاقاً؛ تعمل الأداة 100% محلياً داخل متصفحك.',
+        },
+      ],
+    },
+    en: {
+      name: 'Bulk Text & List Transformer',
+      title: 'Bulk Text & List Transformer — Sort, Dedupe, Prefix/Suffix & Extract',
+      description:
+        'Sort lists A–Z, delete empty/duplicate lines, add prefix/suffix or line numbers, and auto-extract emails, URLs & phone numbers with TXT/CSV export locally.',
+      keywords: [
+        'bulk text list transformer',
+        'sort and deduplicate lines',
+        'add prefix suffix to every line',
+        'extract emails urls phone numbers',
+        'clean text list locally',
+      ],
+      h1: 'Bulk Text & List Transformer',
+      intro:
+        'A 100% client-side bulk text utility for sorting, deduplicating, wrapping lines with prefix/suffix, numbering, find/replace, and automatically extracting emails, URLs, phones, and hashtags.',
+      steps: [
+        'Switch between Transform & Organize List and Extract Emails, URLs & Numbers.',
+        'Apply sorting, dedupe, empty-line removal, prefix/suffix, or review extracted items.',
+        'Copy results instantly or export as TXT or Excel-ready CSV.',
+      ],
+      faqs: [
+        {
+          question: 'Can I chain multiple list transformations together?',
+          answer: 'Yes—click Use Output as Input to feed the transformed result back for another pass.',
+        },
+        {
+          question: 'Does CSV export handle Arabic and Unicode characters?',
+          answer: 'Yes—exports include a UTF-8 BOM so Excel opens multilingual text cleanly.',
+        },
+        {
+          question: 'Is my data kept completely private?',
+          answer: 'Yes—100% of processing happens locally inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'pro-qr-generator-scanner': {
+    slug: 'pro-qr-generator-scanner',
+    category: 'color-design',
+    toolId: 'pro-qr-generator-scanner',
+    relatedSlugs: ['qr-code-image-generator', 'qr-barcode-reader', 'barcode-generator-scanner'],
+    ar: {
+      name: 'مولّد وقارئ رموز QR الاحترافي بالشعار',
+      title: 'مولّد وقارئ رموز QR الاحترافي بالشعار والتدرج | SVG وPNG',
+      description:
+        'أنشئ رموز QR متدرجة الألوان بالشعار للروابط، Wi-Fi، واتساب، وvCard مع تصدير PNG/SVG حتى 2048px وقارئ صور محلي 100%.',
+      keywords: [
+        'مولد QR بالشعار',
+        'QR متدرج الألوان',
+        'QR واتساب وواي فاي',
+        'قارئ QR من صورة',
+        'إنشاء بطاقة vCard QR',
+      ],
+      h1: 'مولّد وقارئ رموز QR الاحترافي بالشعار',
+      intro:
+        'استوديو متكامل 100% محلي في المتصفح لتصميم رموز QR احترافية للروابط، Wi-Fi، واتساب، وبطاقات الاتصال بتدرج لوني وأشكال نقاط وشعار مركزي، مع قارئ صور مدمج.',
+      steps: [
+        'اختر نوع البيانات (رابط، Wi-Fi، واتساب، vCard، أو نص) وأدخل المحتوى.',
+        'فعّل التدرج اللوني واختر شكل النقاط والزوايا وأضف شعاراً في المنتصف.',
+        'نزّل SVG/PNG بدقة عالية أو استخدم تبويب القارئ لفحص أي صورة QR محلياً.',
+      ],
+      faqs: [
+        {
+          question: 'هل يدعم رموز QR لواتساب وWi-Fi وvCard؟',
+          answer: 'نعم، مع منشئ نماذج ذكي يجهز الصيغة القياسية تلقائياً فور الكتابة.',
+        },
+        {
+          question: 'هل يمكن تنزيل الرمز بخلفية شفافة؟',
+          answer: 'نعم، فعّل خيار «خلفية شفافة» قبل تنزيل PNG أو SVG.',
+        },
+        {
+          question: 'هل يعمل فحص الصور دون رفعها للإنترنت؟',
+          answer: 'نعم 100%، تتم القراءة محلياً داخل المتصفح عبر ZXing.',
+        },
+      ],
+    },
+    en: {
+      name: 'Pro QR Generator & Scanner',
+      title: 'Pro QR Generator & Scanner — Gradient, Logo, WhatsApp & vCard',
+      description:
+        'Create gradient QR codes with logo for URL, Wi-Fi, WhatsApp & vCard, export crisp SVG/PNG up to 2048px, and scan QR images locally.',
+      keywords: [
+        'pro qr code generator',
+        'gradient qr code with logo',
+        'whatsapp qr maker',
+        'vcard qr code',
+        'scan qr from image locally',
+      ],
+      h1: 'Pro QR Generator & Scanner',
+      intro:
+        'A 100% browser-local QR studio for generating styled gradient QR codes (URL, Wi-Fi, WhatsApp, vCard, Text) with center logo upload, high-res PNG/SVG export, and integrated local image scanning.',
+      steps: [
+        'Choose your QR type (URL, Wi-Fi, WhatsApp, vCard, or Text) and enter the details.',
+        'Customize solid or gradient colors, dot/eye styles, quiet zone, and optional center logo.',
+        'Download crisp SVG or PNG up to 2048px, or switch to the Scan tab to decode images locally.',
+      ],
+      faqs: [
+        {
+          question: 'Does it support WhatsApp and vCard payloads?',
+          answer: 'Yes—dedicated structured builders format wa.me links, Wi-Fi strings, and vCard 3.0 automatically.',
+        },
+        {
+          question: 'Can I export transparent-background QR codes?',
+          answer: 'Yes—toggle Transparent background before exporting SVG or high-resolution PNG.',
+        },
+        {
+          question: 'Are scanned images uploaded anywhere?',
+          answer: 'No—decoding executes 100% locally inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'barcode-generator-scanner': {
+    slug: 'barcode-generator-scanner',
+    category: 'files',
+    toolId: 'barcode-generator-scanner',
+    relatedSlugs: ['pro-qr-generator-scanner', 'qr-barcode-reader', 'excel-sheet-splitter-merger'],
+    ar: {
+      name: 'مولّد ومُحلّل الباركود الشامل للمنتجات',
+      title: 'مولّد ومُحلّل الباركود الشامل (EAN-13, UPC-A, Code 128) وملصقات A4',
+      description:
+        'أنشئ باركود المنتجات القياسي فردياً أو بالدفعات مع اسم المنتج والسعر وطباعة ملصقات A4 وتصدير SVG/PNG/ZIP وقارئ محلي 100%.',
+      keywords: [
+        'مولد باركود المنتجات',
+        'باركود EAN-13 وCode 128',
+        'طباعة ملصقات باركود A4',
+        'قارئ باركود محلي',
+        'توليد باركود بالجملة',
+      ],
+      h1: 'مولّد ومُحلّل الباركود الشامل للمنتجات',
+      intro:
+        'أداة شاملة للمتاجر والمستودعات تعمل 100% محلياً: توليد EAN-13 وUPC-A وCode 128 وCode 39 وITF مع حساب رقم التحقق، طباعة ملصقات A4، تصدير ZIP، وقراءة صور الباركود.',
+      steps: [
+        'اختر «باركود فردي» أو «توليد دفعة وملصقات طباعة» وحدد الصيغة القياسية.',
+        'أدخل الكود مع اسم المنتج والسعر واضبط الألوان والارتفاع وسُمك الخط.',
+        'صدّر SVG/PNG/ZIP، اطبع ملصقات A4، أو افحص أي صورة باركود في تبويب القارئ.',
+      ],
+      faqs: [
+        {
+          question: 'هل يدعم طباعة ملصقات باركود بأسماء وأسعار المنتجات؟',
+          answer: 'نعم، في وضع الدفعات أدخل كل منتج في سطر بالتنسيق (الكود | الاسم | السعر) ثم اضغط طباعة ملصقات A4.',
+        },
+        {
+          question: 'هل رقم التحقق (Check Digit) يُحسب تلقائياً؟',
+          answer: 'نعم لصيغ EAN-13 وUPC-A وCode 128.',
+        },
+        {
+          question: 'هل جميع الملفات والصور تبقى على جهازي؟',
+          answer: 'نعم 100%؛ التوليد والتصدير والقراءة تعمل داخل المتصفح دون رفع أي بيانات.',
+        },
+      ],
+    },
+    en: {
+      name: 'Barcode Generator & Scanner Studio',
+      title: 'Barcode Generator & Scanner — EAN-13, UPC-A, Code 128 & A4 Labels',
+      description:
+        'Generate EAN-13, UPC-A, Code 128, Code 39 & ITF barcodes with price tags, batch A4 printable sheets, SVG/PNG/ZIP export, and local scanning.',
+      keywords: [
+        'barcode generator ean13',
+        'code 128 barcode maker',
+        'batch barcode labels a4',
+        'scan barcode from image',
+        'product barcode studio',
+      ],
+      h1: 'Barcode Generator & Scanner Studio',
+      intro:
+        'A 100% client-side retail barcode toolkit supporting EAN-13, UPC-A, Code 128, Code 39, and ITF with auto check digits, printable A4 label sheets, ZIP export, and an integrated local scanner.',
+      steps: [
+        'Pick Single Barcode or Batch & Print Labels and select a standard format.',
+        'Enter your product code, optional label and price, and customize colors and bar dimensions.',
+        'Export SVG/PNG/ZIP, print A4 label sheets, or scan existing barcode images locally.',
+      ],
+      faqs: [
+        {
+          question: 'Can I batch-print barcodes with product names and prices?',
+          answer: 'Yes—paste lines formatted as CODE | Product Name | Price, choose 1–4 columns, and click Print A4 labels.',
+        },
+        {
+          question: 'Does it compute check digits automatically?',
+          answer: 'Yes—for EAN-13, UPC-A, and Code 128.',
+        },
+        {
+          question: 'Is processing 100% local?',
+          answer: 'Yes—encoding, printing, ZIP bundling, and ZXing image decoding all run inside your browser.',
+        },
+      ],
+    },
+  },
+
+  'remove-background': {
+    slug: 'remove-background',
+    category: 'images',
+    toolId: 'remove-background',
+    relatedSlugs: ['remove-solid-background', 'passport-id-photo-maker', 'design-studio'],
+    ar: {
+      name: 'مُزيل ومُغيّر خلفية الصور بالذكاء الاصطناعي المحلي',
+      title: 'إزالة وتغيير خلفية الصور مجاناً محلياً (PNG شفاف + استبدال) | حلول الصور',
+      description:
+        'اعزل الكائن أو الشخص تلقائياً داخل متصفحك دون رفع أي صورة، وصدّر خلفية شفافة PNG/WebP أو استبدلها بلون موحد أو تدرج أو صورة مخصصة مع ظل استوديو.',
+      keywords: [
+        'إزالة خلفية الصور',
+        'تغيير خلفية الصورة',
+        'جعل خلفية الصورة بيضاء',
+        'تفريغ الصور png شفاف',
+        'remove background locally',
+      ],
+      h1: 'مُزيل ومُغيّر خلفية الصور محلياً 100% بدون رفع',
+      intro:
+        'افصل الأشخاص والمنتجات من الخلفية بسرعة وخصوصية كاملة داخل متصفحك مع فرشاة تنقيح للاحتفاظ أو المسح وخيارات فورية لتصدير خلفية شفافة أو استبدالها لصور البطاقات والمتاجر.',
+      steps: [
+        'ارفع صورة الشخص أو المنتج (JPG / PNG / WebP) أو جرّب العينات الجاهزة.',
+        'عدّل الحساسية ونعومة الحواف أو استخدم فرشاة التنقيح لإظهار أو مسح أي جزء بدقة.',
+        'اختر خلفية شفافة أو بيضاء رسمية أو تدرجاً لونياً أو صورة مخصصة وحمّل النتيجة فوراً.',
+      ],
+      faqs: [
+        {
+          question: 'هل تُرفع الصور إلى أي خادم خارجي؟',
+          answer: 'لا — تتم عملية عزل واستبدال الخلفية محلياً 100% داخل متصفحك.',
+        },
+        {
+          question: 'هل يمكن استبدال الخلفية بصورة مخصصة أو تدرج لوني؟',
+          answer: 'نعم، يدعم التصدير الشفاف واللون الموحد والتدرج اللوني والصورة المخصصة مع الضبابية والظل.',
+        },
+        {
+          question: 'كيف أنقّح حواف الشعر أو الملابس الدقيقة؟',
+          answer: 'افتح تبويب «فرشاة التنقيح» واستخدم وضعي «الاحتفاظ بالكائن» أو «مسح الخلفية» مباشرة فوق الصورة مع التراجع.',
+        },
+      ],
+    },
+    en: {
+      name: 'Smart AI Background Remover & Replacer',
+      title: 'Free Local Background Remover & Replacer (Transparent PNG & Studio BG) | Image Solutions',
+      description:
+        'Isolate subjects 100% locally in your browser with zero uploads. Export transparent PNG/WebP, swap in solid/gradient/image backdrops, studio shadows, and refine edges with Keep/Erase brushes.',
+      keywords: [
+        'remove background locally',
+        'background replacer free',
+        'transparent png cutout',
+        'white id photo background',
+        'product photo background remover',
+      ],
+      h1: 'Smart Local Background Remover & Replacer — Zero Uploads',
+      intro:
+        'Separate portraits and e-commerce products from their backdrops directly in your browser using multi-cluster LAB segmentation, edge feathering, halo decontamination, and an interactive Keep/Erase brush.',
+      steps: [
+        'Upload a JPG, PNG, or WebP photo or load a built-in product/portrait sample.',
+        'Adjust sensitivity, edge feather, and de-halo sliders or touch up edges with Keep/Erase brushes.',
+        'Keep it transparent or swap in a solid, gradient, or blurred image backdrop and download PNG/WebP.',
+      ],
+      faqs: [
+        {
+          question: 'Are photos uploaded to any server?',
+          answer: 'No—every step runs strictly client-side inside your browser with zero server uploads.',
+        },
+        {
+          question: 'Can I replace the background with a solid color, gradient, or image?',
+          answer: 'Yes—choose transparent PNG/WebP, studio solid presets, angled gradients, or a custom blurred photo with optional drop shadow.',
+        },
+        {
+          question: 'How can I touch up tricky hair or clothing edges?',
+          answer: 'Open the Refine Brush tab and paint directly with Keep Subject or Erase BG, with undo history built in.',
+        },
+      ],
+    },
+  },
 };

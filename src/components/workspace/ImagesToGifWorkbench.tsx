@@ -347,9 +347,9 @@ export function ImagesToGifWorkbench() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Live Preview & Export */}
-        <div className="flex flex-col gap-4 lg:col-span-7">
+        <div className="flex flex-col gap-4 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start">
           <div className="relative flex min-h-[280px] flex-col items-center justify-center overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-5">
             {gifUrl ? (
               <img

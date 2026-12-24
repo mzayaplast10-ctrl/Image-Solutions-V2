@@ -288,7 +288,7 @@ export function LiveMarkdownWorkbench() {
       </div>
 
       {/* Split Editor & Live Preview */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
         <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-2.5 text-xs font-semibold text-[var(--text-secondary)]">
             <span>{t('محرر Markdown', 'Markdown Input')}</span>

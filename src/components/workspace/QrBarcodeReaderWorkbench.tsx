@@ -332,9 +332,9 @@ export function QrBarcodeReaderWorkbench() {
 
       {/* Decoded Output Card */}
       {(result || previewUrl) && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {previewUrl && (
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:col-span-4 flex flex-col items-center justify-center">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:sticky lg:top-[72px] lg:col-span-4 lg:self-start flex flex-col items-center justify-center">
               <img
                 src={previewUrl}
                 alt={t('معاينة الصورة المرفوعة', 'Uploaded code preview')}

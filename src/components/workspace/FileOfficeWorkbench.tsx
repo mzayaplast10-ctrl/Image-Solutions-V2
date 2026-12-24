@@ -430,8 +430,8 @@ export function FileOfficeWorkbench({ initialMode = 'office-pdf-images' }: FileO
 
       {/* ==================== TAB 1: OFFICE & ODF -> PDF / IMAGES / HTML ==================== */}
       {mode === 'office-pdf-images' && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
             <h2 className="text-base font-bold text-[var(--text-primary)]">
               {t('1. اختر مستند المكتب أو OpenDocument', '1. Upload Office or OpenDocument File')}
             </h2>
@@ -697,8 +697,8 @@ export function FileOfficeWorkbench({ initialMode = 'office-pdf-images' }: FileO
 
       {/* ==================== TAB 2: OPENDOCUMENT <-> OFFICE CONVERTER ==================== */}
       {mode === 'opendocument' && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
             <h2 className="text-base font-bold text-[var(--text-primary)]">
               {t('التحويل المتبادل بين OpenDocument وOffice', 'Bidirectional OpenDocument ↔ Office Converter')}
             </h2>
@@ -943,8 +943,8 @@ export function FileOfficeWorkbench({ initialMode = 'office-pdf-images' }: FileO
           </div>
 
           {csvXlsxDir === 'csv-to-xlsx' ? (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+              <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
                 <label className="block text-sm font-bold text-[var(--text-primary)]">
                   {t('بيانات CSV المدخلة (أو عدّل النص مباشرة):', 'CSV Input Data:')}
                 </label>

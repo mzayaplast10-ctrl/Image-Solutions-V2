@@ -3472,7 +3472,7 @@ export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
     slug: 'color-contrast-checker',
     category: 'color-design',
     toolId: 'color-contrast-checker',
-    relatedSlugs: ['image-color-picker', 'extract-color-palette', 'convert-image'],
+    relatedSlugs: ['image-color-picker', 'extract-image-colors', 'image-converter'],
     ar: {
       name: 'مدقق تباين الألوان الاحترافي',
       title: 'مدقق تباين الألوان (WCAG 2.1 AA/AAA) مع إصلاح تلقائي | حلول الألوان والتصميم',
@@ -3555,7 +3555,7 @@ export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
     slug: 'image-color-picker',
     category: 'color-design',
     toolId: 'image-color-picker',
-    relatedSlugs: ['color-contrast-checker', 'extract-color-palette', 'convert-image'],
+    relatedSlugs: ['color-contrast-checker', 'extract-image-colors', 'image-converter'],
     ar: {
       name: 'منتقي الألوان من الصور',
       title: 'منتقي الألوان من الصور (قطارة وعدسة مكبرة + باليتة PNG) | حلول الألوان والتصميم',
@@ -3638,7 +3638,7 @@ export const SEO_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
     slug: 'color-palette-generator',
     category: 'color-design',
     toolId: 'color-palette-generator',
-    relatedSlugs: ['color-contrast-checker', 'image-color-picker', 'extract-color-palette'],
+    relatedSlugs: ['color-contrast-checker', 'image-color-picker', 'extract-image-colors'],
     ar: {
       name: 'مولد ومكتبة لوحات الألوان',
       title: 'مولد ومكتبة لوحات الألوان (40 لوحة + محاكي عمى الألوان) | حلول الألوان والتصميم',

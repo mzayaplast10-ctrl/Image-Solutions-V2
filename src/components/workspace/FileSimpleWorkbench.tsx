@@ -615,7 +615,7 @@ export function FileSimpleWorkbench({ initialMode = 'csv-json' }: FileSimpleWork
           ) : null}
 
           {/* Side-by-Side Source Editor & Output */}
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
             <div>
               <div className="mb-2 flex items-center justify-between text-xs font-bold text-[var(--text-secondary)]">
                 <span>
@@ -958,7 +958,7 @@ export function FileSimpleWorkbench({ initialMode = 'csv-json' }: FileSimpleWork
           ) : null}
 
           {/* Editor + Live Preview Split */}
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
             <div>
               <div className="mb-2 flex items-center justify-between text-xs font-bold text-[var(--text-secondary)]">
                 <span>

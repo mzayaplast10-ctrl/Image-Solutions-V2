@@ -1025,7 +1025,7 @@ export function PdfSecurityWorkbench({ initialTab = 'protect' }: PdfSecurityWork
 
       {/* ==================== TAB 2: TRUE PERMANENT REDACTION ==================== */}
       {activeTab === 'redact' && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Controls Column */}
           <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
             <div>
@@ -1220,7 +1220,7 @@ export function PdfSecurityWorkbench({ initialTab = 'protect' }: PdfSecurityWork
           </div>
 
           {/* Interactive Page Canvas Column */}
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:col-span-7">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-[var(--text-primary)]">
                 {t('ارسم مربعات الطمس بالسحب على الصفحة:', 'Drag on the page to draw redaction masks:')}

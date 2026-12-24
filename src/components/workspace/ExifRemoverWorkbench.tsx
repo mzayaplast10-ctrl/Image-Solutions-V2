@@ -395,9 +395,9 @@ export function ExifRemoverWorkbench() {
       )}
 
       {items.length > 0 && activeItem && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* File Queue Sidebar */}
-          <div className="space-y-3 lg:col-span-4">
+          <div className="space-y-3 lg:sticky lg:top-[72px] lg:col-span-4 lg:self-start">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-[var(--text-primary)]">
                 {t(`الصور المعالجة (${items.length})`, `Processed Photos (${items.length})`)}

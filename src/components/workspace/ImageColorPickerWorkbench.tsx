@@ -317,9 +317,9 @@ export function ImageColorPickerWorkbench() {
   return (
     <div className="space-y-6">
       {/* Top Toolbar & Dropzone */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Interactive Canvas Area */}
-        <div className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:p-6 lg:col-span-8">
+        <div className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:p-6 lg:sticky lg:top-[72px] lg:col-span-8 lg:self-start">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-bold text-[var(--text-primary)]">

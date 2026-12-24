@@ -161,7 +161,7 @@ export function RegexTesterWorkbench() {
       </div>
 
       {/* Test Text & Live Highlighted Preview */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[var(--text-primary)]">

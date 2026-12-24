@@ -300,9 +300,9 @@ export function TearOffFlyerWorkbench() {
         })}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Live A4 Preview Stage */}
-        <div className="space-y-4 lg:col-span-7">
+        <div className="space-y-4 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
             <div className="mx-auto max-w-[560px] overflow-hidden rounded-lg border border-slate-300 bg-white shadow-lg">
               <canvas

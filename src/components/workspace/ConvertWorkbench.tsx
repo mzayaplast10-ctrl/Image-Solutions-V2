@@ -755,9 +755,9 @@ export function ConvertWorkbench({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-start">
           {/* Left 8 Cols: Queue Strip + Before/After Split Compare + Frame Timeline */}
-          <div className="flex flex-col justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-card-contrast)] p-4 lg:col-span-8 lg:border-b-0 lg:border-e">
+          <div className="flex flex-col justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-card-contrast)] p-4 lg:sticky lg:top-[72px] lg:col-span-8 lg:self-start lg:border-b-0 lg:border-e">
             {/* Multi-file queue selector if > 0 */}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
               <div className="flex flex-wrap items-center gap-1.5">

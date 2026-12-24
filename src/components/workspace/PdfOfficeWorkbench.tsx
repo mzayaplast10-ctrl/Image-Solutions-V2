@@ -432,6 +432,8 @@ export function PdfOfficeWorkbench({
         </div>
       </div>
 
+      <div className={(direction === 'office-to-pdf' && pdfBundleOutput) || (direction === 'pdf-to-office' && pdfToOfficeResult) ? 'grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-start' : 'space-y-6'}>
+      <div className={(direction === 'office-to-pdf' && pdfBundleOutput) || (direction === 'pdf-to-office' && pdfToOfficeResult) ? 'space-y-4 xl:sticky xl:top-[72px] xl:col-span-5 xl:self-start' : 'space-y-6'}>
       {/* Direction Selector + Upload Zone */}
       <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -678,9 +680,11 @@ export function PdfOfficeWorkbench({
         </div>
       )}
 
+      </div>
+
       {/* ==================== OFFICE -> PDF OUTPUT & PAGINATED PREVIEW ==================== */}
       {direction === 'office-to-pdf' && pdfBundleOutput && (
-        <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 xl:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="h-5 w-5 text-emerald-400" />
@@ -738,7 +742,7 @@ export function PdfOfficeWorkbench({
 
       {/* ==================== PDF -> OFFICE OUTPUT & EDITABLE PREVIEW ==================== */}
       {direction === 'pdf-to-office' && pdfToOfficeResult && (
-        <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 xl:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="h-5 w-5 text-emerald-400" />
@@ -853,6 +857,7 @@ export function PdfOfficeWorkbench({
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }

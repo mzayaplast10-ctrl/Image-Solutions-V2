@@ -507,7 +507,7 @@ export function InvoiceQuoteWorkbench() {
 
         {/* Live Print Preview */}
         <div className="xl:col-span-6">
-          <div className="sticky top-4 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white text-slate-900 shadow-lg">
+          <div className="sticky top-[74px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white text-slate-900 shadow-lg">
             <div dir={isDocAr ? 'rtl' : 'ltr'} className="p-6 md:p-7">
               <div
                 className="flex flex-wrap items-start justify-between gap-4 border-b-[3px] pb-4"

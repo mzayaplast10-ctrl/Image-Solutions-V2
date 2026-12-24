@@ -75,7 +75,7 @@ export const AI_DECISION_GROUPS: AiDecisionGroup[] = [
       },
     ],
     toolsCovered: [
-      { id: 'remove-background', nameAr: 'إزالة الخلفية', nameEn: 'Remove Background', activeNow: false, linkedSlug: 'remove-background' },
+      { id: 'remove-background', nameAr: 'إزالة الخلفية', nameEn: 'Remove Background', activeNow: true, linkedSlug: 'remove-background' },
     ],
     commercialLicenseAr:
       'اعتماد BiRefNet (MIT) أو DIS/IS-Net (Apache-2.0) وكود ONNX Runtime Web (MIT) للتنفيذ التجاري الحر، أو واجهة Gemini API التجارية المدفوعة عبر الخادم.',

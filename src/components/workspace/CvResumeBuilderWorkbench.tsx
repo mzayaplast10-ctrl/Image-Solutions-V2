@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CheckCircle2, FileDown, Info, Plus, Printer, RotateCcw, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext.tsx';
 import {
+  CV_ACCENT_PRESETS,
   buildCvPrintableHtml,
   buildEnglishAtsPdfBytes,
   createDefaultCv,
@@ -12,15 +13,19 @@ import {
   type CvExperienceItem,
   type CvLang,
   type CvResumeData,
+  type CvTemplateId,
 } from '../../lib/cvResumeEngine.ts';
 
 export function CvResumeBuilderWorkbench() {
   const { lang, t } = useApp();
   const [cv, setCv] = useState<CvResumeData>(() => createDefaultCv(lang === 'ar' ? 'ar' : 'en'));
+  const [template, setTemplate] = useState<CvTemplateId>('modern');
+  const [accentColor, setAccentColor] = useState<string>('#1e3a8a');
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const isCvAr = cv.lang === 'ar';
+  const effectiveAccent = template === 'classic' ? '#0f172a' : accentColor;
   const ats = useMemo(() => evaluateAtsReadiness(cv), [cv]);
   const skills = useMemo(() => splitSkillsList(cv.skills), [cv.skills]);
 
@@ -99,7 +104,7 @@ export function CvResumeBuilderWorkbench() {
 
   const handleDirectPdfDownload = async () => {
     if (hasArabicContent) {
-      printHtmlViaHiddenIframe(buildCvPrintableHtml(cv));
+      printHtmlViaHiddenIframe(buildCvPrintableHtml(cv, { template, accentColor: effectiveAccent }));
       setNotice(
         t(
           'لضمان نص عربي متصل وقابل للنسخ والبحث لدى أنظمة ATS، تم فتح نافذة الطباعة: اختر "حفظ بتنسيق PDF / Save as PDF".',
@@ -130,7 +135,7 @@ export function CvResumeBuilderWorkbench() {
   };
 
   const handlePrintSavePdf = () => {
-    printHtmlViaHiddenIframe(buildCvPrintableHtml(cv));
+    printHtmlViaHiddenIframe(buildCvPrintableHtml(cv, { template, accentColor: effectiveAccent }));
     setNotice(
       t(
         'اختر "حفظ بتنسيق PDF / Save as PDF" داخل نافذة الطباعة للحصول على نسخة A4 متجهية نظيفة.',
@@ -145,8 +150,8 @@ export function CvResumeBuilderWorkbench() {
 
   return (
     <div className="space-y-6">
-      {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      {/* Sticky Top Toolbar */}
+      <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-4 shadow-sm backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -231,6 +236,58 @@ export function CvResumeBuilderWorkbench() {
             ))}
           </div>
         )}
+      </div>
+
+      {/* ATS Template & Accent Palette Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold text-[var(--text-secondary)]">
+            {t('قالب ATS:', 'ATS Template:')}
+          </span>
+          {(
+            [
+              { id: 'classic', ar: 'كلاسيكي', en: 'Classic' },
+              { id: 'modern', ar: 'عصري', en: 'Modern' },
+              { id: 'executive', ar: 'تنفيذي', en: 'Executive' },
+            ] as Array<{ id: CvTemplateId; ar: string; en: string }>
+          ).map((tpl) => (
+            <button
+              key={tpl.id}
+              type="button"
+              onClick={() => setTemplate(tpl.id)}
+              aria-pressed={template === tpl.id}
+              className={`min-h-[32px] cursor-pointer rounded-lg border px-3 text-xs font-bold transition-colors ${
+                template === tpl.id
+                  ? 'border-[var(--btn-primary)] bg-[var(--purple-panel)] text-[var(--accent-text)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {t(tpl.ar, tpl.en)}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold text-[var(--text-secondary)]">
+            {t('اللون:', 'Accent:')}
+          </span>
+          {CV_ACCENT_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              title={t(preset.labelAr, preset.labelEn)}
+              aria-label={t(preset.labelAr, preset.labelEn)}
+              onClick={() => {
+                setAccentColor(preset.hex);
+                if (template === 'classic') setTemplate('modern');
+              }}
+              className={`h-6 w-6 cursor-pointer rounded-full border-2 transition-transform hover:scale-110 ${
+                effectiveAccent === preset.hex ? 'border-[var(--text-primary)] ring-2 ring-[var(--btn-primary)]/40' : 'border-white shadow-sm'
+              }`}
+              style={{ backgroundColor: preset.hex }}
+            />
+          ))}
+        </div>
       </div>
 
       {notice && (
@@ -468,12 +525,34 @@ export function CvResumeBuilderWorkbench() {
         <div className="xl:col-span-6">
           <div
             dir={isCvAr ? 'rtl' : 'ltr'}
-            className="sticky top-4 rounded-2xl border border-[var(--border-subtle)] bg-white p-7 text-slate-900 shadow-lg"
+            className="sticky top-[74px] rounded-2xl border border-[var(--border-subtle)] bg-white p-7 text-slate-900 shadow-lg"
           >
-            <header className="border-b-2 border-slate-900 pb-3">
-              <div className="text-2xl font-extrabold text-slate-900">{cv.fullName || '-'}</div>
+            <header
+              className={
+                template === 'modern'
+                  ? 'rounded-lg bg-slate-50 px-4 py-3.5 pb-3'
+                  : template === 'executive'
+                    ? 'pb-3 text-center'
+                    : 'pb-3'
+              }
+              style={{
+                borderBottomWidth: template === 'modern' ? 3 : 2,
+                borderBottomStyle: 'solid',
+                borderBottomColor: effectiveAccent,
+              }}
+            >
+              <div
+                className={`${template === 'executive' ? 'text-[22px]' : 'text-2xl'} font-extrabold`}
+                style={{ color: effectiveAccent }}
+              >
+                {cv.fullName || '-'}
+              </div>
               <div className="text-sm font-semibold text-slate-600">{cv.jobTitle}</div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-700">
+              <div
+                className={`mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-700 ${
+                  template === 'executive' ? 'justify-center' : ''
+                }`}
+              >
                 {[cv.email, cv.phone, cv.location, cv.website]
                   .filter(Boolean)
                   .map((item, idx, arr) => (
@@ -488,8 +567,14 @@ export function CvResumeBuilderWorkbench() {
             </header>
 
             {cv.summary.trim() && (
-              <section className="mt-4">
-                <h3 className="border-b border-slate-300 pb-1 text-xs font-extrabold uppercase tracking-wide text-slate-900">
+              <section className={template === 'executive' ? 'mt-3' : 'mt-4'}>
+                <h3
+                  className="pb-1 text-xs font-extrabold uppercase tracking-wide"
+                  style={{
+                    color: effectiveAccent,
+                    borderBottom: `1.5px solid ${template === 'modern' ? effectiveAccent : '#cbd5e1'}`,
+                  }}
+                >
                   {isCvAr ? 'الملخص المهني' : 'Professional Summary'}
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{cv.summary}</p>
@@ -497,8 +582,14 @@ export function CvResumeBuilderWorkbench() {
             )}
 
             {cv.experiences.some((e) => e.role.trim() || e.company.trim()) && (
-              <section className="mt-4">
-                <h3 className="border-b border-slate-300 pb-1 text-xs font-extrabold uppercase tracking-wide text-slate-900">
+              <section className={template === 'executive' ? 'mt-3' : 'mt-4'}>
+                <h3
+                  className="pb-1 text-xs font-extrabold uppercase tracking-wide"
+                  style={{
+                    color: effectiveAccent,
+                    borderBottom: `1.5px solid ${template === 'modern' ? effectiveAccent : '#cbd5e1'}`,
+                  }}
+                >
                   {isCvAr ? 'الخبرات العملية' : 'Work Experience'}
                 </h3>
                 <div className="mt-2 space-y-3">
@@ -531,8 +622,14 @@ export function CvResumeBuilderWorkbench() {
             )}
 
             {cv.educations.some((e) => e.degree.trim() || e.institution.trim()) && (
-              <section className="mt-4">
-                <h3 className="border-b border-slate-300 pb-1 text-xs font-extrabold uppercase tracking-wide text-slate-900">
+              <section className={template === 'executive' ? 'mt-3' : 'mt-4'}>
+                <h3
+                  className="pb-1 text-xs font-extrabold uppercase tracking-wide"
+                  style={{
+                    color: effectiveAccent,
+                    borderBottom: `1.5px solid ${template === 'modern' ? effectiveAccent : '#cbd5e1'}`,
+                  }}
+                >
                   {isCvAr ? 'التعليم' : 'Education'}
                 </h3>
                 <div className="mt-2 space-y-1.5 text-xs">
@@ -554,8 +651,14 @@ export function CvResumeBuilderWorkbench() {
             )}
 
             {skills.length > 0 && (
-              <section className="mt-4">
-                <h3 className="border-b border-slate-300 pb-1 text-xs font-extrabold uppercase tracking-wide text-slate-900">
+              <section className={template === 'executive' ? 'mt-3' : 'mt-4'}>
+                <h3
+                  className="pb-1 text-xs font-extrabold uppercase tracking-wide"
+                  style={{
+                    color: effectiveAccent,
+                    borderBottom: `1.5px solid ${template === 'modern' ? effectiveAccent : '#cbd5e1'}`,
+                  }}
+                >
                   {isCvAr ? 'المهارات' : 'Skills'}
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{skills.join(' · ')}</p>
@@ -563,8 +666,14 @@ export function CvResumeBuilderWorkbench() {
             )}
 
             {cv.languages.trim() && (
-              <section className="mt-4">
-                <h3 className="border-b border-slate-300 pb-1 text-xs font-extrabold uppercase tracking-wide text-slate-900">
+              <section className={template === 'executive' ? 'mt-3' : 'mt-4'}>
+                <h3
+                  className="pb-1 text-xs font-extrabold uppercase tracking-wide"
+                  style={{
+                    color: effectiveAccent,
+                    borderBottom: `1.5px solid ${template === 'modern' ? effectiveAccent : '#cbd5e1'}`,
+                  }}
+                >
                   {isCvAr ? 'اللغات' : 'Languages'}
                 </h3>
                 <p className="mt-1.5 text-xs text-slate-700">{cv.languages}</p>
@@ -572,8 +681,14 @@ export function CvResumeBuilderWorkbench() {
             )}
 
             {cv.certifications.trim() && (
-              <section className="mt-4">
-                <h3 className="border-b border-slate-300 pb-1 text-xs font-extrabold uppercase tracking-wide text-slate-900">
+              <section className={template === 'executive' ? 'mt-3' : 'mt-4'}>
+                <h3
+                  className="pb-1 text-xs font-extrabold uppercase tracking-wide"
+                  style={{
+                    color: effectiveAccent,
+                    borderBottom: `1.5px solid ${template === 'modern' ? effectiveAccent : '#cbd5e1'}`,
+                  }}
+                >
                   {isCvAr ? 'الشهادات' : 'Certifications'}
                 </h3>
                 <p className="mt-1.5 text-xs text-slate-700">{cv.certifications}</p>

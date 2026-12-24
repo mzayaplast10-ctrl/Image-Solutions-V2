@@ -19,6 +19,7 @@ import {
 import { applyPageSeo, buildHomeStructuredData } from '../lib/seo.ts';
 import { SECTIONS, TOOLS } from '../registry/tools.ts';
 import type { Language, SectionId } from '../types/tools.ts';
+import heroStudioImg from '../assets/images/hero_madymax_studio_1797357889781.jpg';
 
 const SECTION_ICONS = {
   image: Image,
@@ -32,6 +33,14 @@ const SECTION_ICONS = {
 const INITIAL_VISIBLE_COUNT = 32;
 
 const FEATURED_TOOL_ORDER = [
+  'remove-background',
+  'video-to-audio',
+  'pro-qr-generator-scanner',
+  'barcode-generator-scanner',
+  'cv-resume-builder',
+  'smart-text-diff-similarity',
+  'slug-hashtag-seo-optimizer',
+  'bulk-text-list-transformer',
   'excel-sheet-splitter-merger',
   'arabic-name-splitter-normalizer',
   'excel-duplicate-detector-comparator',
@@ -223,7 +232,7 @@ export function HomePage({ forcedLang }: HomePageProps = {}) {
               <div className="relative w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-contrast)] shadow-[0_12px_32px_-18px_rgba(0,0,0,0.22)] aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4.6] min-h-[280px] sm:min-h-[340px] lg:min-h-[420px]">
                 {!heroImgFailed ? (
                   <img
-                    src="/src/assets/images/hero_madymax_studio_1797357889781.jpg"
+                    src={heroStudioImg}
                     alt={t('استوديو معالجة الصور والأدوات في Image Solutions – حلول الصور', 'Image Solutions digital media workspace')}
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgFailed(true)}

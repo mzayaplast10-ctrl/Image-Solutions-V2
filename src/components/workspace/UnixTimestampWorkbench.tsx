@@ -104,7 +104,7 @@ export function UnixTimestampWorkbench() {
       </div>
 
       {/* Converter Grid */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
         {/* Timestamp -> Date */}
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">

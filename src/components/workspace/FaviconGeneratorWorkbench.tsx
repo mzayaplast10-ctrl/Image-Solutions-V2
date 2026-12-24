@@ -391,9 +391,9 @@ export function FaviconGeneratorWorkbench() {
       )}
 
       {sourceDims && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Controls Column */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="space-y-4 lg:sticky lg:top-[72px] lg:col-span-4 lg:self-start">
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-5">
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
                 <div className="flex items-center gap-2">

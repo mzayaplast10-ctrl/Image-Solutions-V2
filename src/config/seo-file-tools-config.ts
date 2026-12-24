@@ -1508,78 +1508,78 @@ export const SEO_FILE_TOOLS_CONFIG: Record<string, SeoToolConfigEntry> = {
     toolId: 'video-to-audio',
     relatedSlugs: ['subtitle-sync-editor', 'file-metadata-inspector', 'archive-extractor-compressor'],
     ar: {
-      name: 'مستخرج الصوت من الفيديو (MP3 / WAV)',
-      title: 'استخراج الصوت من الفيديو MP4 و WebM إلى MP3 أو WAV مجانًا محليًا | حلول الملفات',
+      name: 'مُحوّل ومُستخرج الصوت وضغط الفيديو الخفيف',
+      title: 'ضغط الفيديو للواتساب واستخراج الصوت MP3 و WAV محلياً | حلول الملفات',
       description:
-        'استخرج المسار الصوتي من ملفات الفيديو MP4 وWebM وMOV مباشرة داخل المتصفح مع معاينة الموجة الصوتية والقص وتحميل MP3 أو WAV دون رفع أي ملف.',
+        'اضغط حجم فيديو MP4 وWebM وMOV للواتساب والبريد مع اختيار الدقة ومعدل البت، أو استخرج المسار الصوتي بصيغة MP3 أو WAV محلياً 100% داخل متصفحك بدون رفع.',
       keywords: [
+        'ضغط الفيديو للواتساب',
+        'تقليل حجم الفيديو محلياً',
         'استخراج الصوت من الفيديو',
         'تحويل MP4 إلى MP3',
-        'تحويل فيديو إلى WAV',
-        'فصل الصوت عن الفيديو أونلاين',
-        'video to audio extractor',
+        'video compressor audio extractor',
       ],
-      h1: 'مستخرج الصوت من الفيديو MP4 و WebM إلى MP3 أو WAV محليًا',
+      h1: 'مُحوّل ومُستخرج الصوت وضغط الفيديو الخفيف محلياً',
       intro:
-        'حوّل أي مقطع فيديو إلى ملف صوتي نقي بصيغة MP3 مضغوطة أو WAV غير مضغوطة داخل متصفحك مباشرة، مع إمكانية قص المقطع والتحويل إلى Mono وموازنة الصوت.',
+        'أداة متكاملة بوضعين داخل متصفحك: اضغط حجم الفيديو بسهولة للمشاركة عبر الواتساب والبريد الإلكتروني مع التحكم بالدقة ومعدل البت، أو استخرج الصوت بصيغة MP3 أو WAV مع معاينة الموجة والقص.',
       steps: [
-        'اسحب ملف الفيديو (MP4 أو WebM أو MOV) أو اختره من جهازك ليُحلَّل المسار الصوتي فورًا.',
-        'اختر صيغة الإخراج (MP3 أو WAV)، واضبط معدل العينة ومعدل البت وحدد نطاق القص الاختياري.',
-        'اضغط «استخراج الصوت» واستمع للنتيجة مباشرة ثم حمّل الملف الصوتي على جهازك.',
+        'اسحب ملف الفيديو (MP4 أو WebM أو MOV) لتحليله تلقائياً (الأبعاد والمدة والموجة الصوتية).',
+        'اختر «ضغط الفيديو الخفيف» مع قالب واتساب/بريد، أو «استخراج الصوت» بصيغة MP3 أو WAV.',
+        'اضغط بدء المعالجة وعاين النتيجة وقارن الحجم الجديد بالأصلي ثم حمّل الملف مباشرة.',
       ],
       faqs: [
         {
           question: 'هل يتم رفع ملف الفيديو إلى أي خادم خارجي؟',
           answer:
-            'لا إطلاقًا — تتم عملية فك الترميز والتحويل إلى MP3 أو WAV بالكامل محليًا داخل متصفحك عبر Web Audio API ومشفر مدمج.',
+            'لا إطلاقاً — تتم عمليات ضغط الفيديو واستخراج الصوت MP3/WAV بالكامل محلياً داخل متصفحك دون رفع أي ملف.',
+        },
+        {
+          question: 'هل أستطيع ضغط الفيديو لإرساله عبر الواتساب أو البريد؟',
+          answer:
+            'نعم، تتوفر قوالب سريعة جاهزة مثل واتساب (480p) وبريد إلكتروني (720p) وأصغر حجم (360p) مع كتم الصوت اختيارياً.',
         },
         {
           question: 'ما الفرق بين التصدير بصيغة MP3 وصيغة WAV؟',
           answer:
             'صيغة MP3 أصغر حجمًا ومناسبة للمشاركة والبودكاست، بينما صيغة WAV تقدم جودة PCM أصلية غير مضغوطة مناسبة للمونتاج الاحترافي.',
         },
-        {
-          question: 'هل يمكنني استخراج جزء محدد فقط من الفيديو؟',
-          answer:
-            'نعم، يمكنك تحديد وقت البداية والنهاية بالثواني مع معاينة بصرية مباشرة للمنطقة المختارة على شكل الموجة الصوتية.',
-        },
       ],
     },
     en: {
-      name: 'Video to Audio Extractor (MP3 / WAV)',
-      title: 'Extract Audio from Video (MP4/WebM to MP3 & WAV) Locally | File Solutions',
+      name: 'Client-Side Audio Extractor & Video Compressor',
+      title: 'Compress Video & Extract Audio (MP4/WebM to MP3 & WAV) Locally | File Solutions',
       description:
-        'Extract audio tracks from MP4, WebM, and MOV videos 100% locally in your browser with waveform preview, trim controls, mono mix, and MP3 or WAV download.',
+        'Shrink MP4, WebM, and MOV video size for WhatsApp/Email with resolution and bitrate controls, or extract MP3/WAV audio tracks 100% locally in your browser.',
       keywords: [
+        'local video compressor',
+        'compress video for whatsapp',
         'video to audio extractor',
         'convert mp4 to mp3 locally',
         'webm to wav converter',
-        'extract audio from video browser',
-        'free offline audio ripper',
       ],
-      h1: 'Extract Audio from MP4 & WebM Video to MP3 or WAV Locally',
+      h1: 'Local Video Compressor & MP3/WAV Audio Extractor',
       intro:
-        'Rip clean audio tracks directly from video files inside your browser with waveform visualization, optional trimming, mono downmixing, peak normalization, and MP3 or WAV export.',
+        'Dual-mode browser studio: compress large videos for WhatsApp and email using resolution, bitrate, and FPS controls—or rip clean MP3/WAV audio tracks with waveform preview and trimming.',
       steps: [
-        'Drop an MP4, WebM, MOV, or audio file to inspect its duration, sample rate, and waveform.',
-        'Choose MP3 or WAV output, pick sample rate and bitrate, and set optional start/end trim timestamps.',
-        'Click Extract Audio, preview playback right inside the page, and download your file.',
+        'Drop an MP4, WebM, MOV, or audio file to inspect resolution, duration, and waveform.',
+        'Pick Compress Video (WhatsApp/Email presets & bitrate slider) or Extract Audio (MP3/WAV).',
+        'Run locally, inspect size savings and inline preview, and download directly.',
       ],
       faqs: [
         {
-          question: 'Are my videos uploaded to a server during conversion?',
+          question: 'Are my videos uploaded to a server?',
           answer:
-            'Never—decoding and MP3/WAV encoding run strictly client-side in your browser using Web Audio API and a built-in encoder.',
+            'Never—both video compression (MediaRecorder) and MP3/WAV extraction run strictly client-side inside your browser.',
+        },
+        {
+          question: 'Can I shrink video size for WhatsApp or email?',
+          answer:
+            'Yes—use the WhatsApp (480p), Email (720p), or Ultra Small (360p) presets with optional audio muting.',
         },
         {
           question: 'Should I choose MP3 or WAV output?',
           answer:
             'Choose MP3 for compact, shareable audio and podcasts; choose WAV for uncompressed 16-bit PCM editing quality.',
-        },
-        {
-          question: 'Can I extract only a segment of the video?',
-          answer:
-            'Yes—enter start and end seconds to trim the waveform and export only the selected audio clip.',
         },
       ],
     },

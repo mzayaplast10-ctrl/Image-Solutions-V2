@@ -513,9 +513,9 @@ export function ImageToLinkWorkbench() {
 
       {/* Active Result Panel */}
       {activeResult && snippets && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Preview + QR */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="space-y-4 lg:sticky lg:top-[72px] lg:col-span-4 lg:self-start">
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
               <div
                 className="flex h-52 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3"

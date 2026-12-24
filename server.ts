@@ -70,6 +70,8 @@ async function startServer() {
 
   app.use((_req, res, next) => {
     res.setHeader('Content-Security-Policy', cspHeader);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     next();
   });
 
@@ -554,11 +556,13 @@ async function startServer() {
 
   app.get('/robots.txt', (req, res) => {
     const origin = getPublicOrigin(req);
+    res.setHeader('Cache-Control', 'public, max-age=3600');
     res.type('text/plain; charset=utf-8').send(buildRobotsTxt(origin));
   });
 
   app.get('/sitemap.xml', (req, res) => {
     const origin = getPublicOrigin(req);
+    res.setHeader('Cache-Control', 'public, max-age=3600');
     res.type('application/xml; charset=utf-8').send(buildSitemapXml(origin));
   });
 

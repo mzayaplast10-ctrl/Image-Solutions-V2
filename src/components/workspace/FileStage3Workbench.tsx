@@ -665,7 +665,7 @@ export function FileStage3Workbench({ initialMode = 'archive-manager' }: FileSta
                   )}
 
                   {/* Entry list + inline preview */}
-                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
                     <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] lg:col-span-7">
                       <table className="w-full text-start text-xs">
                         <thead>
@@ -736,7 +736,7 @@ export function FileStage3Workbench({ initialMode = 'archive-manager' }: FileSta
                       </table>
                     </div>
 
-                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 lg:col-span-5">
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
                       <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
                         <h3 className="text-xs font-bold text-[var(--text-primary)]">
                           {t('معاينة الملف المحدد', 'Selected Entry Preview')}
@@ -1088,7 +1088,7 @@ export function FileStage3Workbench({ initialMode = 'archive-manager' }: FileSta
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
                     <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4">
                       <div className="mb-2.5 flex items-center justify-between gap-2">
                         <h3 className="text-xs font-bold text-[var(--text-primary)]">
@@ -1434,7 +1434,7 @@ export function FileStage3Workbench({ initialMode = 'archive-manager' }: FileSta
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)]">
                 <span>{t('البيانات المصدر', 'Source Input')}</span>

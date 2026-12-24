@@ -147,7 +147,7 @@ export function ColorMixerMatcherWorkbench() {
   return (
     <div className="space-y-6">
       {/* Top Blender Result & Controls */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left: Mixer Stops */}
         <div className="lg:col-span-7 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -272,7 +272,7 @@ export function ColorMixerMatcherWorkbench() {
         </div>
 
         {/* Right: Blended Result Showcase */}
-        <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:p-6">
+        <div className="lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:p-6">
           <div>
             <h2 className="text-base font-bold text-[var(--text-primary)]">
               {t('نتيجة المزج النهائية', 'Mixed Result Color')}

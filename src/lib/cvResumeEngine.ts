@@ -2,6 +2,21 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { escapeHtml } from './invoiceQuoteEngine.ts';
 
 export type CvLang = 'ar' | 'en';
+export type CvTemplateId = 'classic' | 'modern' | 'executive';
+
+export interface CvResumeStyleOptions {
+  template: CvTemplateId;
+  accentColor: string;
+}
+
+export const CV_ACCENT_PRESETS: Array<{ id: string; hex: string; labelAr: string; labelEn: string }> = [
+  { id: 'slate', hex: '#0f172a', labelAr: 'كلاسيكي داكن', labelEn: 'Classic Slate' },
+  { id: 'navy', hex: '#1e3a8a', labelAr: 'أزرق رسمي', labelEn: 'Executive Navy' },
+  { id: 'teal', hex: '#0f766e', labelAr: 'تركواز هادئ', labelEn: 'Modern Teal' },
+  { id: 'emerald', hex: '#047857', labelAr: 'زمردي', labelEn: 'Emerald' },
+  { id: 'violet', hex: '#6d28d9', labelAr: 'بنفسجي', labelEn: 'Royal Violet' },
+  { id: 'charcoal', hex: '#374151', labelAr: 'رمادي فحمي', labelEn: 'Charcoal' },
+];
 
 export interface CvExperienceItem {
   id: string;
@@ -214,10 +229,15 @@ function parseBullets(text: string): string[] {
     .filter(Boolean);
 }
 
-export function buildCvPrintableHtml(cv: CvResumeData): string {
+export function buildCvPrintableHtml(
+  cv: CvResumeData,
+  style: CvResumeStyleOptions = { template: 'classic', accentColor: '#0f172a' }
+): string {
   const isAr = cv.lang === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
   const skills = splitSkillsList(cv.skills);
+  const accent = /^#[0-9a-fA-F]{6}$/.test(style.accentColor) ? style.accentColor : '#0f172a';
+  const tpl = style.template;
 
   const contactParts = [cv.email, cv.phone, cv.location, cv.website]
     .map((x) => x.trim())
@@ -269,28 +289,33 @@ export function buildCvPrintableHtml(cv: CvResumeData): string {
     background: #ffffff;
     line-height: 1.48;
   }
-  .cv { max-width: 790px; margin: 0 auto; padding: 18px 22px; }
-  header { border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; }
-  h1 { margin: 0; font-size: 26px; font-weight: 800; color: #0f172a; }
-  .subtitle { margin-top: 2px; font-size: 15px; font-weight: 600; color: #475569; }
-  .contact { margin-top: 8px; font-size: 12px; color: #334155; display: flex; flex-wrap: wrap; align-items: center; }
-  section { margin-top: 16px; }
+  .cv { max-width: 790px; margin: 0 auto; padding: ${tpl === 'executive' ? '14px 18px' : '18px 22px'}; }
+  header {
+    border-bottom: ${tpl === 'modern' ? `3px solid ${accent}` : tpl === 'executive' ? `2px solid ${accent}` : '2px solid #0f172a'};
+    ${tpl === 'modern' ? `background: #f8fafc; padding: 14px 16px; border-radius: 6px; border-bottom: 3px solid ${accent};` : 'padding-bottom: 12px;'}
+    margin-bottom: ${tpl === 'executive' ? '12px' : '16px'};
+    ${tpl === 'executive' ? 'text-align: center;' : ''}
+  }
+  h1 { margin: 0; font-size: ${tpl === 'executive' ? '24px' : '26px'}; font-weight: 800; color: ${tpl === 'classic' ? '#0f172a' : accent}; }
+  .subtitle { margin-top: 2px; font-size: 14.5px; font-weight: 600; color: #475569; }
+  .contact { margin-top: 8px; font-size: 12px; color: #334155; display: flex; flex-wrap: wrap; align-items: center; ${tpl === 'executive' ? 'justify-content: center;' : ''} }
+  section { margin-top: ${tpl === 'executive' ? '12px' : '16px'}; }
   h2 {
     margin: 0 0 8px 0;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: ${isAr ? '0' : '0.04em'};
-    color: #0f172a;
-    border-bottom: 1px solid #cbd5e1;
+    letter-spacing: ${isAr ? '0' : '0.05em'};
+    color: ${tpl === 'classic' ? '#0f172a' : accent};
+    border-bottom: 1.5px solid ${tpl === 'modern' ? accent : '#cbd5e1'};
     padding-bottom: 4px;
   }
-  p { margin: 0; font-size: 13px; color: #1e293b; }
-  .item { margin-bottom: 12px; }
-  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; }
-  .date { font-size: 12px; color: #475569; white-space: nowrap; }
-  ul { margin: 5px 0 0 0; padding-${isAr ? 'right' : 'left'}: 18px; font-size: 12.5px; color: #1e293b; }
-  li { margin-bottom: 3px; }
+  p { margin: 0; font-size: ${tpl === 'executive' ? '12.2px' : '13px'}; color: #1e293b; }
+  .item { margin-bottom: ${tpl === 'executive' ? '9px' : '12px'}; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: ${tpl === 'executive' ? '12.4px' : '13px'}; }
+  .date { font-size: 11.8px; color: #475569; white-space: nowrap; }
+  ul { margin: 4px 0 0 0; padding-${isAr ? 'right' : 'left'}: 18px; font-size: ${tpl === 'executive' ? '12px' : '12.5px'}; color: #1e293b; }
+  li { margin-bottom: 2.5px; }
 </style>
 </head>
 <body>

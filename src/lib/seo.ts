@@ -31,9 +31,7 @@ export interface PageSeoPayload {
   structuredData?: Record<string, unknown>;
 }
 
-const SITE_NAME_AR = 'Image Solutions – حلول الصور';
-const SITE_NAME_EN = 'Image Solutions';
-const DEFAULT_OG_IMAGE = '/src/assets/images/hero_madymax_studio_1797357889781.jpg';
+const DEFAULT_OG_IMAGE = '/og-image.jpg';
 
 function normalizeOrigin(origin?: string): string {
   const raw = (origin ?? '').trim().replace(/\/+$/, '');
@@ -61,7 +59,7 @@ export function buildHomeStructuredData(lang: Language, origin: string): Record<
         url: `${baseUrl}/`,
         name: siteName,
         inLanguage: lang,
-        description: `${ui.heroTitle} — ${activeToolsCount}. ${ui.heroSubtitle}`,
+        description: `${ui.heroTitle} — ${ui.catalogTitle(activeToolsCount)}. ${ui.heroSubtitle}`,
         potentialAction: {
           '@type': 'SearchAction',
           target: `${baseUrl}/${lang}/search?q={search_term_string}`,
@@ -296,83 +294,110 @@ function escapeXml(str: string): string {
 
 export function buildSitemapXml(origin: string): string {
   const baseUrl = normalizeOrigin(origin);
+  const defaultLastmod = '2026-12-24';
   const seen = new Set<string>();
   const urls: Array<{
     loc: string;
     lastmod: string;
     changefreq: 'daily' | 'weekly' | 'monthly';
     priority: string;
+    alternates: Array<{ hreflang: string; href: string }>;
   }> = [];
+
+  const buildAlternates = (cleanBasePath: string): Array<{ hreflang: string; href: string }> => {
+    const base = cleanBasePath === '/' ? '/' : cleanBasePath.startsWith('/') ? cleanBasePath : `/${cleanBasePath}`;
+    const links: Array<{ hreflang: string; href: string }> = SUPPORTED_LANG_CODES.map((code) => ({
+      hreflang: code,
+      href: buildAbsoluteUrl(baseUrl, base === '/' ? `/${code}` : `/${code}${base}`),
+    }));
+    links.push({
+      hreflang: 'x-default',
+      href: buildAbsoluteUrl(baseUrl, base),
+    });
+    return links;
+  };
 
   const pushUrl = (
     routePath: string,
     lastmod: string,
     changefreq: 'daily' | 'weekly' | 'monthly',
-    priority: string
+    priority: string,
+    alternates: Array<{ hreflang: string; href: string }> = []
   ) => {
     const loc = buildAbsoluteUrl(baseUrl, routePath);
     if (seen.has(loc)) return;
     seen.add(loc);
-    urls.push({ loc, lastmod, changefreq, priority });
+    urls.push({ loc, lastmod, changefreq, priority, alternates });
   };
 
-  pushUrl('/', '2026-12-22', 'daily', '1.0');
-  for (const code of SUPPORTED_LANG_CODES) {
-    pushUrl(`/${code}`, '2026-12-22', 'daily', '1.0');
-  }
+  const pushMultilingualGroup = (
+    cleanBasePath: string,
+    lastmod: string,
+    changefreq: 'daily' | 'weekly' | 'monthly',
+    priority: string
+  ) => {
+    const alternates = buildAlternates(cleanBasePath);
+    pushUrl(cleanBasePath, lastmod, changefreq, priority, alternates);
+    for (const code of SUPPORTED_LANG_CODES) {
+      const localizedPath = cleanBasePath === '/' ? `/${code}` : `/${code}${cleanBasePath}`;
+      pushUrl(localizedPath, lastmod, changefreq, priority, alternates);
+    }
+  };
 
-  pushUrl('/ai-governance', '2026-12-22', 'monthly', '0.7');
-  for (const code of SUPPORTED_LANG_CODES) {
-    pushUrl(`/${code}/ai-governance`, '2026-12-22', 'monthly', '0.7');
-  }
+  // Home page (default + 15 languages)
+  pushMultilingualGroup('/', defaultLastmod, 'daily', '1.0');
 
+  // AI Governance & Legal / About pages (default + 15 languages)
+  pushMultilingualGroup('/ai-governance', defaultLastmod, 'monthly', '0.7');
   for (const legalPath of ['/privacy-policy', '/terms-of-use', '/about-contact']) {
-    pushUrl(legalPath, '2026-12-22', 'monthly', '0.6');
-    for (const code of SUPPORTED_LANG_CODES) {
-      pushUrl(`/${code}${legalPath}`, '2026-12-22', 'monthly', '0.6');
-    }
+    pushMultilingualGroup(legalPath, defaultLastmod, 'monthly', '0.6');
   }
 
+  // All 6 section hubs (default + 15 languages)
   for (const section of SECTIONS) {
-    pushUrl(`/sections/${section.id}`, '2026-12-22', 'weekly', '0.9');
-    for (const code of SUPPORTED_LANG_CODES) {
-      pushUrl(`/${code}/sections/${section.id}`, '2026-12-22', 'weekly', '0.9');
-    }
+    pushMultilingualGroup(`/sections/${section.id}`, defaultLastmod, 'weekly', '0.9');
   }
 
+  // All active SEO tool routes & sub-routes (default + 15 languages)
   for (const seoEntry of SEO_TOOLS_LIST) {
     const tool = TOOLS.find((t) => t.id === seoEntry.toolId);
-    const lastmod = tool?.lastVerified || '2026-12-22';
-    pushUrl(`/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
-    for (const code of SUPPORTED_LANG_CODES) {
-      pushUrl(`/${code}/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
-    }
+    if (tool && tool.status !== 'available') continue;
+    const lastmod = tool?.lastVerified || defaultLastmod;
+    pushMultilingualGroup(`/${seoEntry.slug}`, lastmod, 'weekly', '0.8');
   }
 
+  // Any active tool without a dedicated SEO entry (never emit noindex upcoming tools)
   for (const tool of TOOLS) {
-    if (!getSeoToolByToolId(tool.id)) {
+    if (tool.status === 'available' && !getSeoToolByToolId(tool.id)) {
       pushUrl(
         `/tools/${tool.section}/${tool.slug}`,
-        tool.lastVerified || '2026-12-18',
-        tool.status === 'available' ? 'weekly' : 'monthly',
-        tool.status === 'available' ? '0.8' : '0.4'
+        tool.lastVerified || defaultLastmod,
+        'weekly',
+        '0.8'
       );
     }
   }
 
   const rows = urls
-    .map(
-      (entry) => `  <url>
+    .map((entry) => {
+      const altXml = entry.alternates
+        .map(
+          (alt) =>
+            `\n    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${escapeXml(alt.href)}" />`
+        )
+        .join('');
+      return `  <url>
     <loc>${escapeXml(entry.loc)}</loc>
     <lastmod>${escapeXml(entry.lastmod)}</lastmod>
     <changefreq>${escapeXml(entry.changefreq)}</changefreq>
-    <priority>${escapeXml(entry.priority)}</priority>
-  </url>`
-    )
+    <priority>${escapeXml(entry.priority)}</priority>${altXml}
+  </url>`;
+    })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${rows}
 </urlset>
 `;
@@ -435,7 +460,7 @@ export function applyPageSeo(payload: PageSeoPayload): void {
   const origin = window.location.origin;
   const canonicalUrl = buildAbsoluteUrl(origin, payload.canonicalPath);
   const ogImageUrl = buildAbsoluteUrl(origin, payload.ogImagePath ?? DEFAULT_OG_IMAGE);
-  const siteName = payload.lang === 'ar' ? SITE_NAME_AR : SITE_NAME_EN;
+  const siteName = UI_STRINGS[payload.lang].brandTitle;
 
   document.title = payload.title;
   upsertMetaTag('name', 'description', payload.description);
@@ -457,12 +482,15 @@ export function applyPageSeo(payload: PageSeoPayload): void {
   upsertMetaTag('property', 'og:title', payload.title);
   upsertMetaTag('property', 'og:description', payload.description);
   upsertMetaTag('property', 'og:image', ogImageUrl);
+  upsertMetaTag('property', 'og:image:alt', payload.title);
 
   // Twitter / X
   upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+  upsertMetaTag('name', 'twitter:url', canonicalUrl);
   upsertMetaTag('name', 'twitter:title', payload.title);
   upsertMetaTag('name', 'twitter:description', payload.description);
   upsertMetaTag('name', 'twitter:image', ogImageUrl);
+  upsertMetaTag('name', 'twitter:image:alt', payload.title);
 
   // Canonical
   upsertLinkTag('canonical', canonicalUrl);

@@ -1134,7 +1134,7 @@ export function PdfEditorWorkbench({ initialTab = 'edit' }: PdfEditorWorkbenchPr
           </div>
 
           {/* 3-Column Independent Document Workspace: Thumbnails | Interactive Page Canvas | Inspector */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
             {/* 1. Thumbnails Strip (2 cols) */}
             <aside className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 lg:col-span-2">
               <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)]">
@@ -1179,7 +1179,7 @@ export function PdfEditorWorkbench({ initialTab = 'edit' }: PdfEditorWorkbenchPr
             </aside>
 
             {/* 2. Interactive Center Stage (6 cols) */}
-            <div className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 lg:col-span-6">
+            <div className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 lg:sticky lg:top-[72px] lg:col-span-6 lg:self-start">
               {/* Stage Subheader: Page Switcher + Zoom + Quick Full-Page Text Copy */}
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5 text-xs">
                 <div className="flex items-center gap-1.5">

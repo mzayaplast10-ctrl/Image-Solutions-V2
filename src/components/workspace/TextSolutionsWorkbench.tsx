@@ -176,7 +176,7 @@ function WordCounterView({ copiedKey, onCopy, lang, t }: SharedViewProps & { lan
       </div>
 
       {/* Editor + Keyword Density */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="wc-input" className="text-sm font-bold text-[var(--text-primary)]">
@@ -229,7 +229,7 @@ function WordCounterView({ copiedKey, onCopy, lang, t }: SharedViewProps & { lan
         </div>
 
         {/* Keyword Density Table */}
-        <div className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
+        <div className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
             <h3 className="text-sm font-bold text-[var(--text-primary)]">
               {t('كثافة الكلمات المفتاحية', 'Keyword Density')}
@@ -580,7 +580,7 @@ function TextDiffView({ copiedKey, onCopy, t }: SharedViewProps) {
       </div>
 
       {/* Dual Inputs */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
         <div className="space-y-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
           <label htmlFor="diff-orig" className="block text-xs font-bold text-[var(--text-primary)]">
             {t('النص الأصلي', 'Original Text')}

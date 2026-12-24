@@ -308,9 +308,9 @@ export function ColorReplacerDuotoneWorkbench() {
       </div>
 
       {/* Main Split Grid */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left: Interactive Before/After Preview Stage */}
-        <div className="lg:col-span-7 space-y-3">
+        <div className="lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start space-y-3">
           {/* View Toggle Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex gap-1.5">

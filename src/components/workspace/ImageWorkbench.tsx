@@ -1552,9 +1552,9 @@ export function ImageWorkbench({ initialTab = 'resize' }: ImageWorkbenchProps) {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-start">
           {/* Canvas Viewport */}
-          <div className="flex flex-col justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-card-contrast)] p-4 lg:col-span-8 lg:border-b-0 lg:border-e">
+          <div className="flex flex-col justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-card-contrast)] p-4 lg:sticky lg:top-[72px] lg:col-span-8 lg:self-start lg:border-b-0 lg:border-e">
             <div
               onWheel={(e) => {
                 if (e.ctrlKey || e.metaKey) {

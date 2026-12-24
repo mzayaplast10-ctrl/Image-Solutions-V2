@@ -160,7 +160,7 @@ export function BgPatternGeneratorWorkbench() {
       </div>
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Controls Column */}
         <section className="space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-6">
           <div>
@@ -298,7 +298,7 @@ export function BgPatternGeneratorWorkbench() {
         </section>
 
         {/* Export & Code Column */}
-        <div className="space-y-5 lg:col-span-6">
+        <div className="space-y-5 lg:sticky lg:top-[72px] lg:col-span-6 lg:self-start">
           {/* CSS Code */}
           <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">

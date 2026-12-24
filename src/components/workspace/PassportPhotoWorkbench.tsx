@@ -398,9 +398,9 @@ export function PassportPhotoWorkbench() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Live Canvas Preview */}
-        <div className="flex flex-col items-center gap-4 lg:col-span-7">
+        <div className="flex flex-col items-center gap-4 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start">
           <div className="relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-6">
             {/* Single photo preview + biometric guide overlay */}
             <div className={`relative ${viewMode === 'single' ? 'block' : 'hidden'}`}>

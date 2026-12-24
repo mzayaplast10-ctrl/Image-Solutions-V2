@@ -331,9 +331,9 @@ export function SignatureMakerWorkbench() {
       </div>
 
       {/* Main Split Workspace */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Live Canvas Stage */}
-        <div className="space-y-3 lg:col-span-8">
+        <div className="space-y-3 lg:sticky lg:top-[72px] lg:col-span-8 lg:self-start">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-[var(--text-secondary)]">

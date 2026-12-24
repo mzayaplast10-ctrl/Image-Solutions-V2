@@ -174,7 +174,7 @@ export function ColorContrastWorkbench() {
   return (
     <div className="space-y-6">
       {/* Main Controls + Score Card */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left: Color Pickers & Formats */}
         <div className="space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:p-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -434,7 +434,7 @@ export function ColorContrastWorkbench() {
         </div>
 
         {/* Right: Contrast Ratio Score & WCAG 2.1 Matrix */}
-        <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:p-6 lg:col-span-5">
+        <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:p-6 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">

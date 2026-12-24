@@ -437,9 +437,9 @@ export function ColorExtractorWorkbench() {
       )}
 
       {/* Workspace Grid (Canvas stays mounted for ref stability) */}
-      <div className={imageDims ? 'grid grid-cols-1 gap-6 lg:grid-cols-12' : 'hidden'}>
+      <div className={imageDims ? 'grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start' : 'hidden'}>
         {/* Interactive Canvas + Eyedropper */}
-        <div className="space-y-4 lg:col-span-5">
+        <div className="space-y-4 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-primary)]">

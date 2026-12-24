@@ -179,9 +179,9 @@ export function UiThemeGeneratorWorkbench() {
       </div>
 
       {/* Main Split: 9 Semantic Tokens + Live Website Preview */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left: 9 Editable Semantic Tokens */}
-        <div className="lg:col-span-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <div className="lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
             <h2 className="text-base font-bold text-[var(--text-primary)]">
               {previewMode === 'dark'

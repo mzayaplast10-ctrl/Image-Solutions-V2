@@ -876,8 +876,8 @@ function OcrImageToTextView({ copiedKey, onCopy, t }: SharedProps) {
       )}
 
       {/* Preview & Extracted Text */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:col-span-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h3 className="truncate text-xs font-bold text-[var(--text-primary)]">
               {fileName || t('معاينة الصورة المحددة', 'Selected Image Preview')}
@@ -1290,7 +1290,7 @@ function TextCodecView({ copiedKey, onCopy, t }: SharedProps) {
       </div>
 
       {/* Dual Pane */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
         <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
           <div className="flex items-center justify-between">
             <label htmlFor="codec-input" className="text-sm font-bold text-[var(--text-primary)]">
@@ -1456,7 +1456,7 @@ function DataExtractorView({ copiedKey, onCopy, t }: SharedProps) {
       </div>
 
       {/* Dual Panes */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
         <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
           <div className="flex items-center justify-between">
             <label htmlFor="extractor-input" className="text-sm font-bold text-[var(--text-primary)]">

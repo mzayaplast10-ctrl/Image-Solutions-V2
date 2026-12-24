@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, Clock, Cloud, FileCheck2, HardDrive, Info, ShieldCheck, Star, Upload, X } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { ShareToolMenu } from '../components/workspace/ShareToolMenu.tsx';
+import { MediaWorkspaceShell } from '../components/workspace/MediaWorkspaceShell.tsx';
 import type { WorkbenchTab } from '../components/workspace/ImageWorkbench.tsx';
 
 const AiImageGenerator = lazy(() =>
@@ -170,6 +171,24 @@ const ArabicNameSplitterWorkbench = lazy(() =>
 const SheetSplitterMergerWorkbench = lazy(() =>
   import('../components/workspace/SheetSplitterMergerWorkbench.tsx').then((m) => ({ default: m.SheetSplitterMergerWorkbench }))
 );
+const SmartTextDiffWorkbench = lazy(() =>
+  import('../components/workspace/SmartTextDiffWorkbench.tsx').then((m) => ({ default: m.SmartTextDiffWorkbench }))
+);
+const SlugHashtagSeoWorkbench = lazy(() =>
+  import('../components/workspace/SlugHashtagSeoWorkbench.tsx').then((m) => ({ default: m.SlugHashtagSeoWorkbench }))
+);
+const BulkTextTransformerWorkbench = lazy(() =>
+  import('../components/workspace/BulkTextTransformerWorkbench.tsx').then((m) => ({ default: m.BulkTextTransformerWorkbench }))
+);
+const ProQrScannerWorkbench = lazy(() =>
+  import('../components/workspace/ProQrScannerWorkbench.tsx').then((m) => ({ default: m.ProQrScannerWorkbench }))
+);
+const AiBackgroundRemoverWorkbench = lazy(() =>
+  import('../components/workspace/AiBackgroundRemoverWorkbench.tsx').then((m) => ({ default: m.AiBackgroundRemoverWorkbench }))
+);
+const BarcodeGenScannerWorkbench = lazy(() =>
+  import('../components/workspace/BarcodeGenScannerWorkbench.tsx').then((m) => ({ default: m.BarcodeGenScannerWorkbench }))
+);
 const ColorContrastWorkbench = lazy(() =>
   import('../components/workspace/ColorContrastWorkbench.tsx').then((m) => ({ default: m.ColorContrastWorkbench }))
 );
@@ -228,6 +247,19 @@ import {
   NameIdSorterIcon,
   SheetSplitterMergerIcon,
 } from '../components/icons/ExcelToolIcons.tsx';
+import {
+  BulkListTransformerIcon,
+  SlugSeoOptimizerIcon,
+  SmartTextDiffIcon,
+} from '../components/icons/TextToolIcons.tsx';
+import {
+  BarcodeStudioIcon,
+  ProQrStudioIcon,
+} from '../components/icons/ProCodeToolIcons.tsx';
+import {
+  AiBgRemoverStudioIcon,
+  VideoCompressorAudioIcon,
+} from '../components/icons/Stage2ToolIcons.tsx';
 const BoxShadowNeumorphismWorkbench = lazy(() =>
   import('../components/workspace/BoxShadowNeumorphismWorkbench.tsx').then((m) => ({
     default: m.BoxShadowNeumorphismWorkbench,
@@ -819,6 +851,30 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
       return <SheetSplitterMergerWorkbench />;
     }
 
+    if (tool.workbenchMode === 'smart-text-diff-similarity') {
+      return <SmartTextDiffWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'slug-hashtag-seo-optimizer') {
+      return <SlugHashtagSeoWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'bulk-text-list-transformer') {
+      return <BulkTextTransformerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'pro-qr-generator-scanner') {
+      return <ProQrScannerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'barcode-generator-scanner') {
+      return <BarcodeGenScannerWorkbench />;
+    }
+
+    if (tool.workbenchMode === 'ai-background-remover') {
+      return <AiBackgroundRemoverWorkbench />;
+    }
+
     if (tool.workbenchMode === 'color-contrast-checker') {
       return <ColorContrastWorkbench />;
     }
@@ -875,9 +931,7 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
 
   return (
     <div
-      className={`mx-auto px-4 py-8 md:px-6 md:py-9 ${
-        tool.section === 'excel' ? 'max-w-[1520px]' : 'max-w-[1280px] md:px-8 md:py-10'
-      }`}
+      className="mx-auto max-w-[1520px] px-4 py-8 md:px-6 md:py-9"
     >
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
@@ -971,6 +1025,27 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
             )}
             {tool.iconName === 'SheetSplitterMergerCustom' && (
               <SheetSplitterMergerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'SmartTextDiffCustom' && (
+              <SmartTextDiffIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'SlugSeoOptimizerCustom' && (
+              <SlugSeoOptimizerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'BulkListTransformerCustom' && (
+              <BulkListTransformerIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'ProQrStudioCustom' && (
+              <ProQrStudioIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'BarcodeStudioCustom' && (
+              <BarcodeStudioIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'AiBgRemoverStudioCustom' && (
+              <AiBgRemoverStudioIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
+            )}
+            {tool.iconName === 'VideoCompressorAudioCustom' && (
+              <VideoCompressorAudioIcon className="h-11 w-11 shrink-0 drop-shadow-sm" />
             )}
             {seoConfig && seoLocale ? (
               <p className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
@@ -1114,7 +1189,27 @@ export function ToolPage({ forcedLang }: ToolPageProps = {}) {
           </div>
         }
       >
-        {renderWorkspace()}
+        {tool.status === 'available' && tool.section !== 'excel' ? (
+          <MediaWorkspaceShell
+            tool={tool}
+            toolTitle={seoLocale ? seoLocale.name : localizedTool.name}
+            lang={lang}
+            forcedLang={forcedLang}
+            navOnly={
+              tool.id === 'smart-text-diff-similarity' ||
+              tool.id === 'slug-hashtag-seo-optimizer' ||
+              tool.id === 'bulk-text-list-transformer' ||
+              tool.id === 'pro-qr-generator-scanner' ||
+              tool.id === 'barcode-generator-scanner' ||
+              tool.id === 'remove-background' ||
+              tool.id === 'video-to-audio'
+            }
+          >
+            {renderWorkspace()}
+          </MediaWorkspaceShell>
+        ) : (
+          renderWorkspace()
+        )}
       </Suspense>
       </div>
 

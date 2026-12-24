@@ -259,9 +259,9 @@ export function WhatsAppStickerWorkbench() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Preview Panel */}
-          <div className="space-y-4 lg:col-span-6">
+          <div className="space-y-4 lg:sticky lg:top-[72px] lg:col-span-6 lg:self-start">
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
               <div className="mb-3 flex items-center justify-between text-xs text-[var(--text-secondary)]">
                 <span className="font-semibold text-[var(--text-primary)]">

@@ -685,9 +685,9 @@ export function AudioTrimmerWorkbench() {
       )}
 
       {audioData && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Interactive Waveform Workspace */}
-          <div className="space-y-4 lg:col-span-8">
+          <div className="space-y-4 lg:sticky lg:top-[72px] lg:col-span-8 lg:self-start">
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2">

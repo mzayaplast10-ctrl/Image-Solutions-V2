@@ -221,7 +221,7 @@ export function AiImageGenerator() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         <form onSubmit={handleGenerate} className="space-y-5 lg:col-span-5">
           <div>
             <label htmlFor="ai-prompt-input" className="mb-2 block text-sm font-semibold text-[var(--text-primary)]">
@@ -333,7 +333,7 @@ export function AiImageGenerator() {
         </form>
 
         {/* Output Preview */}
-        <div className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 lg:col-span-7">
+        <div className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start">
           <div className="flex min-h-[340px] flex-1 items-center justify-center overflow-hidden rounded-lg bg-[var(--bg-card-contrast)] p-3">
             {generatedUrl ? (
               <img

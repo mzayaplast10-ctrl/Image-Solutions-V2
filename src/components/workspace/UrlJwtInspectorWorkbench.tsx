@@ -512,7 +512,7 @@ export function UrlJwtInspectorWorkbench() {
               )}
 
               {/* Header + Payload JSON */}
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
                 <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold text-[var(--text-primary)]">

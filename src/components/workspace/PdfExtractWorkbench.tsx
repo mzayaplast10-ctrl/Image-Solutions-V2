@@ -707,7 +707,7 @@ export function PdfExtractWorkbench({ initialTab = 'search' }: PdfExtractWorkben
 
           {/* TAB 1: SEARCH & COPY */}
           {activeTab === 'search' && (
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
               <div className="space-y-4 lg:col-span-5">
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 space-y-3">
                   <label className="block space-y-1.5 text-xs">
@@ -793,7 +793,7 @@ export function PdfExtractWorkbench({ initialTab = 'search' }: PdfExtractWorkben
               </div>
 
               {/* Selectable Page Preview + Search Hit Boxes */}
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 lg:col-span-7 space-y-3">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-[var(--text-primary)]">

@@ -143,7 +143,7 @@ export function CsvListCleanerWorkbench() {
   return (
     <div className="space-y-6">
       {/* Input Zone */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold text-[var(--text-primary)]">
@@ -198,7 +198,7 @@ export function CsvListCleanerWorkbench() {
         </div>
 
         {/* Cleaning Options */}
-        <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
+        <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:sticky lg:top-[72px] lg:col-span-5 lg:self-start">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
             {t('خيارات التنظيف وإزالة التكرار', 'Cleaning & Deduplication Options')}
           </h2>

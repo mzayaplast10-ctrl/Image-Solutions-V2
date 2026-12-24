@@ -176,7 +176,7 @@ export function BoxShadowNeumorphismWorkbench() {
       </div>
 
       {activeTab === 'shadows' ? (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Controls Column */}
           <div className="space-y-5 lg:col-span-5">
             {/* Layers List */}
@@ -303,7 +303,7 @@ export function BoxShadowNeumorphismWorkbench() {
           </div>
 
           {/* Preview + Presets + Code Column */}
-          <div className="space-y-5 lg:col-span-7">
+          <div className="space-y-5 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start">
             {/* Live Preview Stage */}
             <div
               className="relative flex min-h-[340px] items-center justify-center rounded-2xl border border-[var(--border-subtle)] p-8 transition-colors"
@@ -389,7 +389,7 @@ export function BoxShadowNeumorphismWorkbench() {
         </div>
       ) : (
         /* Neumorphism Tab */
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <section className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
             <h2 className="text-sm font-bold text-[var(--text-primary)]">
               {t('إعدادات النيومورفيزم (Neumorphism)', 'Neumorphism Settings')}
@@ -472,7 +472,7 @@ export function BoxShadowNeumorphismWorkbench() {
             </div>
           </section>
 
-          <div className="space-y-5 lg:col-span-7">
+          <div className="space-y-5 lg:sticky lg:top-[72px] lg:col-span-7 lg:self-start">
             <div
               className="flex min-h-[340px] flex-col items-center justify-center gap-8 rounded-2xl border border-[var(--border-subtle)] p-10 transition-colors"
               style={{ backgroundColor: neuBaseColor }}

@@ -430,8 +430,8 @@ export function ImageCompareWorkbench() {
 
       {/* Interactive Slider & Technical Table */}
       {bothReady && slotA && slotB && metrics && (
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:p-5">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-start">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 md:p-5 xl:sticky xl:top-[72px] xl:col-span-8 xl:self-start">
             {/* Toolbar: Orientation, Zoom, Drag Mode */}
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
               <div className="flex flex-wrap items-center gap-2">
@@ -716,7 +716,7 @@ export function ImageCompareWorkbench() {
           </div>
 
           {/* Technical Comparison Table */}
-          <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] xl:col-span-4">
             <div className="border-b border-[var(--border-subtle)] px-5 py-4">
               <h3 className="text-base font-bold text-[var(--text-primary)]">
                 {t('جدول المقارنة التقنية بين الصورتين', 'Technical Image Comparison Table')}
